@@ -578,7 +578,7 @@ private fun muscleStyle(target: String, name: String, theme: AppThemeState): Pai
         has("bacak", "leg", "quad", "ham", "calf", "baldır", "glute", "kalça") -> Icons.Rounded.DirectionsRun to Color(0xFF2DD4BF)
         has("omuz", "shoulder", "delt") -> Icons.Rounded.SelfImprovement to Color(0xFFC084FC)
         has("kol", "biceps", "triceps", "arm", "forearm") -> SinemaIcons.Dumbbell to Color(0xFFF97316)
-        has("sırt", "sirt", "back", "lat", "trap") -> Icons.Rounded.Accessibility to Color(0xFFFFB938)
+        has("sırt", "sirt", "back", "lat", "trap") -> Icons.Rounded.Accessibility to Color(0xFFFFB000)
         has("göğüs", "gogus", "chest", "pec") -> Icons.Rounded.FitnessCenter to theme.accentHi
         else -> Icons.Rounded.FitnessCenter to theme.accentHi
     }

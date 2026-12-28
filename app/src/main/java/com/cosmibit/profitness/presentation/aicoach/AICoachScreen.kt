@@ -245,8 +245,12 @@ fun AICoachScreen(
                 val motionOn = com.cosmibit.profitness.core.theme.rememberSinemaMotionOn()
                 // PERF: raised soru satırları sekme yerleşince (+2 kare) gelir; geçiş sırasında çizilmez.
                 val heavyReady = com.cosmibit.profitness.presentation.components.rememberHeavyContentReady()
+                // Kilitliyken öneri satırları gizli: mesaj gönderilemiyor ve kilit kartıyla birlikte karşılama bloğunun üstüne biniyordu.
+                val coachLocked = state.isBillingLoaded && !com.cosmibit.profitness.domain.ai.AiAccessPolicy.canUse(
+                    state.userPlan, com.cosmibit.profitness.domain.ai.AiFeature.CoachChat
+                )
                 AnimatedVisibility(
-                    visible = heavyReady && !imeVisible && !chatting && !state.isLoading && inputText.isBlank(),
+                    visible = heavyReady && !imeVisible && !chatting && !state.isLoading && inputText.isBlank() && !coachLocked,
                     enter = fadeIn(tween(if (motionOn) SinemaMotion.Quick else 0)) +
                         expandVertically(tween(if (motionOn) SinemaMotion.Standard else 0, easing = SinemaMotion.EaseStandard), expandFrom = Alignment.Bottom),
                     exit = fadeOut(tween(if (motionOn) SinemaMotion.Instant else 0)) +
@@ -279,7 +283,7 @@ fun AICoachScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Box(
-                                    Modifier.size(36.dp).clip(CircleShape).background(androidx.compose.ui.graphics.lerp(androidx.compose.ui.graphics.lerp(Sinema.Page, Color.White, 0.06f), rowTint, 0.45f)),
+                                    Modifier.size(36.dp).clip(CircleShape).background(Color.White.copy(0.08f)),
                                     contentAlignment = Alignment.Center
                                 ) { Icon(rowIcon, null, tint = androidx.compose.ui.graphics.lerp(rowTint, Color.White, 0.35f), modifier = Modifier.size(20.dp)) }
                                 Spacer(Modifier.width(12.dp))
@@ -294,9 +298,6 @@ fun AICoachScreen(
                   }
                 }
                 // ÜYELİK: Free'de AI Koç önizleme (sekme ve öneriler görünür) + mesaj çubuğu yerine "Pro ile aç" kilidi.
-                val coachLocked = state.isBillingLoaded && !com.cosmibit.profitness.domain.ai.AiAccessPolicy.canUse(
-                    state.userPlan, com.cosmibit.profitness.domain.ai.AiFeature.CoachChat
-                )
                 if (coachLocked) {
                     Column(
                         Modifier.fillMaxWidth()

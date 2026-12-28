@@ -21,20 +21,20 @@ object Sinema {
 
     // ── Tek koyu tema değerleri ────────────────────────────────────────────
     /** Zemin: nötr koyu (kart katmanları bundan türer; deneme: .ekip/kanit/zemin-*). */
-    val Page = Color(0xFF1E1D1B)
-    val Surface = androidx.compose.ui.graphics.lerp(Page, Color.White, 0.02f)
-    val Elevated = androidx.compose.ui.graphics.lerp(Page, Color.White, 0.03f)
+    val Page = Color(0xFF121214)
+    val Surface = androidx.compose.ui.graphics.lerp(Page, Color.White, 0.045f)
+    val Elevated = androidx.compose.ui.graphics.lerp(Page, Color.White, 0.075f)
     val Text = Color(0xFFF4F5F7)
-    val TextSecondary = Color(0xFFA6A9B2)
+    val TextSecondary = Color(0xFFBDC0C9)
     /** Üçüncül / pasif metin-ikon. */
-    val TextTertiary = Color(0xFFA0A3AC)
+    val TextTertiary = Color(0xFFA9ACB6)
     val Line = Color.White.copy(0.09f)
 
     // ── Temadan bağımsız sabitler (.ekip/yon-renk-v2.md) ──────────────────
     /** Ödül = c1 açık ton (ayrı altın yok): kupa, rekor, seri, XP, rütbe. */
-    val Gold = Color(0xFFFFD98A)
+    val Gold = Color(0xFFFFD23F)
     /** Hata / silme / atlandı (her zaman ikon + metinle). */
-    val Alert = Color(0xFFFF5A5A)
+    val Alert = Color(0xFFFF3347)
 
     // ── Glow disiplini: yalnız ekranın tek birincil düğmesi (+ birincil yoksa FAB) ──
     const val GlowAlpha = 0.22f

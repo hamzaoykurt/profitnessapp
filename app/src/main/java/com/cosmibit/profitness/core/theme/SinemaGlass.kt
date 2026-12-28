@@ -304,8 +304,8 @@ private fun Modifier.sinemaRaisedImpl(
             val baseTop = surfaceTop ?: lerp(Sinema.Page, Color.White, if (mini) 0.14f else 0.16f)
             val baseBottom = surfaceBottom ?: lerp(Sinema.Page, Color.White, 0.07f)   // zeminden ayrışır (kontrast >= 1.15)
             val tintL = tint   // saf doygun ton (beyaz karışımı yok); alt kısım aynı hue koyu
-            val top = if (tintL != null) lerp(baseTop, tintL, if (mini) 0.34f else 0.24f) else baseTop
-            val bottom = if (tintL != null) lerp(baseBottom, lerp(tintL, Color.Black, 0.45f), if (mini) 0.30f else 0.22f) else baseBottom
+            val top = if (tintL != null) lerp(baseTop, tintL, 0.03f) else baseTop
+            val bottom = baseBottom
             val fillBrush: Brush = if (fill != null) Brush.verticalGradient(0f to lerp(fill, Color.White, 0.22f), 1f to lerp(fill, Color.Black, 0.10f), startY = 0f, endY = h)
                 else Brush.verticalGradient(0f to top, 1f to bottom, startY = 0f, endY = h)
             val edgeBrush = Brush.linearGradient(

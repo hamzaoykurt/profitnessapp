@@ -28,11 +28,11 @@ data class SinemaPalette(
     companion object {
         val Gunes = SinemaPalette(
             name = "Güneş + Mercan",
-            c1 = Color(0xFFFFB938),
-            press = Color(0xFFE8A22A),
-            hi = Color(0xFFFF7A6E),
-            hiText = Color(0xFFFFB8AE),
-            soft = Color(0xFF362E20),   // c1 α.14 üzeri #15171C
+            c1 = Color(0xFFFFB000),
+            press = Color(0xFFE69A00),
+            hi = Color(0xFFFF5A4E),
+            hiText = Color(0xFFFFA69C),
+            soft = Color(0xFF3F3218),   // c1 α.14 üzeri kart rengi
             glowAlpha = 0.07f           // zemin ışığı: küçük ve soluk (v3 değerlendirme §1)
         )
 

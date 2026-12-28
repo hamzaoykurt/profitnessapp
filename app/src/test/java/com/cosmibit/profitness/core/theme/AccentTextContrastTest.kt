@@ -45,7 +45,7 @@ class AccentTextContrastTest {
     @Test fun accentHiTextOnSurfaces() {
         // c2 açık #FFB8AE metin/rozet yazısı ≥4.5 (c2 çıplak ≥4.5 olması şart değil: ikon eşiği yukarıda ≥3.0)
         assertAll("hiText", theme.accentHiTextColor)
-        assertTrue(theme.accentHiTextColor == androidx.compose.ui.graphics.Color(0xFFFFB8AE))
+        assertTrue(theme.accentHiTextColor == androidx.compose.ui.graphics.Color(0xFFFFA69C))
     }
     @Test fun rewardGoldTextOnSurfaces() {
         assertAll("gold", theme.rewardGold)

@@ -42,10 +42,10 @@ val AppThemeState.bg2: Color get() = when {
 }
 val AppThemeState.bg3: Color get() = when {
     surfaceStyle == SurfaceStyle.OLED     -> Color(0xFF151A21)
-    else                                  -> Color(0xFF262A32)
+    else                                  -> Color(0xFF2D2F38)
 }
 val AppThemeState.stroke: Color get() = when {
-    else                                  -> Color(0xFF26282D)   // beyaz .09 / kart bileşkesi (opak: .copy(alpha) çağrıları için)
+    else                                  -> Color(0xFF30323A)   // beyaz .09 / kart bileşkesi (opak: .copy(alpha) çağrıları için)
 }
 val AppThemeState.text0: Color get() = Sinema.Text
 val AppThemeState.text1: Color get() = Sinema.TextSecondary

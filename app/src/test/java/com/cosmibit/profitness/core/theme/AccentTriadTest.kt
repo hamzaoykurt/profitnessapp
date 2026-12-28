@@ -13,11 +13,11 @@ class AccentTriadTest {
     @Test fun gunesTokensMatchDirection() {
         val p = SinemaPalette.Current
         assertEquals(SinemaPalette.Gunes, p)
-        assertEquals(Color(0xFFFFB938), p.c1)
-        assertEquals(Color(0xFFE8A22A), p.press)
-        assertEquals(Color(0xFFFF7A6E), p.hi)
-        assertEquals(Color(0xFFFFB8AE), p.hiText)
-        assertEquals(Color(0xFF362E20), p.soft)
+        assertEquals(Color(0xFFFFB000), p.c1)
+        assertEquals(Color(0xFFE69A00), p.press)
+        assertEquals(Color(0xFFFF5A4E), p.hi)
+        assertEquals(Color(0xFFFFA69C), p.hiText)
+        assertEquals(Color(0xFF3F3218), p.soft)
         assertEquals(0.07f, p.glowAlpha)
         assertEquals(0.07f, SinemaBackdropTopAlpha)
     }
@@ -27,8 +27,8 @@ class AccentTriadTest {
         assertEquals(SinemaPalette.Gunes.c1, theme.effectiveAccentColor)
         assertEquals(SinemaPalette.Gunes.hi, theme.accentHi)
         assertEquals(SinemaPalette.Gunes.press, theme.accentPress)
-        assertEquals(Color(0xFFFFD98A), theme.rewardGold)
-        assertEquals(Color(0xFFFFB8AE), theme.accentHiTextColor)
+        assertEquals(Color(0xFFFFD23F), theme.rewardGold)
+        assertEquals(Color(0xFFFFA69C), theme.accentHiTextColor)
         assertEquals(theme.rewardGold, theme.rewardGoldTextColor)
         assertEquals(Sinema.Ink, theme.effectiveOnAccentColor)
     }

@@ -78,11 +78,11 @@ fun SinemaTypeCover(
                     // FULL-SCREEN hero: zemin sayfa rengi; tür rengi yalnız sağ-üstte küçük yumuşak ışık (≈300dp, α .16)
                     drawRect(
                         Brush.radialGradient(
-                            0f to hue.copy(alpha = 0.18f), 1f to Color.Transparent,
+                            0f to hue.copy(alpha = 0.05f), 1f to Color.Transparent,
                             center = androidx.compose.ui.geometry.Offset(size.width * 0.82f, 0f), radius = 300.dp.toPx()
                         )
                     )
-                } else Modifier.background(remember(deepStops) { Brush.verticalGradient(colorStops = deepStops) })
+                } else Modifier.background(Brush.verticalGradient(listOf(neutralTop, neutralBottom)))
             )
             .then(if (underStatusBar) Modifier else CoverDepthModifier)
             .clipToBounds()
@@ -104,10 +104,10 @@ fun SinemaTypeCover(
  * FİTNESS ailesi (Strength mercan / Cardio pembe / Core indigo) varsayılandır; spor türleri yalnız başlıkta/etiketinde spor adı geçince.
  */
 enum class CoverType(val hue: Color, val icon: () -> ImageVector) {
-    Strength(Color(0xFFFF7A6E), { SinemaIcons.Dumbbell }),
+    Strength(Color(0xFFFF5A4E), { SinemaIcons.Dumbbell }),
     Cardio(Color(0xFFFF4D8D), { SinemaIcons.Flame }),
     Core(Color(0xFF818CF8), { SinemaIcons.Bolt }),
-    Run(Color(0xFFFFB938), { Icons.Rounded.DirectionsRun }),
+    Run(Color(0xFFFFB000), { Icons.Rounded.DirectionsRun }),
     Walk(Color(0xFFD4A373), { Icons.Rounded.Hiking }),
     Bike(Color(0xFF2DD4BF), { Icons.Rounded.DirectionsBike }),
     Swim(Color(0xFF38BDF8), { Icons.Rounded.Pool }),

@@ -838,7 +838,7 @@ private fun BmiScale(bmi: Double, accent: Color, modifier: Modifier = Modifier) 
         val h = 8.dp.toPx()
         val widths = listOf(49f, 91f, 70f, 70f).map { it / 280f * w }
         // tema uyumlu bölgeler: düşük = buz mavisi, normal = amber, yüksek = mercan, obez = koyu mercan
-        val zoneColors = listOf(Color(0xFF7DD3FC), Color(0xFFFFB938), Color(0xFFFF7A6E), Color(0xFFE5584B))
+        val zoneColors = listOf(Color(0xFF7DD3FC), Color(0xFFFFB000), Color(0xFFFF5A4E), Color(0xFFE5584B))
         val alphas = listOf(0.45f, 0.55f, 0.45f, 0.45f)
         val clip = Path().apply {
             addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, top, w, top + h, CornerRadius(h / 2f)))

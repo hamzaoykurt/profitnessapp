@@ -195,7 +195,7 @@ fun ProgramsHero(active: Program?, today: ProgramTodayInfo?, onStart: () -> Unit
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = statusTop + 16.dp, bottom = 46.dp)) {
                     // AKTİF PROGRAM çipi
                     Row(
-                        Modifier.height(28.dp).clip(RoundedCornerShape(SinemaRadius.R12)).background(heroHue.copy(0.20f)).padding(horizontal = 12.dp),
+                        Modifier.height(28.dp).clip(RoundedCornerShape(SinemaRadius.R12)).background(Color.White.copy(0.08f)).padding(horizontal = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(SinemaIcons.Bolt, null, tint = androidx.compose.ui.graphics.lerp(heroHue, Color.White, 0.35f), modifier = Modifier.size(14.dp))
@@ -234,7 +234,7 @@ fun ProgramsHero(active: Program?, today: ProgramTodayInfo?, onStart: () -> Unit
 @Composable
 private fun HeroInfoChip(icon: ImageVector, text: String, hue: Color) {
     Row(
-        Modifier.height(28.dp).clip(CircleShape).background(hue.copy(0.18f)).padding(horizontal = 10.dp),
+        Modifier.height(28.dp).clip(CircleShape).background(Color.White.copy(0.08f)).padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(icon, null, tint = Color.White.copy(0.9f), modifier = Modifier.size(14.dp))
@@ -377,7 +377,7 @@ fun ProgramsMakeRow(onAi: () -> Unit, onManual: () -> Unit, aiLocked: Boolean = 
                 .clickable(role = Role.Button, onClick = onAi)
         ) {
             Column(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.SpaceBetween) {
-            Box(Modifier.size(42.dp).clip(CircleShape).background(theme.accentHi.copy(0.26f)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(42.dp).clip(CircleShape).background(Color.White.copy(0.08f)), contentAlignment = Alignment.Center) {
                 Icon(
                     if (aiLocked) androidx.compose.material.icons.Icons.Rounded.Lock else SinemaIcons.Spark,
                     if (aiLocked) theme.t("Kilitli", "Locked") else null,
@@ -398,7 +398,7 @@ fun ProgramsMakeRow(onAi: () -> Unit, onManual: () -> Unit, aiLocked: Boolean = 
         ) {
             Column(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Box(
-                Modifier.size(42.dp).clip(CircleShape).background(theme.accentColor.copy(0.24f)),
+                Modifier.size(42.dp).clip(CircleShape).background(Color.White.copy(0.08f)),
                 contentAlignment = Alignment.Center
             ) { Icon(SinemaIcons.Plus, null, tint = theme.accentColor, modifier = Modifier.size(22.dp)) }
             Column(Modifier.padding(horizontal = 2.dp, vertical = 2.dp)) {
