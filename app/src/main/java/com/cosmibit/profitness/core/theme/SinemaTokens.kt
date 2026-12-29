@@ -21,7 +21,7 @@ object Sinema {
 
     // ── Tek koyu tema değerleri ────────────────────────────────────────────
     /** Zemin: nötr koyu (kart katmanları bundan türer; deneme: .ekip/kanit/zemin-*). */
-    val Page = Color(0xFF121214)
+    val Page = Color(0xFF1C2231)
     val Surface = androidx.compose.ui.graphics.lerp(Page, Color.White, 0.045f)
     val Elevated = androidx.compose.ui.graphics.lerp(Page, Color.White, 0.075f)
     val Text = Color(0xFFF4F5F7)
@@ -34,7 +34,7 @@ object Sinema {
     /** Ödül = c1 açık ton (ayrı altın yok): kupa, rekor, seri, XP, rütbe. */
     val Gold = Color(0xFFFFD23F)
     /** Hata / silme / atlandı (her zaman ikon + metinle). */
-    val Alert = Color(0xFFFF3347)
+    val Alert = Color(0xFFFF6680)
 
     // ── Glow disiplini: yalnız ekranın tek birincil düğmesi (+ birincil yoksa FAB) ──
     const val GlowAlpha = 0.22f

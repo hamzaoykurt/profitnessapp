@@ -446,21 +446,23 @@ fun ChallengeDetailOverlay(
 
             if (showLeaveConfirm) {
                 val isPrivate = state.detail?.summary?.visibility == ChallengeVisibility.Private
-                com.cosmibit.profitness.presentation.components.SinemaDialog(
-                    onDismiss = { showLeaveConfirm = false },
-                    title = theme.t("Ayrılmak istiyor musun?", "Leave this challenge?"),
-                    body = if (isPrivate) theme.t(
-                        "Bu challenge özel. Ayrılırsan şifre olmadan geri giremezsin.",
-                        "This challenge is private. If you leave, you can't rejoin without the password."
-                    ) else theme.t(
-                        "Ayrılırsan ilerlemen listende görünmez.",
-                        "If you leave, it will no longer appear in your joined list."
-                    ),
-                    confirmLabel = strings.leaveLabel,
-                    confirmIcon = Icons.Rounded.Check,
-                    onConfirm = { showLeaveConfirm = false; vm.leave(); onChanged() },
-                    dismissLabel = theme.t("Vazgeç", "Cancel")
-                )
+                androidx.compose.runtime.CompositionLocalProvider(com.cosmibit.profitness.core.theme.LocalCamArka provides null) {
+                    com.cosmibit.profitness.presentation.components.SinemaDialog(
+                        onDismiss = { showLeaveConfirm = false },
+                        title = theme.t("Ayrılmak istiyor musun?", "Leave this challenge?"),
+                        body = if (isPrivate) theme.t(
+                            "Bu challenge özel. Ayrılırsan şifre olmadan geri giremezsin.",
+                            "This challenge is private. If you leave, you can't rejoin without the password."
+                        ) else theme.t(
+                            "Ayrılırsan ilerlemen listende görünmez.",
+                            "If you leave, it will no longer appear in your joined list."
+                        ),
+                        confirmLabel = strings.leaveLabel,
+                        confirmIcon = Icons.Rounded.Check,
+                        onConfirm = { showLeaveConfirm = false; vm.leave(); onChanged() },
+                        dismissLabel = theme.t("Vazgeç", "Cancel")
+                    )
+                }
             }
 
             if (showJoinPasswordDialog) {

@@ -47,6 +47,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.cosmibit.profitness.core.theme.LocalCamArka
+import com.cosmibit.profitness.core.theme.camYuzey
 import androidx.compose.ui.unit.sp
 import com.cosmibit.profitness.core.theme.AppFontFamily
 import com.cosmibit.profitness.core.theme.LocalAppTheme
@@ -87,6 +89,7 @@ private val SheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
 internal fun SinemaGlassSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     val theme = LocalAppTheme.current
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val camArka = LocalCamArka.current
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = state,
@@ -101,8 +104,8 @@ internal fun SinemaGlassSheet(onDismiss: () -> Unit, content: @Composable Column
             Column(
                 Modifier
                     .fillMaxWidth()
-                    // OPAK raised zemin: alttaki set satırları sheet içinden okunmasın (eski cam yarı saydamdı)
-                    .sinemaRaised(SheetShape, com.cosmibit.profitness.core.theme.SinemaRaise.Card)
+                    // cam: arkası bulanık + yüksek ton, alttaki set satırları okunmaz
+                    .camYuzey(SheetShape, 28.dp, camArka, ton = 0.70f)
                     .navigationBarsPadding()
                     .imePadding()
             ) {

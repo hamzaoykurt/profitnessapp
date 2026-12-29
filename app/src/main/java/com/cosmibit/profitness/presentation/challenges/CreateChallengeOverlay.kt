@@ -221,15 +221,17 @@ fun CreateChallengeOverlay(
     var showDiscardDialog by remember { mutableStateOf(false) }
     val requestClose: () -> Unit = { if (isDirty && !inFlight) showDiscardDialog = true else onDismiss() }
     if (showDiscardDialog) {
-        com.cosmibit.profitness.presentation.components.SinemaDialog(
-            onDismiss = { showDiscardDialog = false },
-            title = theme.t("Taslak silinsin mi?", "Discard draft?"),
-            body = theme.t("Çıkarsan girdiğin bilgiler silinir.", "If you leave, what you entered will be discarded."),
-            confirmLabel = theme.t("VAZGEÇ, SİL", "DISCARD"),
-            confirmIcon = Icons.Rounded.Close,
-            onConfirm = { showDiscardDialog = false; onDismiss() },
-            dismissLabel = theme.t("Düzenlemeye devam", "Keep editing")
-        )
+        androidx.compose.runtime.CompositionLocalProvider(com.cosmibit.profitness.core.theme.LocalCamArka provides null) {
+            com.cosmibit.profitness.presentation.components.SinemaDialog(
+                onDismiss = { showDiscardDialog = false },
+                title = theme.t("Taslak silinsin mi?", "Discard draft?"),
+                body = theme.t("Çıkarsan girdiğin bilgiler silinir.", "If you leave, what you entered will be discarded."),
+                confirmLabel = theme.t("VAZGEÇ, SİL", "DISCARD"),
+                confirmIcon = Icons.Rounded.Close,
+                onConfirm = { showDiscardDialog = false; onDismiss() },
+                dismissLabel = theme.t("Düzenlemeye devam", "Keep editing")
+            )
+        }
     }
 
     LaunchedEffect(

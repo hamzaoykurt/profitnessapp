@@ -49,6 +49,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.cosmibit.profitness.core.theme.camYuzey
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.cosmibit.profitness.core.theme.AppThemeState
@@ -251,9 +252,10 @@ fun SinemaDialog(
     showActions: Boolean = true
 ) {
     val theme = LocalAppTheme.current
+    val camArka = com.cosmibit.profitness.core.theme.LocalCamArka.current
     Dialog(onDismissRequest = onDismiss) {
         Column(
-            Modifier.fillMaxWidth().sinemaCard(theme, RoundedCornerShape(SinemaRadius.R28)).sinemaCardAccent(theme.accentHi).padding(24.dp),
+            Modifier.fillMaxWidth().camYuzey(RoundedCornerShape(SinemaRadius.R28), SinemaRadius.R28, camArka, ton = 0.68f).sinemaCardAccent(theme.accentHi).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // tonlu ikon diski (diyalog türünü gösterir)

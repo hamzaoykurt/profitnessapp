@@ -49,6 +49,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.zIndex
+import com.cosmibit.profitness.core.theme.LocalCamArka
+import com.cosmibit.profitness.core.theme.camKaynak
+import com.cosmibit.profitness.core.theme.rememberCamArka
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.OnBackPressedCallback
@@ -303,9 +306,11 @@ fun DashboardScreen(onThemeChange: (AppThemeState) -> Unit, onLogout: () -> Unit
         }
     )
 
+    // Cam: alt menü, sheet ve onay kartı sekme içeriğini arkasında gösterir. Alt ekranlar (overlay) bunu almaz.
+    val camArka = rememberCamArka()
     CompositionLocalProvider(LocalFloatingTimerReserve provides overlayTimerReserve) {
     Box(modifier = Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().camKaynak(camArka)) {
         SinemaBackdrop(Modifier.fillMaxSize())   // tek zemin kaynağı: sekmeler bunun üstünde geçer
 
         Box(
@@ -314,7 +319,7 @@ fun DashboardScreen(onThemeChange: (AppThemeState) -> Unit, onLogout: () -> Unit
                 .padding(start = if (useNavRail) responsive.navRailWidth else 0.dp),
             contentAlignment = Alignment.TopCenter
         ) {
-        CompositionLocalProvider(LocalSinemaNav provides sinemaNav) {
+        CompositionLocalProvider(LocalSinemaNav provides sinemaNav, LocalCamArka provides camArka) {
         // PERF: sekmeler bellekte CANLI tutulur (eskiden AnimatedContent her girişte içeriği baştan kompoze ediyordu).
         // Gezilen sekme kompoze kalır (state, liste konumu, VM verisi); görünmeyen yerleştirilmez -> çizilmez, dokunulmaz.
         // Geçiş aynı: giren kısa yatay kayma (w/10) + solma, çıkan hızlı solma + kayma; zemin (SinemaBackdrop) sabit.
@@ -472,6 +477,7 @@ fun DashboardScreen(onThemeChange: (AppThemeState) -> Unit, onLogout: () -> Unit
                 onSelect      = { i -> ALL_TABS[i].let { tab -> if (tab != selectedTab) selectedTabRoute = tab.route } },
                 visible       = !imeVisible && !(selectedTab == DashboardTab.Workout && sinemaNav.pagerOwned && sinemaNav.pagerBusy),
                 onPhoto       = navOnPhoto,
+                camArka       = camArka,
                 modifier      = Modifier.align(Alignment.BottomCenter).zIndex(100f)
             )
         }

@@ -83,7 +83,7 @@ fun SinemaTypeCover(
                         )
                     )
                 }
-                else Modifier.background(Brush.linearGradient(listOf(hsvTone(hue, 0.95f), hsvTone(hue, 0.76f))))
+                else Modifier.background(Brush.linearGradient(listOf(hsvTone(hue, 0.90f), hsvTone(hue, 0.74f))))
             )
             .then(if (underStatusBar) Modifier else CoverDepthModifier)
             .clipToBounds()
@@ -191,7 +191,7 @@ fun coverIconFor(key: String?): ImageVector = coverTypeFor(key).icon()
 internal fun hsvTone(c: Color, v: Float): Color {
     val hsv = FloatArray(3)
     android.graphics.Color.colorToHSV(c.toArgb(), hsv)
-    hsv[1] = maxOf(hsv[1], 0.66f).coerceAtMost(0.95f)
+    hsv[1] = maxOf(hsv[1], 0.48f).coerceAtMost(0.62f)
     hsv[2] = v
     return Color(android.graphics.Color.HSVToColor(hsv))
 }

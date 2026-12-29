@@ -403,7 +403,9 @@ fun SinemaNavBar(
     onSelect: (Int) -> Unit,
     visible: Boolean,
     onPhoto: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Verilirse menü cam olur ve arkasındaki içeriği gösterir. */
+    camArka: CamArka? = null
 ) {
     val theme = LocalAppTheme.current
     val accent = theme.effectiveAccentColor
@@ -438,8 +440,10 @@ fun SinemaNavBar(
                 .background(
                     Brush.verticalGradient(
                         0f to page.copy(alpha = 0f),
-                        (28.dp / scrimH).coerceIn(0.05f, 0.9f) to page,   // ~28dp fade; bar + altı (inset dahil) TAM opak
-                        1f to page
+                        // düz menüde bar + altı TAM opak; cam menüde arkası görünsün diye hafif
+                        (28.dp / scrimH).coerceIn(0.05f, 0.9f) to page.copy(alpha = if (camArka == null) 1f else 0.40f),
+                        ((28.dp + 64.dp) / scrimH).coerceIn(0.1f, 0.95f) to page.copy(alpha = if (camArka == null) 1f else 0.92f),
+                        1f to page.copy(alpha = if (camArka == null) 1f else 0.97f)
                     )
                 )
         )
@@ -450,7 +454,10 @@ fun SinemaNavBar(
                 .widthIn(max = SinemaLayout.NavMax)
                 .fillMaxWidth()
                 .height(barH)
-                .sinemaRaised(barShape, SinemaRaise.Card, top = lerp(Sinema.Page, Color.White, 0.10f), bottom = lerp(Sinema.Page, Color.White, 0.06f))
+                .then(
+                    if (camArka == null) Modifier.sinemaRaised(barShape, SinemaRaise.Card, top = lerp(Sinema.Page, Color.White, 0.10f), bottom = lerp(Sinema.Page, Color.White, 0.06f))
+                    else Modifier.camYuzey(barShape, 32.dp, camArka, ton = 0.66f, renk = lerp(Sinema.Page, Color.White, 0.08f))
+                )
                 .padding(horizontal = 6.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
