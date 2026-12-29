@@ -22,6 +22,13 @@ val AppFontFamily = FontFamily(
     sora(FontWeight.Black)
 )
 
+/** Başlık ailesi: dar, ağır, eğik (Barlow Condensed, SIL OFL 1.1, docs/legal/OFL-BarlowCondensed.txt). Eğim yazı tipinin kendisinde; stil Normal kalır. */
+val BaslikFontFamily = FontFamily(
+    Font(R.font.barlow_condensed_bold_italic, FontWeight.Bold),
+    Font(R.font.barlow_condensed_extrabold_italic, FontWeight.ExtraBold),
+    Font(R.font.barlow_condensed_black_italic, FontWeight.Black)
+)
+
 val Typography = Typography(
     displayLarge = TextStyle(
         fontFamily = AppFontFamily,

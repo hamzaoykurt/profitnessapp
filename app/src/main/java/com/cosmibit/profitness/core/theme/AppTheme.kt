@@ -42,10 +42,10 @@ val AppThemeState.bg2: Color get() = when {
 }
 val AppThemeState.bg3: Color get() = when {
     surfaceStyle == SurfaceStyle.OLED     -> Color(0xFF151A21)
-    else                                  -> Color(0xFF2D2F38)
+    else                                  -> if (Sinema.koyu) Color(0xFF2B2B2C) else Color(0xFFE6E7EA)
 }
 val AppThemeState.stroke: Color get() = when {
-    else                                  -> Color(0xFF30323A)   // beyaz .09 / kart bileşkesi (opak: .copy(alpha) çağrıları için)
+    else                                  -> if (Sinema.koyu) Color(0xFF333334) else Color(0xFFE2E3E6)   // beyaz .09 / kart bileşkesi (opak: .copy(alpha) çağrıları için)
 }
 val AppThemeState.text0: Color get() = Sinema.Text
 val AppThemeState.text1: Color get() = Sinema.TextSecondary
@@ -109,6 +109,7 @@ val AppThemeState.accentTextColor: Color get() =
 
 /** Aydınlatarak [background] üstünde küçük metin kontrastı (>=4.5) sağlar; yalnız metin rengi içindir. */
 fun Color.lightenForTextContrast(background: Color, minRatio: Double = 4.5): Color {
+    if (background.relativeLuminance() > 0.5) return darkenForContrast(background, minRatio)
     var adjusted = copy(alpha = 1f)
     repeat(30) {
         if (adjusted.contrastRatio(background) >= minRatio) return adjusted
@@ -117,7 +118,7 @@ fun Color.lightenForTextContrast(background: Color, minRatio: Double = 4.5): Col
     return adjusted
 }
 
-/** c1 dolgu üstü yazı: her zaman koyu mürekkep #0E0F11 (beyaz-üstü-vurgu yok). */
+/** c1 / hi dolgu üstü yazı: beyaz (vurgu üstünde 4.5:1). */
 @Suppress("UnusedReceiverParameter")
 val AppThemeState.effectiveOnAccentColor: Color get() = Sinema.Ink
 

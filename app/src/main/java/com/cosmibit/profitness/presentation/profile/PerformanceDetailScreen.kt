@@ -87,7 +87,7 @@ import kotlin.math.sqrt
 // Yalnız ProfileState'teki gerçek veri; veri yoksa öğe gizlenir / boş durum.
 
 private val CoverHeight = 400.dp
-private val Dim = Sinema.White.copy(0.72f)
+private val Dim get() = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.72f)
 private val LabelStyle = Sinema.Label.copy(letterSpacing = 0.08.em)
 
 @Composable
@@ -96,7 +96,7 @@ private fun PText(
     size: Int,
     weight: FontWeight,
     modifier: Modifier = Modifier,
-    color: Color = Sinema.White,
+    color: Color = com.cosmibit.profitness.core.theme.Sinema.Text,
     letterSpacing: TextUnit = TextUnit.Unspecified,
     lineHeight: TextUnit = TextUnit.Unspecified,
     maxLines: Int = Int.MAX_VALUE,
@@ -313,7 +313,7 @@ private fun PerformanceCover(
                     loading -> {
                         SectionLabel(theme.t("Bu hafta", "This week"))
                         Spacer(Modifier.height(10.dp))
-                        Box(Modifier.size(width = 112.dp, height = 96.dp).clip(RoundedCornerShape(SinemaRadius.R16)).background(Sinema.White.copy(0.08f)))
+                        Box(Modifier.size(width = 112.dp, height = 96.dp).clip(RoundedCornerShape(SinemaRadius.R16)).background(com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.08f)))
                     }
                     empty -> {
                         PText(
@@ -332,7 +332,7 @@ private fun PerformanceCover(
                             SinemaFitText(
                                 n.toString(),
                                 style = Sinema.Display.copy(lineHeight = 0.9.em, letterSpacing = (-0.04).em),
-                                baseSp = 112f, floorSp = 56f, color = Sinema.White
+                                baseSp = 112f, floorSp = 56f, color = com.cosmibit.profitness.core.theme.Sinema.Text
                             )
                         }
                         Spacer(Modifier.height(12.dp))
@@ -425,8 +425,8 @@ private fun WeekRing(
                 val color = when {
                     full -> accent
                     active -> accent.copy(ringArcAlpha(level))
-                    isToday && !loading -> Sinema.White.copy(0.40f) // bugün, henüz antrenman yok
-                    else -> Sinema.White.copy(0.14f)
+                    isToday && !loading -> com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.40f) // bugün, henüz antrenman yok
+                    else -> com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.14f)
                 }
                 drawArc(color, start, sweep, false, arcTl, arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
             }
@@ -469,7 +469,7 @@ private fun RhythmSection(
                     SinemaFitText(
                         if (heroAvg) avgText else best.toString(),
                         style = Sinema.Metric.copy(lineHeight = 1.0.em, letterSpacing = (-0.03).em),
-                        baseSp = 56f, floorSp = 32f, color = Sinema.White, modifier = Modifier.weight(1f, fill = false)
+                        baseSp = 56f, floorSp = 32f, color = com.cosmibit.profitness.core.theme.Sinema.Text, modifier = Modifier.weight(1f, fill = false)
                     )
                     Spacer(Modifier.width(4.dp))
                     PText(if (heroAvg) perWeek else unitWorkouts, 16, FontWeight.SemiBold, modifier = Modifier.padding(bottom = 6.dp))
@@ -518,7 +518,7 @@ private fun RangeSegment(weeks: Int, onWeeks: (Int) -> Unit, english: Boolean) {
                     val segFs = androidx.compose.ui.platform.LocalDensity.current.fontScale
                     PText(
                         if (english) "$w wk" else "$w hf", if (segFs > 1.3f) (13 * 1.3f / segFs).toInt() else 13, if (sel) FontWeight.Bold else FontWeight.SemiBold,
-                        color = if (sel) accent else Sinema.White, maxLines = 1
+                        color = if (sel) accent else com.cosmibit.profitness.core.theme.Sinema.Text, maxLines = 1
                     )
                 }
             }
@@ -590,7 +590,7 @@ private fun RhythmChart(
                 val chosen = i == sel
                 if (c <= 0) {
                     val d = 6.dp.toPx()
-                    drawCircle(Sinema.White.copy(if (chosen) 0.5f else 0.20f), d / 2f, Offset(x + bw / 2f, size.height - d / 2f))
+                    drawCircle(com.cosmibit.profitness.core.theme.Sinema.Text.copy(if (chosen) 0.5f else 0.20f), d / 2f, Offset(x + bw / 2f, size.height - d / 2f))
                 } else {
                     val h = (capsuleFraction(c, best) * maxBar.toPx() * grow.value).coerceAtLeast(8.dp.toPx())
                     val full = isNow || chosen
@@ -600,7 +600,7 @@ private fun RhythmChart(
             if (best > 0) {
                 val y = size.height - avgFrac * maxBar.toPx()
                 drawLine(
-                    Sinema.White.copy(0.40f), Offset(0f, y), Offset(size.width, y), strokeWidth = 1.dp.toPx(),
+                    com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.40f), Offset(0f, y), Offset(size.width, y), strokeWidth = 1.dp.toPx(),
                     pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx()))
                 )
             }
@@ -686,7 +686,7 @@ private fun TotalRow(value: String, unit: String?, label: String, icon: ImageVec
             SinemaFitText(
                 value,
                 style = Sinema.Metric.copy(lineHeight = 1.0.em, letterSpacing = (-0.03).em),
-                baseSp = if (hero) 56f else 40f, floorSp = 24f, color = Sinema.White,
+                baseSp = if (hero) 56f else 40f, floorSp = 24f, color = com.cosmibit.profitness.core.theme.Sinema.Text,
                 modifier = Modifier.weight(1f, fill = false).alignByBaseline()
             )
             if (unit != null) {
@@ -730,7 +730,7 @@ private fun ExercisePoster(theme: AppThemeState, onClick: () -> Unit, modifier: 
             Spacer(Modifier.height(6.dp))
             PText(
                 theme.t("Ağırlık, süre, mesafe ve hareket bazlı gelişim", "Weight, duration, distance and movement-based progress"),
-                13, FontWeight.Normal, color = Sinema.White.copy(0.80f), lineHeight = 17.sp
+                13, FontWeight.Normal, color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.80f), lineHeight = 17.sp
             )
         }
         SinemaCapsule(
@@ -788,7 +788,7 @@ private fun BodySection(
                         SinemaFitText(
                             formatNumber(state.weightKg, 1, english),
                             style = Sinema.Metric.copy(lineHeight = 1.0.em),
-                            baseSp = 64f, floorSp = 32f, color = Sinema.White,
+                            baseSp = 64f, floorSp = 32f, color = com.cosmibit.profitness.core.theme.Sinema.Text,
                             modifier = Modifier.weight(1f, fill = false).alignByBaseline()
                         )
                         Spacer(Modifier.width(6.dp))
@@ -847,13 +847,13 @@ private fun BmiScale(bmi: Double, accent: Color, modifier: Modifier = Modifier) 
             var x = 0f
             widths.forEachIndexed { i, zw ->
                 drawRect(zoneColors[i].copy(alphas[i]), Offset(x, top), Size(zw, h))
-                if (i > 0) drawLine(Sinema.White.copy(0.30f), Offset(x, top), Offset(x, top + h), 1.dp.toPx())
+                if (i > 0) drawLine(com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.30f), Offset(x, top), Offset(x, top + h), 1.dp.toPx())
                 x += zw
             }
         }
         val cx = bmiScaleFraction(bmi) * w
         drawCircle(Color.Black.copy(0.35f), 8.dp.toPx(), Offset(cx, top + h / 2f))
-        drawCircle(Sinema.White, 6.dp.toPx(), Offset(cx, top + h / 2f))
+        drawCircle(com.cosmibit.profitness.core.theme.Sinema.Text, 6.dp.toPx(), Offset(cx, top + h / 2f))
     }
 }
 
@@ -874,7 +874,7 @@ private fun StreakSection(state: ProfileState, theme: AppThemeState, english: Bo
                 SinemaFitText(
                     state.currentStreak.toString(),
                     style = Sinema.Metric.copy(lineHeight = 1.0.em),
-                    baseSp = 64f, floorSp = 36f, color = Sinema.White,
+                    baseSp = 64f, floorSp = 36f, color = com.cosmibit.profitness.core.theme.Sinema.Text,
                     modifier = Modifier.weight(1f, fill = false).alignByBaseline()
                 )
                 Spacer(Modifier.width(6.dp))
@@ -884,7 +884,7 @@ private fun StreakSection(state: ProfileState, theme: AppThemeState, english: Bo
         if (state.longestStreak > 0) {
             val ratio = streakRatio(state.currentStreak, state.longestStreak)
             Box(
-                Modifier.padding(top = 14.dp).fillMaxWidth().height(10.dp).clip(CircleShape).background(Sinema.White.copy(0.12f))
+                Modifier.padding(top = 14.dp).fillMaxWidth().height(10.dp).clip(CircleShape).background(com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.12f))
             ) {
                 if (ratio > 0f) Box(Modifier.fillMaxWidth(ratio).fillMaxHeight().clip(CircleShape).background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(theme.accentHi, theme.accentColor))))
             }

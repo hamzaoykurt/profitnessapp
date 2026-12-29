@@ -309,7 +309,7 @@ private fun StepperField(
             val fit = maxWidth.value / (chars * 0.64f * minOf(actual, 1.15f))
             val sp = cappedDisplaySp(minOf(64f, fit).coerceAtLeast(26f), actual)
             val big = TextStyle(
-                fontFamily = AppFontFamily, fontWeight = FontWeight.ExtraBold, fontSize = sp.sp,
+                fontFamily = com.cosmibit.profitness.core.theme.BaslikFontFamily, fontWeight = FontWeight.Black, fontSize = sp.sp,
                 fontFeatureSettings = "tnum", textAlign = TextAlign.Center, color = Color.White
             )
             BasicTextField(
@@ -322,7 +322,7 @@ private fun StepperField(
                 modifier = Modifier.fillMaxWidth(),
                 decorationBox = { inner ->
                     Box(contentAlignment = Alignment.Center) {
-                        if (value.isEmpty()) Text(placeholder, style = big.copy(color = Color.White.copy(0.35f)), maxLines = 1)
+                        if (value.isEmpty()) Text(placeholder, style = big.copy(color = Color.White.copy(0.50f)), maxLines = 1)
                         inner()
                     }
                 }

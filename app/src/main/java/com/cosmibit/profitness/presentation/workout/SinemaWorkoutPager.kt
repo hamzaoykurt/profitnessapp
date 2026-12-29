@@ -136,6 +136,7 @@ import com.cosmibit.profitness.core.theme.raisedButtonSurface
 import com.cosmibit.profitness.core.theme.sinemaCapsuleGlass
 import com.cosmibit.profitness.core.theme.SinemaCapsule
 import com.cosmibit.profitness.core.theme.sinemaGlass
+import com.cosmibit.profitness.core.theme.baslikUpper
 import com.cosmibit.profitness.core.theme.sinemaUpper
 import com.cosmibit.profitness.core.theme.strings
 import com.cosmibit.profitness.core.theme.t
@@ -460,7 +461,7 @@ private fun PhotoLayer(
             url = url, modifier = Modifier.fillMaxSize(),
             requestWidthPx = 1080, requestHeightPx = 1920,
             alignment = Alignment.Center,
-            fallbackIconSize = 64.dp, fallbackIconBias = -0.2f, fallbackGradient = true
+            fallbackIconSize = 64.dp, fallbackIconBias = -0.2f, fallbackGradient = true, sert = true
         )
         if (!videoUrl.isNullOrBlank()) {
             SinemaVideo(url = videoUrl, posterUrl = null, playing = playVideo, modifier = Modifier.fillMaxSize())
@@ -479,9 +480,9 @@ internal fun Scrims(modifier: Modifier = Modifier, bottomAlpha: Float = 0.88f, s
             val h = size.height
             val topH = 380.dp.toPx().coerceAtMost(h)
             val botH = 470.dp.toPx().coerceAtMost(h)
-            val top = Brush.verticalGradient(0f to Sinema.scrim(0.82f), 0.55f to Sinema.scrim(0.62f), 1f to Color.Transparent, startY = 0f, endY = topH)
+            val top = Brush.verticalGradient(0f to Sinema.scrim(0.72f), 0.55f to Sinema.scrim(0.48f), 1f to Color.Transparent, startY = 0f, endY = topH)
             val bottom = Brush.verticalGradient(
-                0f to Color.Transparent, solidAt to Sinema.scrim(bottomAlpha), 1f to Sinema.scrim(bottomAlpha),
+                0f to Color.Transparent, solidAt to Sinema.scrim(bottomAlpha * 0.88f), 1f to Sinema.scrim(bottomAlpha * 0.88f),
                 startY = h - botH, endY = h
             )
             onDrawBehind {
@@ -572,7 +573,7 @@ private fun ExercisePage(
         val haze = remember { HazeState() }
         Box(Modifier.fillMaxSize().hazeSource(haze)) {
             PhotoLayer(photo, isSettled, animEnabled, offset, videoUrl = exercise.videoUrl, playVideo = isSettled)
-            Scrims(bottomAlpha = 0.65f, solidAt = 0.45f)
+            Scrims(bottomAlpha = 0.80f, solidAt = 0.55f)
             SweepLayer(sweepKey, animEnabled)
         }
 
@@ -610,7 +611,7 @@ private fun ExercisePage(
             // Başlık; dokununca da hareket detayı açılır (üstteki "Hareketi gör" hapıyla aynı eylem)
             val watch = theme.t("Hareketi gör", "Watch exercise")
             Text(
-                theme.exerciseCompactDisplayName(exercise.name), style = Sinema.Title, color = Color.White,
+                theme.exerciseCompactDisplayName(exercise.name).baslikUpper(theme), style = Sinema.Title.copy(fontSize = 38.sp), color = Color.White,
                 maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -820,14 +821,14 @@ private fun SetRow(
                 .size(28.dp)
                 .clip(CircleShape)
                 .then(
-                    if (active) Modifier.background(accent.copy(0.22f)).border(1.5.dp, accent, CircleShape)
+                    if (active) Modifier.background(accent)
                     else Modifier.border(1.5.dp, Color.White.copy(0.30f), CircleShape)
                 ),
             contentAlignment = Alignment.Center
         ) {
             Text(
-                "${index + 1}", color = if (active) accent else Sinema.Text,
-                fontSize = SinemaType.BodySm, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                "${index + 1}", color = if (active) onAcc else Sinema.Text,
+                fontSize = SinemaType.BodySm, fontWeight = FontWeight.Bold, maxLines = 1,
                 style = TextStyle(fontFamily = com.cosmibit.profitness.core.theme.AppFontFamily, fontFeatureSettings = "tnum")
             )
         }
@@ -838,7 +839,7 @@ private fun SetRow(
         } else {
             SetValueText(primary, numSize, Modifier.weight(1f))
         }
-        SetCheck(state, accent, measure, Sinema.Ink, toggleDescription, onToggle)
+        SetCheck(state, accent, measure, onAcc, toggleDescription, onToggle)
     }
 }
 
@@ -855,7 +856,7 @@ private fun SetValueText(v: SetValue, numSize: androidx.compose.ui.unit.TextUnit
     )
 }
 
-/** Onay dairesi: görsel 30dp, dokunma 48dp. Bekleyen halka beyaz .40 · aktif 2dp c1 · tamamlanan dolu c2 + Ink tik. */
+/** Onay dairesi: görsel 30dp, dokunma 48dp. Bekleyen halka beyaz .40 · aktif 2dp c1 · tamamlanan dolu c2 + beyaz tik. */
 @Composable
 private fun SetCheck(state: SetRowState, accent: Color, doneColor: Color, onDone: Color, description: String, onToggle: () -> Unit) {
     val done = state == SetRowState.Done
@@ -956,7 +957,7 @@ private fun CapsuleRow(
             fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,
             style = TextStyle(fontFeatureSettings = "tnum"), modifier = Modifier.weight(1f)
         )
-        CheckCircle(done, Sinema.Ink, measure, toggleDescription ?: if (done) theme.t("GERİ AL", "UNDO") else theme.t("TAMAMLA", "COMPLETE"), onToggle, height)
+        CheckCircle(done, theme.effectiveOnAccentColor, measure, toggleDescription ?: if (done) theme.t("GERİ AL", "UNDO") else theme.t("TAMAMLA", "COMPLETE"), onToggle, height)
     }
 }
 
@@ -1059,8 +1060,8 @@ private fun StartButton(label: String, dim: Boolean, onClick: () -> Unit) {
             Icon(SinemaIcons.Play, null, tint = theme.effectiveOnAccentColor, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(10.dp))
             Text(
-                label, color = theme.effectiveOnAccentColor, fontSize = SinemaType.BodyLg,
-                fontWeight = FontWeight.ExtraBold, letterSpacing = 0.08.em
+                label, color = theme.effectiveOnAccentColor, fontSize = 24.sp,
+                fontFamily = com.cosmibit.profitness.core.theme.BaslikFontFamily, fontWeight = FontWeight.Black, letterSpacing = 0.5.sp
             )
         }
     }
@@ -1090,7 +1091,7 @@ private fun DayPreviewPage(st: WorkoutDayState?, showText: Boolean = true) {
             Modifier.fillMaxSize().padding(horizontal = 16.dp).padding(bottom = SinemaContentBottom + navInset() + 24.dp),
             verticalArrangement = Arrangement.Bottom
         ) {
-            Text(compactWorkoutTitle(st.day.title, theme), style = Sinema.Display.copy(fontSize = 40.sp), color = Color.White, maxLines = 2)
+            Text(compactWorkoutTitle(st.day.title, theme).baslikUpper(theme), style = Sinema.Display.copy(fontSize = 40.sp), color = Color.White, maxLines = 2)
             Spacer(Modifier.height(8.dp))
             Text(
                 theme.t("${st.day.exercises.size} hareket", "${st.day.exercises.size} exercises"),
@@ -1155,7 +1156,7 @@ private fun CelebrationPage(
             val pct = rememberSinemaCount(if (played) 100 else 0)
             Text(theme.t("%$pct", "$pct%"), style = Sinema.Display, color = Color.White, maxLines = 1)
             Spacer(Modifier.height(6.dp))
-            Text(programTitle, style = Sinema.Title, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(programTitle.baslikUpper(theme), style = Sinema.Title, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
             // Özet: yalnız gerçek kayıttan (set sayısı + hacim); hacim 0 ise gösterilmez.
             Spacer(Modifier.height(14.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {

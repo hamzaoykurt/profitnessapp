@@ -26,7 +26,7 @@ class AccentTextContrastTest {
 
     @Test fun inkOnAccentFill() {
         val r = ratio(theme.effectiveOnAccentColor, theme.accentColor)
-        assertTrue("ink/c1 = $r", r >= 7.0)
+        assertTrue("ink/c1 = $r", r >= 4.5) // ateş kırmızısı: AA
         assertTrue(ratio(theme.effectiveOnAccentColor, theme.accentPress) >= 4.5)
         // c2 (#FF7A6E) üstü ink: tamamlanan set onay diski (örtü, metin değil)
         assertTrue(ratio(theme.effectiveOnAccentColor, theme.accentHi) >= 4.5)
@@ -43,9 +43,9 @@ class AccentTextContrastTest {
     @Test fun accentTextOnSurfaces() = assertAll("accentText", theme.accentTextColor)
     @Test fun accentFillAsTextOnSurfaces() = assertAll("c1", theme.accentColor)
     @Test fun accentHiTextOnSurfaces() {
-        // c2 açık #FFB8AE metin/rozet yazısı ≥4.5 (c2 çıplak ≥4.5 olması şart değil: ikon eşiği yukarıda ≥3.0)
+        // c2 açık #FF7A57 metin/rozet yazısı ≥4.5 (c2 çıplak ≥4.5 olması şart değil: ikon eşiği yukarıda ≥3.0)
         assertAll("hiText", theme.accentHiTextColor)
-        assertTrue(theme.accentHiTextColor == androidx.compose.ui.graphics.Color(0xFFFFB7AE))
+        assertTrue(theme.accentHiTextColor == androidx.compose.ui.graphics.Color(0xFFFF7A57))
     }
     @Test fun rewardGoldTextOnSurfaces() {
         assertAll("gold", theme.rewardGold)

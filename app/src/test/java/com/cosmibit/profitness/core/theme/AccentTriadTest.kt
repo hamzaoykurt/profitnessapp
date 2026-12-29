@@ -5,30 +5,30 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Renk v3 (palet.html P1 Güneş + Pembe): tek sabit tema + geriye uyum köprüsü. */
+/** Renk v4 "Tempo" (ateş kırmızısı): tek sabit tema + geriye uyum köprüsü. */
 @Suppress("DEPRECATION")
 class AccentTriadTest {
     private val theme = AppThemeState()
 
-    @Test fun gunesTokensMatchDirection() {
+    @Test fun tempoTokensMatchDirection() {
         val p = SinemaPalette.Current
-        assertEquals(SinemaPalette.Gunes, p)
-        assertEquals(Color(0xFFF4BB58), p.c1)
-        assertEquals(Color(0xFFDDA646), p.press)
-        assertEquals(Color(0xFFEC7C6E), p.hi)
-        assertEquals(Color(0xFFFFB7AE), p.hiText)
-        assertEquals(Color(0xFF3F3218), p.soft)
+        assertEquals(SinemaPalette.Tempo, p)
+        assertEquals(Color(0xFFFF5529), p.c1)
+        assertEquals(Color(0xFFE8461A), p.press)
+        assertEquals(Color(0xFFFF5529), p.hi)
+        assertEquals(Color(0xFFFF7A57), p.hiText)
+        assertEquals(Color(0xFF36170F), p.soft)
         assertEquals(0.07f, p.glowAlpha)
         assertEquals(0.07f, SinemaBackdropTopAlpha)
     }
 
     @Test fun publicApiReadsPalette() {
-        assertEquals(SinemaPalette.Gunes.c1, theme.accentColor)
-        assertEquals(SinemaPalette.Gunes.c1, theme.effectiveAccentColor)
-        assertEquals(SinemaPalette.Gunes.hi, theme.accentHi)
-        assertEquals(SinemaPalette.Gunes.press, theme.accentPress)
-        assertEquals(Color(0xFFFFD23F), theme.rewardGold)
-        assertEquals(Color(0xFFFFB7AE), theme.accentHiTextColor)
+        assertEquals(SinemaPalette.Tempo.c1, theme.accentColor)
+        assertEquals(SinemaPalette.Tempo.c1, theme.effectiveAccentColor)
+        assertEquals(SinemaPalette.Tempo.hi, theme.accentHi)
+        assertEquals(SinemaPalette.Tempo.press, theme.accentPress)
+        assertEquals(Color(0xFFFF8A5C), theme.rewardGold)
+        assertEquals(Color(0xFFFF7A57), theme.accentHiTextColor)
         assertEquals(theme.rewardGold, theme.rewardGoldTextColor)
         assertEquals(Sinema.Ink, theme.effectiveOnAccentColor)
     }

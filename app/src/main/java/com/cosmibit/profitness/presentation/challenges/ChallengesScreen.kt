@@ -697,7 +697,7 @@ private fun ChallengeInviteRow(
             modifier = Modifier
                 .height(48.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(0.14f))
+                .background(com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.14f))
                 .clickable(enabled = !inFlight && status != CardStatus.Ended && !challenge.isCompleted) { onAccept() }
                 .padding(horizontal = 16.dp),
             contentAlignment = Alignment.Center
@@ -780,7 +780,7 @@ private fun ChallengeFiltersDialog(
     onDismiss: () -> Unit
 ) {
     val theme = LocalAppTheme.current
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Sinema.surface(theme), contentColor = Color.White) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Sinema.surface(theme), contentColor = com.cosmibit.profitness.core.theme.Sinema.Text) {
         Column(Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp).navigationBarsPadding()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(theme.t("Challenge filtreleri", "Challenge filters"), style = MaterialTheme.typography.headlineSmall, color = theme.text0, modifier = Modifier.weight(1f))
@@ -836,12 +836,12 @@ private fun FilterChip(
         Modifier
             .heightIn(min = 34.dp)
             .clip(shape)
-            .background(Color.White.copy(if (active) 0.22f else 0.08f))
+            .background(com.cosmibit.profitness.core.theme.Sinema.Text.copy(if (active) 0.22f else 0.08f))
             .clickable(role = androidx.compose.ui.semantics.Role.Tab, onClick = onClick)
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(label, color = if (active) Color.White else Color.White.copy(0.75f), fontSize = SinemaType.Caption, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.6.sp, maxLines = 1)
+        Text(label, color = if (active) com.cosmibit.profitness.core.theme.Sinema.Text else com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.75f), fontSize = SinemaType.Caption, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.6.sp, maxLines = 1)
     }
 }
 
@@ -902,12 +902,12 @@ private fun ScopeChip(
         modifier = modifier
             .fillMaxHeight()
             .clip(shape)
-            .then(if (isActive) Modifier.background(Color.White.copy(0.22f)) else Modifier)
+            .then(if (isActive) Modifier.background(com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.22f)) else Modifier)
             .clickable(role = androidx.compose.ui.semantics.Role.Tab, onClick = onClick),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment     = Alignment.CenterVertically
     ) {
-        val fg = if (isActive) Color.White else Color.White.copy(0.75f)
+        val fg = if (isActive) com.cosmibit.profitness.core.theme.Sinema.Text else com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.75f)
         Icon(icon, null, tint = fg, modifier = Modifier.size(14.dp))
         Spacer(Modifier.width(6.dp))
         Text(label, color = fg, fontSize = SinemaType.Caption, fontWeight = FontWeight.ExtraBold, maxLines = 1)

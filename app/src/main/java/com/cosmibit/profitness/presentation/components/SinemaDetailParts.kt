@@ -60,6 +60,7 @@ import com.cosmibit.profitness.core.theme.SinemaGoButton
 import com.cosmibit.profitness.core.theme.effectiveAccentColor
 import com.cosmibit.profitness.core.theme.sinemaCard
 import com.cosmibit.profitness.core.theme.accentHi
+import com.cosmibit.profitness.core.theme.baslikUpper
 import com.cosmibit.profitness.core.theme.sinemaUpper
 import com.cosmibit.profitness.core.theme.t
 import com.cosmibit.profitness.core.theme.SinemaType
@@ -95,7 +96,7 @@ fun SinemaDetailHeader(
             trailing?.invoke(this)
         }
         Spacer(Modifier.height(20.dp))
-        Text(title, style = Sinema.ScreenTitle, color = Sinema.text(theme), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(title.baslikUpper(theme), style = Sinema.ScreenTitle, color = Sinema.text(theme), maxLines = 2, overflow = TextOverflow.Ellipsis)
         // imza çizgisi: mercan -> amber
         Box(Modifier.padding(top = 8.dp).width(44.dp).height(3.dp).clip(androidx.compose.foundation.shape.CircleShape).background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(theme.accentHi, theme.accentColor))))
         if (!subtitle.isNullOrBlank()) {

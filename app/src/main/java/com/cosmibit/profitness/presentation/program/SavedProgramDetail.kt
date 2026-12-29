@@ -76,9 +76,9 @@ fun SavedProgramDetail(
                         .sinemaClickable(role = Role.Button, onClick = onEdit, scale = 0.97f),
                     horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Rounded.Edit, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Edit, null, tint = com.cosmibit.profitness.core.theme.Sinema.Text, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text(theme.t("Düzenle", "Edit"), color = Color.White, fontSize = SinemaType.BodySm, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+                    Text(theme.t("Düzenle", "Edit"), color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.BodySm, fontWeight = FontWeight.ExtraBold, maxLines = 1)
                 }
                 Box(Modifier.weight(1.4f)) {
                     if (program.isActive) {

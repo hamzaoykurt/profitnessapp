@@ -12,6 +12,7 @@ import com.cosmibit.profitness.core.theme.SinemaRadius
 import com.cosmibit.profitness.core.theme.SinemaBackdrop
 import com.cosmibit.profitness.core.theme.sinemaCard
 import com.cosmibit.profitness.core.theme.SinemaCapsule
+import com.cosmibit.profitness.core.theme.accentHiTextColor
 import com.cosmibit.profitness.core.theme.accentHi
 import com.cosmibit.profitness.core.theme.rewardGold
 import androidx.compose.ui.semantics.selected
@@ -298,7 +299,7 @@ fun CreateChallengeOverlay(
                     .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
                     .background(Sinema.scrim(1f))
             ) {
-                SinemaTypeCover(icon = coverIconFor(sceneCategory), hue = coverHueFor(sceneCategory), modifier = Modifier.matchParentSize(), ghostSize = 96.dp, underStatusBar = true)
+                SinemaTypeCover(icon = coverIconFor(sceneCategory), hue = coverHueFor(sceneCategory), modifier = Modifier.matchParentSize(), ghostSize = 96.dp, underStatusBar = com.cosmibit.profitness.core.theme.Sinema.koyu)
                 Column(
                     Modifier.matchParentSize().safeTopPadding().padding(horizontal = 16.dp).padding(top = 12.dp, bottom = 20.dp),
                     verticalArrangement = Arrangement.SpaceBetween
@@ -1635,7 +1636,7 @@ private fun ChoiceCapsule(
         selected = false, onClick = onClick, height = height,
         edge = if (active) c1 else null,
         contentPadding = contentPadding, horizontalArrangement = horizontalArrangement
-    ) { content(if (active) c1 else Sinema.Text) }
+    ) { content(if (active) theme.accentHiTextColor else Sinema.Text) }
 }
 
 @Composable

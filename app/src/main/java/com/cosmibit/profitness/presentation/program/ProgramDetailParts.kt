@@ -90,7 +90,7 @@ internal fun ProgramBigStats(items: List<Pair<String, String>>) {
                 Icon(icons[i % icons.size], null, tint = if (i == 0) theme.effectiveOnAccentColor else lerp(tint, Color.White, 0.35f), modifier = Modifier.size(20.dp))
                 Spacer(Modifier.height(8.dp))
                 Text(value, color = if (i == 0) theme.effectiveOnAccentColor else Sinema.text(theme), fontSize = 26.sp, fontWeight = FontWeight.Black, maxLines = 1, softWrap = false)
-                Text(label, color = if (i == 0) theme.effectiveOnAccentColor.copy(0.75f) else Sinema.textSecondary(theme), fontSize = SinemaType.Caption, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(label, color = if (i == 0) theme.effectiveOnAccentColor else Sinema.textSecondary(theme), fontSize = SinemaType.Caption, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

@@ -217,12 +217,12 @@ fun DashboardScreen(onThemeChange: (AppThemeState) -> Unit, onLogout: () -> Unit
     // geri yazabildiği için ikinci kez uygulanır.
     val statusView = androidx.compose.ui.platform.LocalView.current
     val coverTab = true   // tüm sekmeler foto/koyu kapaklı: durum çubuğu ikonları hep açık
-    LaunchedEffect(coverTab) {
+    LaunchedEffect(com.cosmibit.profitness.core.theme.Sinema.koyu) {
         val window = (statusView.context as? android.app.Activity)?.window ?: return@LaunchedEffect
         val controller = androidx.core.view.WindowCompat.getInsetsController(window, statusView)
-        controller.isAppearanceLightStatusBars = false   // tek koyu tema: durum çubuğu ikonları hep açık
+        controller.isAppearanceLightStatusBars = !com.cosmibit.profitness.core.theme.Sinema.koyu
         delay(350)
-        controller.isAppearanceLightStatusBars = false
+        controller.isAppearanceLightStatusBars = !com.cosmibit.profitness.core.theme.Sinema.koyu
     }
 
     val restTimer by workoutViewModel.restTimer.collectAsStateWithLifecycle()

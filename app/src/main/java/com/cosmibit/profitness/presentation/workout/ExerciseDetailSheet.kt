@@ -1,5 +1,8 @@
 package com.cosmibit.profitness.presentation.workout
 
+import com.cosmibit.profitness.core.theme.camKaynak
+import com.cosmibit.profitness.core.theme.camYuzey
+import com.cosmibit.profitness.core.theme.rememberCamArka
 import com.cosmibit.profitness.core.theme.SinemaRaise
 import com.cosmibit.profitness.core.theme.sinemaRaised
 import com.cosmibit.profitness.presentation.components.safeTopPadding
@@ -143,52 +146,57 @@ fun ExerciseDetailSheet(
         }
     }
 
+    val camArka = rememberCamArka()
+
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
         FullScreenDialogWindow()
         Box(Modifier.fillMaxSize().background(Color.Black)) {
-            // ── Tam ekran medya: dikey video (yoksa foto). Dokununca ses aç/kapat; panel açıkken dokunma paneli kapatır ──
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
-                        if (expanded) expanded = false
-                        else if (videoUrl != null) { muted = !muted; soundHintKey++ }
-                    }
-            ) {
-                if (videoUrl != null) {
-                    SinemaVideo(url = videoUrl, posterUrl = photoUrl, playing = true, muted = muted, modifier = Modifier.fillMaxSize())
-                } else {
-                    run {
-                        val imageRequest = remember(context, photoUrl) {
-                            ImageRequest.Builder(context).data(photoUrl).size(1080, 1920)
-                                .memoryCacheKey(photoUrl).crossfade(false).build()
+            // cam kartların arkasında görünen katman: medya + karartmalar
+            Box(Modifier.fillMaxSize().camKaynak(camArka)) {
+                // ── Tam ekran medya: dikey video (yoksa foto). Dokununca ses aç/kapat; panel açıkken dokunma paneli kapatır ──
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+                            if (expanded) expanded = false
+                            else if (videoUrl != null) { muted = !muted; soundHintKey++ }
                         }
-                        AsyncImage(
-                            model = imageRequest,
-                            contentDescription = theme.t("Hareket gösterimi", "Movement demonstration"),
-                            modifier = Modifier.fillMaxSize(),
-                            contentScale = ContentScale.Crop
-                        )
+                ) {
+                    if (videoUrl != null) {
+                        SinemaVideo(url = videoUrl, posterUrl = photoUrl, playing = true, muted = muted, modifier = Modifier.fillMaxSize())
+                    } else {
+                        run {
+                            val imageRequest = remember(context, photoUrl) {
+                                ImageRequest.Builder(context).data(photoUrl).size(1080, 1920)
+                                    .memoryCacheKey(photoUrl).crossfade(false).build()
+                            }
+                            AsyncImage(
+                                model = imageRequest,
+                                contentDescription = theme.t("Hareket gösterimi", "Movement demonstration"),
+                                modifier = Modifier.fillMaxSize(),
+                                contentScale = ContentScale.Crop
+                            )
+                        }
                     }
                 }
+                Box(
+                    Modifier
+                        .align(Alignment.TopCenter)
+                        .fillMaxWidth()
+                        .height(160.dp)
+                        .background(Brush.verticalGradient(listOf(Color.Black.copy(0.50f), Color.Transparent)))
+                )
+                Box(
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .height(300.dp)
+                        .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(0.72f))))
+                )
             }
-            Box(
-                Modifier
-                    .align(Alignment.TopCenter)
-                    .fillMaxWidth()
-                    .height(160.dp)
-                    .background(Brush.verticalGradient(listOf(Color.Black.copy(0.50f), Color.Transparent)))
-            )
-            Box(
-                Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .height(300.dp)
-                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(0.72f))))
-            )
 
             AnimatedVisibility(
                 visible = showSoundHint,
@@ -231,7 +239,7 @@ fun ExerciseDetailSheet(
                         .fillMaxWidth()
                         .safeBottomPadding()
                         .padding(horizontal = gutter, vertical = 16.dp)
-                        .sinemaRaised(RoundedCornerShape(SinemaRadius.R28), SinemaRaise.Card)   // opak: parlak foto üstünde okunur
+                        .camYuzey(RoundedCornerShape(SinemaRadius.R28), SinemaRadius.R28, camArka, ton = 0.55f)
                         .pointerInput(Unit) {
                             detectVerticalDragGestures(
                                 onDragStart = { drag = 0f },
@@ -295,7 +303,7 @@ fun ExerciseDetailSheet(
                         .widthIn(max = SinemaLayout.ContentMaxReading)
                         .fillMaxWidth()
                         .fillMaxHeight(0.88f)
-                        .sinemaGlass(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), fillAlpha = 0.94f)
+                        .camYuzey(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), 28.dp, camArka, ton = 0.68f)
                 ) {
                     Box(
                         Modifier

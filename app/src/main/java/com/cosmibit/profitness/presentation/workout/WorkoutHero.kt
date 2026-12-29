@@ -82,6 +82,12 @@ fun exercisePrescription(e: Exercise, activityBased: Boolean, theme: AppThemeSta
 
 private const val SceneMaxRequestPx = 2048
 
+/** Doygunluk .30, kontrast 1.30, siyah nokta aşağı. */
+private val SertTon = ColorMatrix().apply {
+    setToSaturation(0.30f)
+    for (r in 0..2) { for (c in 0..2) this[r, c] *= 1.30f; this[r, 4] = -38f }
+}
+
 /**
  * Görsel + yedek. Yedek (görsel yok / yükleniyor / hata) aynı: koyu gradyan + ikon.
  * Görsel gelince 250ms crossfade (sistem animasyonları kapalıysa anında).
@@ -94,6 +100,8 @@ fun SceneImage(
     requestHeightPx: Int = 960,
     alignment: Alignment = Alignment.Center,
     grayscale: Boolean = false,
+    /** Sert film tonu: renk kısılır, kontrast artar, gölge siyaha iner. */
+    sert: Boolean = false,
     fallbackIcon: ImageVector = Icons.Rounded.FitnessCenter,
     fallbackIconSize: Dp = 24.dp,
     fallbackIconBias: Float = 0f,
@@ -131,8 +139,9 @@ fun SceneImage(
                     .crossfade(if (animate) 250 else 0)
                     .build()
             }
-            val filter = remember(grayscale) {
-                if (grayscale) ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }) else null
+            val filter = remember(grayscale, sert) {
+                if (sert) ColorFilter.colorMatrix(SertTon)
+                else if (grayscale) ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }) else null
             }
             AsyncImage(
                 model = request,

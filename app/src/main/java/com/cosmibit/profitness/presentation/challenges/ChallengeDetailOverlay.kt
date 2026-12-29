@@ -820,11 +820,11 @@ private fun OwnerActionMenu(
         if (canEdit) {
             DropdownMenuItem(
                 text = {
-                    Text(theme.t("Düzenle", "Edit"), color = Color.White, fontSize = SinemaType.Body, fontWeight = FontWeight.Bold)
+                    Text(theme.t("Düzenle", "Edit"), color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.Body, fontWeight = FontWeight.Bold)
                 },
-                leadingIcon = { Icon(Icons.Rounded.Edit, null, tint = Color.White.copy(0.8f), modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(Icons.Rounded.Edit, null, tint = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.8f), modifier = Modifier.size(18.dp)) },
                 onClick = onEdit,
-                colors = MenuDefaults.itemColors(textColor = Color.White)
+                colors = MenuDefaults.itemColors(textColor = com.cosmibit.profitness.core.theme.Sinema.Text)
             )
         }
         DropdownMenuItem(

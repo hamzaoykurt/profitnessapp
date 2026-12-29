@@ -146,7 +146,7 @@ fun SinemaErrorState(
  */
 @Composable
 fun Modifier.sinemaShimmer(shape: Shape = RoundedCornerShape(SinemaRadius.R12)): Modifier {
-    val base = Color.White.copy(0.06f)
+    val base = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.06f)
     if (!rememberSinemaMotionOn()) return this.clip(shape).background(base)
     val phase by rememberInfiniteTransition(label = "sinema_skeleton").animateFloat(
         initialValue = -0.6f, targetValue = 1.6f,
@@ -159,7 +159,7 @@ fun Modifier.sinemaShimmer(shape: Shape = RoundedCornerShape(SinemaRadius.R12)):
         val x = phase * w
         drawRect(
             brush = Brush.linearGradient(
-                0f to Color.Transparent, 0.5f to Color.White.copy(0.07f), 1f to Color.Transparent,
+                0f to Color.Transparent, 0.5f to com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.07f), 1f to Color.Transparent,
                 start = Offset(x - w * 0.4f, 0f), end = Offset(x + w * 0.4f, size.height)
             )
         )

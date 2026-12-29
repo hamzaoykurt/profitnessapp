@@ -67,45 +67,9 @@ fun rememberSinemaMotionOn(): Boolean {
     }
 }
 
-/**
- * SAYFA ZEMİNİ — TEK KAYNAK (.ekip/yon-cam-siyah.md "Sayfa zemini sistemi", seçenek C).
- * Her sayfada aynı, SABİT (animasyon yok, içerikle kaymaz): zemin #0C0D10;
- * TEK ışık (yon-renk-v2 `.bd`): r520 merkez (180, −40), c1 α tema değeri → %55'te α×.35 → 0; alt ışık YOK (leke yok);
- * alt 380dp: saydam → (alt−84dp) sayfa rengi %45. Ölçüler 360dp genişlik çizimine göre ekran genişliğiyle ölçeklenir.
- * Tek çizim: 1 radyal + 1 dikey degrade, Brush'lar drawWithCache'te (kare başı ayırma yok).
- */
+/** SAYFA ZEMİNİ, TEK KAYNAK: her sayfada kömür siyahı üstünde yavaş akan eğik şeritler ([SporZemin]). */
 @Composable
-fun SinemaBackdrop(modifier: Modifier = Modifier) {
-    val theme = LocalAppTheme.current
-    val accent = Color(0xFFFFD9A0)   // sıcak-nötr ışık (saf amber kahve/zeytin lekesi yapıyordu)
-    val glowA = theme.palette.glowAlpha
-    Spacer(
-        modifier
-            .fillMaxSize()
-            .drawWithCache {
-                val k = (size.width / 360.dp.toPx()).coerceIn(com.cosmibit.profitness.core.ui.SinemaLayout.BackdropScaleMin, com.cosmibit.profitness.core.ui.SinemaLayout.BackdropScaleMax)   // çizim çerçevesi 360dp → ekran; geniş ekranda ışık ekranı kaplamaz
-                fun d(v: Float) = v.dp.toPx() * k
-                val c1 = Offset(d(180f), d(-40f))
-                val r1 = d(360f)
-                val o1 = Brush.radialGradient(
-                    0f to accent.copy(glowA), 0.45f to accent.copy(glowA * 0.35f), 1f to Color.Transparent,
-                    center = c1, radius = r1
-                )
-                val sh = d(380f).coerceAtMost(size.height)
-                val shTop = size.height - sh
-                val solidFrom = if (sh > 0f) ((sh - d(84f)) / sh).coerceIn(0f, 1f) else 1f
-                val scrim = Brush.verticalGradient(
-                    0f to Color.Transparent, solidFrom to Sinema.scrim(0.45f), 1f to Sinema.scrim(0.45f),
-                    startY = shTop, endY = size.height
-                )
-                onDrawBehind {
-                    drawRect(Sinema.Page)
-                    drawCircle(o1, radius = r1, center = c1)
-                    drawRect(scrim, topLeft = Offset(0f, shTop), size = androidx.compose.ui.geometry.Size(size.width, sh))
-                }
-            }
-    )
-}
+fun SinemaBackdrop(modifier: Modifier = Modifier) = SporZemin(modifier)
 
 /** Tepe ışığı gücü (sayfaya göre DEĞİŞMEZ): etkin temanın değeri (.15). Alt ışık kaldırıldı. */
 val SinemaBackdropTopAlpha: Float get() = SinemaPalette.Current.glowAlpha
@@ -155,7 +119,7 @@ fun SinemaCapsule(
     val accent = theme.effectiveAccentColor
     val solid = selected && !neutralSelected
     val softOn = soft && !glass && !solid && fillColor == null && !(selected && neutralSelected)
-    val fg = if (solid || (fillColor != null && !glass)) theme.effectiveOnAccentColor else if (selected && neutralSelected) Sinema.Ink else if (softOn) theme.accentHiTextColor else Sinema.Text
+    val fg = if (solid || (fillColor != null && !glass)) theme.effectiveOnAccentColor else if (selected && neutralSelected) theme.effectiveOnAccentColor else if (softOn) theme.accentHiTextColor else Sinema.Text
     val src = remember { MutableInteractionSource() }
     val haptic = LocalHapticFeedback.current
     Row(
@@ -260,7 +224,7 @@ fun SinemaGoButton(
         if (pressed) 0.96f else 1f, SinemaMotion.press(), label = "go_scale"
     )
     val haptic = LocalHapticFeedback.current
-    val shape = RoundedCornerShape(28.dp)
+    val shape = RoundedCornerShape(SinemaRadius.R24)
     Box(
         modifier
             .fillMaxWidth()
@@ -276,8 +240,8 @@ fun SinemaGoButton(
             Icon(icon, null, tint = theme.effectiveOnAccentColor, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(10.dp))
             Text(
-                label, color = theme.effectiveOnAccentColor, fontSize = 16.sp,
-                fontWeight = FontWeight.Bold, letterSpacing = 0.sp, maxLines = 1
+                label.sinemaUpper(theme), color = theme.effectiveOnAccentColor, fontSize = 22.sp, fontFamily = BaslikFontFamily,
+                fontWeight = FontWeight.Black, letterSpacing = 0.5.sp, maxLines = 1
             )
         }
     }

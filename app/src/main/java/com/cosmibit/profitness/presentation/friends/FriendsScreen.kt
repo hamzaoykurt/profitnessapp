@@ -96,14 +96,14 @@ fun FriendsTab(
         // Zemin: DashboardScreen kökündeki tek SinemaBackdrop (ikinci zemin çizilmez)
         Column(Modifier.fillMaxSize().padding(top = topPadding)) {
             Text(
-                theme.t("Topluluk", "Community"), style = Sinema.ScreenTitle, color = Color.White,
+                theme.t("TOPLULUK", "COMMUNITY"), style = Sinema.ScreenTitle, color = com.cosmibit.profitness.core.theme.Sinema.Text,
                 modifier = Modifier.padding(horizontal = 20.dp).padding(top = 4.dp)
             )
             Text(
                 if (state.following.isNotEmpty())
                     theme.t("${state.following.size} kişiyi takip ediyorsun", "You follow ${state.following.size} people")
                 else theme.t("Kişi bul, takip et, birlikte çalış", "Find people, follow, train together"),
-                color = Color.White.copy(0.70f), fontSize = SinemaType.Body,
+                color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.70f), fontSize = SinemaType.Body,
                 modifier = Modifier.padding(horizontal = 20.dp).padding(top = 4.dp, bottom = 14.dp)
             )
 
@@ -124,7 +124,7 @@ fun FriendsTab(
                             item {
                                 Text(
                                     theme.t("Kullanıcı bulunamadı. Farklı bir isim veya @kullanıcıadı dene.", "User not found. Try another name or @username."),
-                                    color = Color.White.copy(0.70f), fontSize = SinemaType.Body, textAlign = TextAlign.Center,
+                                    color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.70f), fontSize = SinemaType.Body, textAlign = TextAlign.Center,
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 32.dp)
                                 )
                             }
@@ -148,12 +148,12 @@ fun FriendsTab(
                         Spacer(Modifier.height(18.dp))
                         Text(
                             theme.t("Henüz kimseyi takip etmiyorsun", "You are not following anyone yet"),
-                            color = Color.White, fontSize = SinemaType.Headline, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center
+                            color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.Headline, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center
                         )
                         Spacer(Modifier.height(8.dp))
                         Text(
                             theme.t("Takip ettiklerin burada büyük kartlarda görünür.", "People you follow show up here as big cards."),
-                            color = Color.White.copy(0.65f), fontSize = SinemaType.Body, lineHeight = 20.sp, textAlign = TextAlign.Center
+                            color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.65f), fontSize = SinemaType.Body, lineHeight = 20.sp, textAlign = TextAlign.Center
                         )
                         Spacer(Modifier.height(24.dp))
                         SinemaGoButton(
@@ -195,7 +195,7 @@ private fun SectionLabel(text: String) {
     Row(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         com.cosmibit.profitness.core.theme.SinemaLabelDot()
         Spacer(Modifier.width(8.dp))
-        Text(text, style = Sinema.Label, color = Color.White.copy(0.70f))
+        Text(text, style = Sinema.Label, color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.70f))
     }
 }
 
@@ -215,13 +215,13 @@ private fun SearchCapsule(
         Icon(Icons.Rounded.Search, null, tint = fg.copy(0.75f), modifier = Modifier.size(18.dp))
         Box(Modifier.weight(1f)) {
             if (value.isEmpty()) {
-                Text(theme.t("@kullanıcıadı veya isim", "@username or name"), color = Color.White.copy(0.60f), fontSize = SinemaType.Body)
+                Text(theme.t("@kullanıcıadı veya isim", "@username or name"), color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.60f), fontSize = SinemaType.Body)
             }
             BasicTextField(
                 value = value,
                 onValueChange = onChange,
                 singleLine = true,
-                textStyle = TextStyle(color = Color.White, fontSize = SinemaType.Body, fontWeight = FontWeight.Medium),
+                textStyle = TextStyle(color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.Body, fontWeight = FontWeight.Medium),
                 cursorBrush = SolidColor(accent),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 modifier = Modifier.fillMaxWidth().focusRequester(focus)
@@ -280,21 +280,21 @@ private fun FollowingCard(user: UserSummary, onTap: () -> Unit, onFollow: () -> 
                         modifier = Modifier.fillMaxSize().clip(CircleShape)
                     )
                 } else {
-                    Text(user.displayName.take(1).uppercase(), color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(user.displayName.take(1).uppercase(), color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = 32.sp, fontWeight = FontWeight.ExtraBold)
                 }
             }
             Spacer(Modifier.height(12.dp))
             Text(
-                user.displayName, color = Color.White, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold,
+                user.displayName, color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center
             )
             Text(
                 listOfNotNull(user.username?.let { "@$it" }, if (user.isMutual) theme.t("ARKADAŞ", "FRIEND") else null).joinToString(" · "),
-                color = Color.White.copy(0.65f), fontSize = SinemaType.Caption, maxLines = 1, overflow = TextOverflow.Ellipsis
+                color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.65f), fontSize = SinemaType.Caption, maxLines = 1, overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.weight(1f))
             Row(verticalAlignment = Alignment.Bottom) {
-                Text(xpFormat.format(user.totalXp), style = Sinema.Metric.copy(fontSize = 34.sp), color = Color.White, maxLines = 1)
+                Text(xpFormat.format(user.totalXp), style = Sinema.Metric.copy(fontSize = 34.sp), color = com.cosmibit.profitness.core.theme.Sinema.Text, maxLines = 1)
                 Text(
                     "XP", color = theme.accentHiTextColor, fontSize = SinemaType.Caption, fontWeight = FontWeight.ExtraBold,
                     modifier = Modifier.padding(start = 6.dp, bottom = 5.dp)
@@ -327,27 +327,27 @@ private fun UserRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Box(
-            modifier = Modifier.size(48.dp).clip(CircleShape).background(Color.White.copy(0.10f)),
+            modifier = Modifier.size(48.dp).clip(CircleShape).background(com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.10f)),
             contentAlignment = Alignment.Center
         ) {
             if (user.avatarUrl != null) {
                 AsyncImage(model = user.avatarUrl, contentDescription = null, modifier = Modifier.fillMaxSize())
             } else {
-                Text(user.displayName.take(1).uppercase(), color = Color.White, fontSize = SinemaType.Title, fontWeight = FontWeight.Bold)
+                Text(user.displayName.take(1).uppercase(), color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.Title, fontWeight = FontWeight.Bold)
             }
         }
 
         Column(Modifier.weight(1f)) {
-            Text(user.displayName, color = Color.White, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(user.displayName, color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 user.username?.let {
-                    Text("@$it", color = Color.White.copy(0.65f), fontSize = SinemaType.Caption, fontWeight = FontWeight.Medium, maxLines = 1)
-                    Text("·", color = Color.White.copy(0.4f), fontSize = SinemaType.Caption)
+                    Text("@$it", color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.65f), fontSize = SinemaType.Caption, fontWeight = FontWeight.Medium, maxLines = 1)
+                    Text("·", color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.4f), fontSize = SinemaType.Caption)
                 }
                 Text("${xpFormat.format(user.totalXp)} XP", color = theme.accentHiTextColor, fontSize = SinemaType.Caption, fontWeight = FontWeight.Bold)
                 if (user.isMutual) {
-                    Text("·", color = Color.White.copy(0.4f), fontSize = SinemaType.Caption)
-                    Text(theme.t("ARKADAŞ", "FRIEND"), color = Color.White.copy(0.65f), fontSize = SinemaType.Caption, fontWeight = FontWeight.Black, letterSpacing = 1.sp)
+                    Text("·", color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.4f), fontSize = SinemaType.Caption)
+                    Text(theme.t("ARKADAŞ", "FRIEND"), color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.65f), fontSize = SinemaType.Caption, fontWeight = FontWeight.Black, letterSpacing = 1.sp)
                 }
             }
         }

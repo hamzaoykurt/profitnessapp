@@ -4,9 +4,9 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 /**
- * RENK SİSTEMİ v3 (.ekip/mockup/palet.html P1 "Güneş + Mercan"): TEK SABİT TEMA; kullanıcı seçimi yok.
- * c1 = güneş sarısı (dokun: ana eylem/seçili), c2 = sıcak mercan (hi: ölçülenler, ikon, çip kenarı; DOLGU değil),
- * press = c1 biraz koyu, soft = c1 α.14 dolgu izi, ödül = c1 açık [Sinema.Gold] (ayrı altın yok), hata = [Sinema.Alert].
+ * RENK SİSTEMİ v4 "Tempo": TEK SABİT TEMA; kullanıcı seçimi yok. Tek vurgu: ateş kırmızısı, kömür siyahı üstünde.
+ * c1 = hi = vurgu (ana eylem, seçili, ölçülen; üstünde siyah yazı ~5.7:1), press = c1 biraz koyu, soft = c1 dolgu izi,
+ * ödül = açık ton [Sinema.Gold], hata = [Sinema.Alert].
  * Token'lar yalnız buradan okunur; ileride tema eklemek = yeni bir [SinemaPalette] değeri + [SinemaPalette.Current] seçimi.
  */
 @Immutable
@@ -26,18 +26,18 @@ data class SinemaPalette(
     val glowAlpha: Float
 ) {
     companion object {
-        val Gunes = SinemaPalette(
-            name = "Güneş + Mercan",
-            c1 = Color(0xFFF4BB58),
-            press = Color(0xFFDDA646),
-            hi = Color(0xFFEC7C6E),
-            hiText = Color(0xFFFFB7AE),
-            soft = Color(0xFF3F3218),   // c1 α.14 üzeri kart rengi
+        val Tempo = SinemaPalette(
+            name = "Tempo",
+            c1 = Color(0xFFFF5529),
+            press = Color(0xFFE8461A),
+            hi = Color(0xFFFF5529),
+            hiText = Color(0xFFFF7A57),
+            soft = Color(0xFF36170F),   // c1 α.14 üzeri kart rengi
             glowAlpha = 0.07f           // zemin ışığı: küçük ve soluk (v3 değerlendirme §1)
         )
 
         /** Uygulamanın tek teması. */
-        val Current: SinemaPalette = Gunes
+        val Current: SinemaPalette = Tempo
     }
 }
 
@@ -48,15 +48,15 @@ val AppThemeState.palette: SinemaPalette get() = SinemaPalette.Current
 /** c1 = DOKUN. [effectiveAccentColor] ile aynı değer. */
 val AppThemeState.accentColor: Color get() = palette.c1
 val AppThemeState.accentPress: Color get() = palette.press
-/** hi = c2 pembe (ölç + ikon + çip kenarı; dolgu yok). */
+/** hi = c1 ile aynı vurgu (ölç + ikon). */
 val AppThemeState.accentHi: Color get() = palette.hi
 val AppThemeState.accentSoft: Color get() = palette.soft
-/** Ödül = c1 açık ton (#FFE29A; ayrı altın yok): kupa, rekor, seri, XP, rütbe. Dolgu düğme/zemin olmaz. */
+/** Ödül = vurgunun açık tonu (sarı yok): kupa, rekor, seri, XP. Dolgu düğme/zemin olmaz. */
 @Suppress("UnusedReceiverParameter")
 val AppThemeState.rewardGold: Color get() = Sinema.Gold
 
 /** Metin varyantları: pembe metin = c2 açık (#FFB0CE), altın metin = #FFE29A; ikisi de Elevated üstünde ≥4.5. */
-val AppThemeState.accentHiTextColor: Color get() = palette.hiText
+val AppThemeState.accentHiTextColor: Color get() = if (Sinema.koyu) palette.hiText else palette.hi.darkenForContrast(Sinema.Page)
 val AppThemeState.rewardGoldTextColor: Color get() = rewardGold.lightenForTextContrast(Sinema.Elevated)
 
 // ── Geriye uyum köprüsü (çağrı yerleri rolüne göre ayrılınca silinecek) ─────────────────────────

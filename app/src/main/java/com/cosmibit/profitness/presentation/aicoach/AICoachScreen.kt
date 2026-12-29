@@ -349,28 +349,28 @@ fun AICoachScreen(
             ) {
                 Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(SinemaIcons.Spark, null, tint = com.cosmibit.profitness.core.theme.LocalAppTheme.current.accentHi, modifier = Modifier.size(16.dp))
-                    Text("AI Koç", color = Color.White, fontSize = SinemaType.Body, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text("AI Koç", color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.Body, fontWeight = FontWeight.SemiBold, maxLines = 1)
                 }
                 // Çizimde yalnız kredi hapı var; mevcut işlevler (geçmiş, yeni sohbet, ayarlar) aynı cam hap diliyle yanında
                 SinemaPill(onClick = { viewModel.openHistory() }, glass = true) {
-                    Icon(Icons.Rounded.History, theme.t("Geçmiş", "History"), tint = theme.accentHi, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.History, theme.t("Geçmiş", "History"), tint = Sinema.Text, modifier = Modifier.size(16.dp))
                 }
                 SinemaPill(onClick = {
                     viewModel.startNewSession()
                     viewModel.initWelcome(strings.oracleWelcome)
                 }, glass = true) {
-                    Icon(Icons.Rounded.Add, theme.t("Yeni Sohbet", "New Chat"), tint = theme.accentHi, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.Add, theme.t("Yeni Sohbet", "New Chat"), tint = Sinema.Text, modifier = Modifier.size(16.dp))
                 }
                 SinemaPill(onClick = { viewModel.openPreferences() }, glass = true) {
-                    Icon(Icons.Rounded.Settings, theme.t("Ayarlar", "Settings"), tint = Color.White, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.Settings, theme.t("Ayarlar", "Settings"), tint = com.cosmibit.profitness.core.theme.Sinema.Text, modifier = Modifier.size(16.dp))
                 }
                 SinemaPill(onClick = onNavigateToStore, glass = true) {
-                    Icon(SinemaIcons.Bolt, null, tint = theme.accentHi, modifier = Modifier.size(14.dp))
+                    Icon(SinemaIcons.Bolt, null, tint = Sinema.Text, modifier = Modifier.size(14.dp))
                     Spacer(Modifier.width(5.dp))
                     Text(
                         if (hasPlan) state.userPlan.displayName
                         else if (state.isBillingLoaded) theme.t("Ücretsiz", "Free") else "…",
-                        color = Color.White, fontSize = SinemaType.BodySm, fontWeight = FontWeight.Bold, maxLines = 1
+                        color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.BodySm, fontWeight = FontWeight.Bold, maxLines = 1
                     )
                 }
             }
@@ -527,7 +527,7 @@ private fun OracleTodayBlock(summary: OracleTrainingSummary?, onAction: (String)
                 hasWeeklyFallback -> theme.t("Aktif program", "Active program")
                 else -> theme.t("AI Koç", "AI Coach")
             }.sinemaUpper(theme),
-            color = Color.White.copy(0.75f),
+            color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.75f),
             style = Sinema.Label
         )
         when {
@@ -536,10 +536,10 @@ private fun OracleTodayBlock(summary: OracleTrainingSummary?, onAction: (String)
                 val fill by animateFloatAsState(frac, tween(900, easing = SinemaMotion.EaseStandard), label = "oracle_fill")
                 Spacer(Modifier.height(6.dp))
                 SinemaCount(summary.todayCompleted) { n ->
-                    Text("$n/${summary.todayExercises}", style = Sinema.Metric, color = Color.White, maxLines = 1, softWrap = false)
+                    Text("$n/${summary.todayExercises}", style = Sinema.Metric, color = com.cosmibit.profitness.core.theme.Sinema.Text, maxLines = 1, softWrap = false)
                 }
                 Spacer(Modifier.height(16.dp))
-                Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(Color.White.copy(0.28f))) {
+                Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.28f))) {
                     Box(
                         Modifier.fillMaxWidth(fill).fillMaxHeight()
                             .clip(CircleShape).background(theme.accentHi)
@@ -551,13 +551,13 @@ private fun OracleTodayBlock(summary: OracleTrainingSummary?, onAction: (String)
                     }
                     Text(
                         leftLabel,
-                        color = Color.White, fontSize = SinemaType.BodySm, fontWeight = FontWeight.SemiBold,
+                        color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.BodySm, fontWeight = FontWeight.SemiBold,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
                         theme.t("${summary.todayExercises - summary.todayCompleted} kaldı", "${summary.todayExercises - summary.todayCompleted} left"),
-                        color = Color.White.copy(0.75f), fontSize = SinemaType.BodySm, fontWeight = FontWeight.Medium
+                        color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.75f), fontSize = SinemaType.BodySm, fontWeight = FontWeight.Medium
                     )
                 }
             }
@@ -565,14 +565,14 @@ private fun OracleTodayBlock(summary: OracleTrainingSummary?, onAction: (String)
                 Spacer(Modifier.height(10.dp))
                 Text(
                     summary.todayTitle.ifBlank { theme.t("Dinlenme ve toparlanma günü", "Rest & recovery day") },
-                    color = Color.White, style = Sinema.Title
+                    color = com.cosmibit.profitness.core.theme.Sinema.Text, style = Sinema.Title
                 )
                 Text(
                     theme.t(
                         "Programda ${summary.completed}/${summary.exercises} hareket tamamlandı",
                         "${summary.completed}/${summary.exercises} exercises completed in program"
                     ),
-                    color = Color.White.copy(0.75f), fontSize = SinemaType.BodySm,
+                    color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.75f), fontSize = SinemaType.BodySm,
                     modifier = Modifier.padding(top = 6.dp, bottom = 18.dp)
                 )
             }
@@ -581,10 +581,10 @@ private fun OracleTodayBlock(summary: OracleTrainingSummary?, onAction: (String)
                 val fill by animateFloatAsState(frac, tween(900, easing = SinemaMotion.EaseStandard), label = "oracle_fill")
                 Spacer(Modifier.height(6.dp))
                 SinemaCount(summary.completed) { n ->
-                    Text("$n/${summary.exercises}", style = Sinema.Metric, color = Color.White, maxLines = 1, softWrap = false)
+                    Text("$n/${summary.exercises}", style = Sinema.Metric, color = com.cosmibit.profitness.core.theme.Sinema.Text, maxLines = 1, softWrap = false)
                 }
                 Spacer(Modifier.height(16.dp))
-                Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(Color.White.copy(0.28f))) {
+                Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.28f))) {
                     Box(
                         Modifier.fillMaxWidth(fill).fillMaxHeight()
                             .clip(CircleShape).background(theme.accentHi)
@@ -593,11 +593,11 @@ private fun OracleTodayBlock(summary: OracleTrainingSummary?, onAction: (String)
                 Row(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 18.dp)) {
                     Text(
                         theme.t("${summary.trainingDays} gün · ${summary.exercises} hareket", "${summary.trainingDays} days · ${summary.exercises} exercises"),
-                        color = Color.White, fontSize = SinemaType.BodySm, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f)
+                        color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.BodySm, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f)
                     )
                     Text(
                         theme.t("${summary.exercises - summary.completed} kaldı", "${summary.exercises - summary.completed} left"),
-                        color = Color.White.copy(0.75f), fontSize = SinemaType.BodySm, fontWeight = FontWeight.Medium
+                        color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.75f), fontSize = SinemaType.BodySm, fontWeight = FontWeight.Medium
                     )
                 }
             }
@@ -605,7 +605,7 @@ private fun OracleTodayBlock(summary: OracleTrainingSummary?, onAction: (String)
                 Spacer(Modifier.height(10.dp))
                 Text(
                     theme.t("Programını birlikte netleştirelim.", "Let's refine your program."),
-                    color = Color.White, style = Sinema.Title
+                    color = com.cosmibit.profitness.core.theme.Sinema.Text, style = Sinema.Title
                 )
                 Spacer(Modifier.height(18.dp))
             }
@@ -692,7 +692,7 @@ private fun SanctuaryMessage(
                 Spacer(Modifier.height(3.dp))
                 Text(
                     text       = msg.timestamp,
-                    color      = Color.White.copy(0.5f),
+                    color      = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.5f),
                     fontSize   = SinemaType.Caption,
                     fontWeight = FontWeight.Medium
                 )
@@ -713,14 +713,14 @@ private fun SanctuaryMessage(
                     .sinemaRaised(CircleShape, SinemaRaise.Mini),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Rounded.AutoAwesome, null, tint = Color.White.copy(0.85f), modifier = Modifier.size(14.dp))
+                Icon(Icons.Rounded.AutoAwesome, null, tint = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.85f), modifier = Modifier.size(14.dp))
             }
 
             Column(horizontalAlignment = Alignment.Start) {
                 // Sender label
                 Text(
                     "AI Koç",
-                    color         = Color.White.copy(0.7f),
+                    color         = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.7f),
                     fontSize      = SinemaType.Caption,
                     fontWeight    = FontWeight.ExtraBold,
                     letterSpacing = 0.sp,
@@ -736,7 +736,7 @@ private fun SanctuaryMessage(
                     SelectionContainer {
                         Text(
                             text          = msg.text,
-                            color         = Color.White,
+                            color         = com.cosmibit.profitness.core.theme.Sinema.Text,
                             fontSize      = SinemaType.Body,
                             lineHeight    = 22.sp,
                             fontWeight    = FontWeight.Normal,
@@ -753,7 +753,7 @@ private fun SanctuaryMessage(
                 ) {
                     Text(
                         text       = msg.timestamp,
-                        color      = Color.White.copy(0.5f),
+                        color      = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.5f),
                         fontSize   = SinemaType.Caption,
                         fontWeight = FontWeight.Medium
                     )
@@ -767,7 +767,7 @@ private fun SanctuaryMessage(
                         Icon(
                             imageVector = if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
                             contentDescription = theme.t("Mesajı kopyala", "Copy message"),
-                            tint = if (copied) accent else Color.White.copy(0.62f),
+                            tint = if (copied) accent else com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.62f),
                             modifier = Modifier.size(14.dp)
                         )
                     }
@@ -783,7 +783,7 @@ private fun SanctuaryMessage(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Icon(Icons.Rounded.FitnessCenter, null, tint = theme.accentHi, modifier = Modifier.size(11.dp))
-                                Text(theme.t("Planlarıma Ekle", "Add to Plans"), color = Color.White, fontSize = SinemaType.Caption, fontWeight = FontWeight.Bold)
+                                Text(theme.t("Planlarıma Ekle", "Add to Plans"), color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.Caption, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -844,7 +844,7 @@ private fun SanctuaryInput(
             if (value.isEmpty()) {
                 Text(
                     theme.t("AI Koç'a bir şey sor…", "Ask AI Coach anything…"),
-                    color = theme.effectiveOnAccentColor.copy(0.80f), fontSize = SinemaType.Body, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                    color = theme.effectiveOnAccentColor, fontSize = SinemaType.Body, fontWeight = FontWeight.SemiBold, maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -954,7 +954,7 @@ private fun SessionHistorySheet(
                     val rowShape = RoundedCornerShape(SinemaRadius.R20)
                     val accent = theme.effectiveAccentColor
                     val fg = if (isActive) theme.effectiveOnAccentColor else Sinema.text(theme)
-                    val fg2 = if (isActive) theme.effectiveOnAccentColor.copy(0.7f) else Sinema.textSecondary(theme)
+                    val fg2 = if (isActive) theme.effectiveOnAccentColor else Sinema.textSecondary(theme)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1040,7 +1040,7 @@ private fun SanctuaryTypingIndicator() {
                 .sinemaRaised(CircleShape, SinemaRaise.Mini),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Rounded.AutoAwesome, null, tint = Color.White.copy(0.85f), modifier = Modifier.size(14.dp))
+            Icon(Icons.Rounded.AutoAwesome, null, tint = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.85f), modifier = Modifier.size(14.dp))
         }
 
         Box(

@@ -100,6 +100,7 @@ import com.cosmibit.profitness.core.theme.rewardGold
 import com.cosmibit.profitness.core.theme.effectiveAccentColor
 import com.cosmibit.profitness.core.theme.effectiveOnAccentColor
 import com.cosmibit.profitness.core.theme.sinemaCapsuleGlass
+import com.cosmibit.profitness.core.theme.baslikUpper
 import com.cosmibit.profitness.core.theme.sinemaUpper
 import com.cosmibit.profitness.core.theme.t
 import com.cosmibit.profitness.core.theme.SinemaType
@@ -201,7 +202,7 @@ fun ProgramsHero(active: Program?, today: ProgramTodayInfo?, onStart: () -> Unit
                         Column(Modifier.fillMaxWidth().padding(16.dp)) {
                             // AKTİF PROGRAM çipi
                             Row(
-                                Modifier.height(28.dp).clip(RoundedCornerShape(SinemaRadius.R12)).background(Color.White.copy(0.22f)).padding(horizontal = 12.dp),
+                                Modifier.height(28.dp).sinemaCapsuleGlass(RoundedCornerShape(SinemaRadius.R12), fillTop = 0.22f, fillBottom = 0.08f, shadow = false).padding(horizontal = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(SinemaIcons.Bolt, null, tint = Color.White, modifier = Modifier.size(14.dp))
@@ -214,8 +215,7 @@ fun ProgramsHero(active: Program?, today: ProgramTodayInfo?, onStart: () -> Unit
                             Spacer(Modifier.height(32.dp))
                             // başlık: ikon bölgesine (sağ-üst) taşmaz
                             Text(
-                                active.name, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold,
-                                letterSpacing = (-0.01).em, lineHeight = 1.12.em, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                                active.name.baslikUpper(theme), color = Color.White, style = Sinema.Title, maxLines = 2, overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.padding(end = 40.dp)
                             )
                             // başlık altı ince program renkli çizgi
@@ -242,7 +242,7 @@ fun ProgramsHero(active: Program?, today: ProgramTodayInfo?, onStart: () -> Unit
 @Composable
 private fun HeroInfoChip(icon: ImageVector, text: String, hue: Color) {
     Row(
-        Modifier.height(28.dp).clip(CircleShape).background(Color.White.copy(0.22f)).padding(horizontal = 10.dp),
+        Modifier.height(28.dp).sinemaCapsuleGlass(CircleShape, fillTop = 0.22f, fillBottom = 0.08f, shadow = false).padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(icon, null, tint = Color.White.copy(0.9f), modifier = Modifier.size(14.dp))
@@ -257,28 +257,28 @@ private fun TodayPanel(info: ProgramTodayInfo, hue: Color) {
     val accent = theme.effectiveAccentColor
     Column(
         Modifier.fillMaxWidth().padding(bottom = 14.dp)
-            .sinemaCapsuleGlass(RoundedCornerShape(SinemaRadius.R28), fillTop = 0.18f, fillBottom = 0.06f, blur = 22.dp)
+            .sinemaCapsuleGlass(RoundedCornerShape(SinemaRadius.R28), fillTop = 0.12f, fillBottom = 0.04f, blur = 22.dp)
             .padding(horizontal = 14.dp, vertical = 14.dp)
     ) {
         Row(verticalAlignment = Alignment.Top) {
             // Sol: BUGÜNÜN halkası (0/4); program toplamı ikincil metinde
             val dayFrac = if (info.todayExercises > 0) (info.todayCompleted.toFloat() / info.todayExercises).coerceIn(0f, 1f) else 0f
             val fill = com.cosmibit.profitness.core.theme.rememberSinemaFill(dayFrac)
-            val ring = Color.White.copy(0.85f)
+            val ring = Sinema.Text.copy(0.85f)
             Box(Modifier.size(72.dp), contentAlignment = Alignment.Center) {
                 Canvas(Modifier.fillMaxSize()) {
                     val sw = 6.dp.toPx()
                     val d = size.minDimension - sw
                     val tl = Offset(sw / 2, sw / 2)
-                    drawArc(Color.White.copy(0.22f), -90f, 360f, false, tl, Size(d, d), style = Stroke(sw))
+                    drawArc(Sinema.Text.copy(0.22f), -90f, 360f, false, tl, Size(d, d), style = Stroke(sw))
                     val frac = fill.value
                     if (frac > 0f) drawArc(ring, -90f, 360f * frac, false, tl, Size(d, d), style = Stroke(sw, cap = StrokeCap.Round))
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     if (info.todayIsRest) {
-                        Icon(androidx.compose.material.icons.Icons.Rounded.Bedtime, null, tint = Color.White.copy(0.9f), modifier = Modifier.size(28.dp))
+                        Icon(androidx.compose.material.icons.Icons.Rounded.Bedtime, null, tint = Sinema.Text.copy(0.9f), modifier = Modifier.size(28.dp))
                     } else {
-                        Text("${info.todayCompleted}/${info.todayExercises}", color = Color.White, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false)
+                        Text("${info.todayCompleted}/${info.todayExercises}", color = Sinema.Text, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false)
                     }
                 }
             }
@@ -287,19 +287,18 @@ private fun TodayPanel(info: ProgramTodayInfo, hue: Color) {
                 val todayLabel = info.week.firstOrNull { it.isToday }?.label.orEmpty()
                 Text(
                     (theme.t("Bugün", "Today") + if (todayLabel.isNotBlank()) " · $todayLabel" else "").sinemaUpper(theme),
-                    color = Color.White.copy(0.9f), style = Sinema.Label
+                    color = Sinema.Text.copy(0.9f), style = Sinema.Label
                 )
                 Text(
-                    if (info.todayIsRest) theme.t("Dinlenme günü", "Rest day") else info.todayTitle,
-                    color = Color.White, fontSize = SinemaType.Headline, fontWeight = FontWeight.ExtraBold,
-                    lineHeight = 1.15.em, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    if (info.todayIsRest) theme.t("DİNLENME GÜNÜ", "REST DAY") else info.todayTitle.baslikUpper(theme),
+                    color = Sinema.Text, style = Sinema.Title.copy(fontSize = 28.sp), maxLines = 2, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 2.dp)
                 )
                 if (!info.todayIsRest) {
                     val minutes = if (info.todayMinutes > 0) " · ~${info.todayMinutes} ${theme.t("dk", "min")}" else ""
                     Text(
                         theme.t("${info.todayExercises} egzersiz", "${info.todayExercises} exercises") + minutes,
-                        color = Color.White.copy(0.78f), fontSize = SinemaType.Caption, fontWeight = FontWeight.Medium,
+                        color = Sinema.Text.copy(0.78f), fontSize = SinemaType.Caption, fontWeight = FontWeight.Medium,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp)
                     )
                 }
@@ -318,21 +317,21 @@ private fun TodayPanel(info: ProgramTodayInfo, hue: Color) {
                 Column(
                     Modifier.weight(1f).heightIn(min = 52.dp)
                         .graphicsLayer { alpha = if (c.isRest && !c.isToday) 0.55f else 1f }
-                        .then(if (c.isToday) Modifier.sinemaRaised(shape, SinemaRaise.Mini, fill = accent) else Modifier.sinemaRaised(shape, SinemaRaise.Mini, top = Color.White.copy(0.22f), bottom = Color.White.copy(0.07f)))
+                        .then(if (c.isToday) Modifier.sinemaRaised(shape, SinemaRaise.Mini, fill = accent) else Modifier.sinemaRaised(shape, SinemaRaise.Mini))
                         .semantics(mergeDescendants = true) { contentDescription = "${c.label}, $stateDesc" },
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center
                 ) {
                     val actualScale = with(LocalDensity.current) { 12.sp.toDp().value } / 12f
                     Text(
-                        c.label, color = if (c.isToday) Sinema.Ink else Color.White.copy(0.88f),
+                        c.label, color = if (c.isToday) theme.effectiveOnAccentColor else Sinema.Text.copy(0.88f),
                         fontSize = cappedDisplaySp(12f, actualScale, 1.3f).sp, fontWeight = FontWeight.Bold,
                         maxLines = 1, softWrap = false, overflow = TextOverflow.Clip
                     )
                     Spacer(Modifier.height(4.dp))
                     when {
                         c.isDone -> Icon(androidx.compose.material.icons.Icons.Rounded.Check, null, tint = theme.accentHi, modifier = Modifier.size(14.dp))
-                        c.isRest -> Icon(androidx.compose.material.icons.Icons.Rounded.Bedtime, null, tint = Color.White.copy(0.7f), modifier = Modifier.size(14.dp))
-                        else -> Box(Modifier.size(5.dp).clip(CircleShape).background(if (c.isToday) Sinema.Ink else Color.White.copy(0.45f)))
+                        c.isRest -> Icon(androidx.compose.material.icons.Icons.Rounded.Bedtime, null, tint = Sinema.Text.copy(0.7f), modifier = Modifier.size(14.dp))
+                        else -> Box(Modifier.size(5.dp).clip(CircleShape).background(if (c.isToday) theme.effectiveOnAccentColor else Sinema.Text.copy(0.45f)))
                     }
                 }
             }
@@ -393,8 +392,8 @@ fun ProgramsMakeRow(onAi: () -> Unit, onManual: () -> Unit, aiLocked: Boolean = 
                 )
             }
             Column(Modifier.padding(horizontal = 2.dp, vertical = 2.dp)) {
-                Text(theme.t("AI ile\nOluştur", "Create\nwith AI"), color = Sinema.Ink, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, lineHeight = 1.15.em, letterSpacing = (-0.01).em)
-                Text(if (aiLocked) theme.t("Premium ile aç", "Unlock with Premium") else aiNote ?: theme.t("Sana özel plan", "A plan made for you"), color = Sinema.Ink.copy(0.8f), fontSize = SinemaType.Caption, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
+                Text(theme.t("AI ile\nOluştur", "Create\nwith AI"), color = theme.effectiveOnAccentColor, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, lineHeight = 1.15.em, letterSpacing = (-0.01).em)
+                Text(if (aiLocked) theme.t("Premium ile aç", "Unlock with Premium") else aiNote ?: theme.t("Sana özel plan", "A plan made for you"), color = theme.effectiveOnAccentColor, fontSize = SinemaType.Caption, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
             }
             }
         }
@@ -408,7 +407,7 @@ fun ProgramsMakeRow(onAi: () -> Unit, onManual: () -> Unit, aiLocked: Boolean = 
             Box(
                 Modifier.size(42.dp).clip(CircleShape).background(theme.accentColor),
                 contentAlignment = Alignment.Center
-            ) { Icon(SinemaIcons.Plus, null, tint = Sinema.Ink, modifier = Modifier.size(22.dp)) }
+            ) { Icon(SinemaIcons.Plus, null, tint = theme.effectiveOnAccentColor, modifier = Modifier.size(22.dp)) }
             Column(Modifier.padding(horizontal = 2.dp, vertical = 2.dp)) {
                 Text(theme.t("Manuel\nOluştur", "Create\nManually"), color = Sinema.text(theme), fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, lineHeight = 1.15.em, letterSpacing = (-0.01).em)
                 Text(theme.t("Kendin kur", "Build your own"), color = Sinema.text(theme).copy(0.7f), fontSize = SinemaType.Caption, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
@@ -440,7 +439,7 @@ fun SavedProgramCard(
     showTypeBadge: Boolean = true
 ) {
     val theme = LocalAppTheme.current
-    val badge = theme.accentHiTextColor   // c2 açık = rozet/ikon; ekranda ≤3 öğe → yalnız ilk kartta
+    val badge = Color.White.copy(0.9f)   // renkli kapak üstünde vurgu kaybolur
     val shape = RoundedCornerShape(SinemaRadius.R28)
     var menu by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
@@ -514,7 +513,7 @@ fun SavedProgramCard(
                 }
             }
             Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(14.dp)) {
-                Text(program.name.sinemaUpper(theme), color = Color.White, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.Bold, lineHeight = 1.15.em, letterSpacing = (-0.01).em, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                Text(program.name.baslikUpper(theme), color = Color.White, style = Sinema.Title.copy(fontSize = 26.sp), maxLines = 3, overflow = TextOverflow.Ellipsis)
                 Row(Modifier.padding(top = 8.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     GlassTag(theme.t("$workoutDays gün", "$workoutDays days"), coverHueFor(program.name))
                     if (totalExercises > 0) GlassTag(theme.t("$totalExercises egzersiz", "$totalExercises exercises"), coverHueFor(program.name))
@@ -541,7 +540,7 @@ fun SavedProgramCard(
 @Composable
 fun ActPill(label: String, icon: ImageVector, filled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val theme = LocalAppTheme.current
-    val on = Color.White
+    val on = Sinema.Text
     val shape = RoundedCornerShape(SinemaRadius.R20)
     // İkincil eylem: nötr cam (ekranda tek c1 düğme = BAŞLA)
     Row(
@@ -604,7 +603,7 @@ fun ReadyProgramCard(
                 modifier = Modifier.padding(start = 14.dp, top = 14.dp))
             Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.Bottom) {
                 Column(Modifier.weight(1f)) {
-                    Text(title, color = Color.White, fontSize = SinemaType.Headline, fontWeight = FontWeight.Bold, letterSpacing = (-0.01).em, lineHeight = 1.1.em, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(title.baslikUpper(theme), color = Color.White, style = Sinema.Title.copy(fontSize = 28.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) { chips.forEach { GlassTag(it, coverHueFor(iconKey)) } }
                 }
                 Spacer(Modifier.width(10.dp))

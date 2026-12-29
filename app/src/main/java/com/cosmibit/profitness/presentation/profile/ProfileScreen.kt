@@ -405,10 +405,10 @@ fun ProfileScreen(
 
 private fun rankColor(rank: String) = when (rank.lowercase()) {
     "silver"   -> Color(0xFFB4B8C0)
-    "gold"     -> Sinema.Gold
-    "platinum" -> androidx.compose.ui.graphics.lerp(Sinema.Gold, Color.White, 0.5f)
-    "diamond"  -> androidx.compose.ui.graphics.lerp(Sinema.Gold, Color.White, 0.8f)
-    else       -> androidx.compose.ui.graphics.lerp(Sinema.Gold, Color.Black, 0.35f)  // Bronze
+    "gold"     -> Sinema.Madalya
+    "platinum" -> androidx.compose.ui.graphics.lerp(Sinema.Madalya, Color.White, 0.5f)
+    "diamond"  -> androidx.compose.ui.graphics.lerp(Sinema.Madalya, Color.White, 0.8f)
+    else       -> androidx.compose.ui.graphics.lerp(Sinema.Madalya, Color.Black, 0.35f)  // Bronze
 }
 
 /** Çizimdeki `.chip.metal`: silver için birebir 135° C0C4CC→8E949E; diğer rütbelerde rütbe renginden türetilir. */
@@ -571,11 +571,11 @@ private fun ProfileHeroBanner(
             // 3 metrik (üstten 118dp; 28dp aralık → 78dp yükseklik: 196'daki XP çizgisine kadar)
             Spacer(Modifier.height(28.dp))
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 78.dp).padding(horizontal = gutter),
+                Modifier.fillMaxWidth().heightIn(min = 78.dp).padding(horizontal = gutter).padding(bottom = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                HeroMetric(currentStreak.toString(), theme.t("Seri · gün", "Streak · days"), theme, Modifier.weight(1f), onOpenStreakRanking, color = theme.effectiveAccentColor)
-                HeroMetric(longestStreak.toString(), theme.t("En uzun seri", "Longest streak"), theme, Modifier.weight(1f), color = theme.accentHi)
+                HeroMetric(currentStreak.toString(), theme.t("Seri · gün", "Streak · days"), theme, Modifier.weight(1f), onOpenStreakRanking)
+                HeroMetric(longestStreak.toString(), theme.t("En uzun seri", "Longest streak"), theme, Modifier.weight(1f))
                 HeroMetric(totalExercises.toString(), theme.t("Egzersiz", "Exercises"), theme, Modifier.weight(1f))
             }
 
@@ -1847,10 +1847,10 @@ private fun membershipStatusText(status: String, theme: AppThemeState): String =
 }
 
 
-/** Premium altın rozeti (ad yanında, küçük ve canlı): taç ikonu + "Premium", dokununca Mağaza/üyelik. */
+/** Premium rozeti (vurgu renginde, ad yanında, küçük): taç ikonu + "Premium", dokununca Mağaza/üyelik. */
 @Composable
 private fun PremiumBadge(theme: AppThemeState, onClick: () -> Unit) {
-    val gold = Brush.linearGradient(listOf(Color(0xFFF7D774), Color(0xFFD9A441), Color(0xFFB07A22)))
+    val zemin = theme.accentColor
     Box(
         Modifier
             .heightIn(min = 48.dp)
@@ -1859,12 +1859,12 @@ private fun PremiumBadge(theme: AppThemeState, onClick: () -> Unit) {
         contentAlignment = Alignment.Center
     ) {
         Row(
-            Modifier.height(28.dp).clip(CircleShape).background(gold).padding(horizontal = 9.dp),
+            Modifier.height(28.dp).clip(CircleShape).background(zemin).padding(horizontal = 9.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Rounded.WorkspacePremium, null, tint = Color(0xFF3A2606), modifier = Modifier.size(16.dp))
+            Icon(Icons.Rounded.WorkspacePremium, null, tint = theme.effectiveOnAccentColor, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(4.dp))
-            Text("Premium", color = Color(0xFF3A2606), fontSize = SinemaType.Caption, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+            Text("Premium", color = theme.effectiveOnAccentColor, fontSize = SinemaType.Caption, fontWeight = FontWeight.ExtraBold, maxLines = 1)
         }
     }
 }
@@ -1928,7 +1928,7 @@ private fun RankLevelStrip(
             )
             Spacer(Modifier.height(8.dp))
             Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(Sinema.line(theme))) {
-                Box(Modifier.fillMaxWidth(fill.value).fillMaxHeight().clip(CircleShape).background(rankBrush(next?.name ?: rank)))
+                Box(Modifier.fillMaxWidth(fill.value).fillMaxHeight().clip(CircleShape).background(theme.effectiveAccentColor))
             }
         }
         Box(

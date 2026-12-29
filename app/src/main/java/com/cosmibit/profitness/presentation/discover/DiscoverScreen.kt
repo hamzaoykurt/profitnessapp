@@ -43,6 +43,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.ModalBottomSheet
 import com.cosmibit.profitness.core.theme.rememberSinemaMotionOn
 import com.cosmibit.profitness.core.theme.sinemaCapsuleGlass
+import com.cosmibit.profitness.core.theme.baslikUpper
 import com.cosmibit.profitness.core.theme.sinemaUpper
 import com.cosmibit.profitness.presentation.components.SinemaTypeCover
 import com.cosmibit.profitness.presentation.components.coverHueFor
@@ -88,6 +89,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -394,7 +396,7 @@ private fun SharedProgramDetailScreen(
                 item {
                     Text(
                         text = program.description,
-                        color = Color.White.copy(0.78f), fontSize = SinemaType.Body, lineHeight = 20.sp,
+                        color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.78f), fontSize = SinemaType.Body, lineHeight = 20.sp,
                         modifier = Modifier.padding(horizontal = 20.dp)
                     )
                 }
@@ -421,7 +423,7 @@ private fun SharedProgramDetailScreen(
         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
             Box(
                 Modifier.matchParentSize().background(
-                    Brush.verticalGradient(0f to Color.Transparent, 0.45f to Color.Black.copy(0.85f), 1f to Color.Black)
+                    Brush.verticalGradient(0f to Color.Transparent, 0.45f to Sinema.Page.copy(0.9f), 1f to Sinema.Page)
                 )
             )
             SinemaGoButton(
@@ -451,14 +453,14 @@ private fun SharedProgramDetailHero(program: SharedProgram, onLike: () -> Unit, 
                 .drawWithContent {
                     drawContent()
                     drawRect(
-                        Brush.verticalGradient(0.72f to Color.Black, 1f to Color.Transparent),
+                        Brush.verticalGradient((if (Sinema.koyu) 0.72f else 0.97f) to Color.Black, 1f to Color.Transparent),
                         blendMode = androidx.compose.ui.graphics.BlendMode.DstIn
                     )
                 }
         ) {
             SinemaTypeCover(
                 icon = coverIconFor((program.tags + program.title).joinToString(" ")), hue = coverHueFor((program.tags + program.title).joinToString(" ")), modifier = Modifier.matchParentSize(),
-                ghostSize = 96.dp, underStatusBar = true
+                ghostSize = 96.dp, underStatusBar = Sinema.koyu
             )
         }
         Column(
@@ -480,7 +482,7 @@ private fun SharedProgramDetailHero(program: SharedProgram, onLike: () -> Unit, 
                 Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.Bottom) {
                     SinemaFitText("$d", style = Sinema.Display, baseSp = 96f, color = Color.White)
                     Text(
-                        theme.t("gün / hafta", "days / week"), style = Sinema.Title.copy(fontSize = 22.sp),
+                        theme.t("GÜN / HAFTA", "DAYS / WEEK"), style = Sinema.Title.copy(fontSize = 22.sp),
                         color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 10.dp, bottom = 12.dp)
                     )
                 }
@@ -530,20 +532,20 @@ private fun SharedProgramDayCard(day: SharedProgramDetailDay, onViewExercise: (S
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = day.index.toString(), style = Sinema.Metric.copy(fontSize = 44.sp),
-                color = Color.White.copy(0.55f), maxLines = 1
+                color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.55f), maxLines = 1
             )
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    text = day.title, color = Color.White, fontSize = SinemaType.Title, fontWeight = FontWeight.ExtraBold,
+                    text = day.title, color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.Title, fontWeight = FontWeight.ExtraBold,
                     maxLines = 2, lineHeight = 22.sp
                 )
                 if (day.isRestDay) {
-                    Text(theme.t("DİNLENME", "REST"), style = Sinema.Label, color = Color.White.copy(0.65f), modifier = Modifier.padding(top = 2.dp))
+                    Text(theme.t("DİNLENME", "REST"), style = Sinema.Label, color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.65f), modifier = Modifier.padding(top = 2.dp))
                 } else if (day.exercises.isNotEmpty()) {
                     Text(
                         theme.t("${day.exercises.size} hareket", "${day.exercises.size} exercises").sinemaUpper(theme),
-                        style = Sinema.Label, color = Color.White.copy(0.65f), modifier = Modifier.padding(top = 2.dp)
+                        style = Sinema.Label, color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.65f), modifier = Modifier.padding(top = 2.dp)
                     )
                 }
             }
@@ -556,7 +558,7 @@ private fun SharedProgramDayCard(day: SharedProgramDetailDay, onViewExercise: (S
                 } else {
                     theme.t("Bu gün için hareket bulunamadı.", "No exercises found for this day.")
                 },
-                color = Color.White.copy(0.65f), fontSize = SinemaType.BodySm, modifier = Modifier.padding(top = 14.dp)
+                color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.65f), fontSize = SinemaType.BodySm, modifier = Modifier.padding(top = 14.dp)
             )
         } else {
             Spacer(Modifier.height(14.dp))
@@ -576,13 +578,13 @@ private fun SharedProgramExerciseRow(exercise: SharedProgramDetailExercise, onVi
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = theme.exerciseDisplayName(exercise.name), color = Color.White, fontSize = SinemaType.BodyLg,
+            text = theme.exerciseDisplayName(exercise.name), color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.BodyLg,
             fontWeight = FontWeight.Bold, maxLines = 2, lineHeight = 19.sp, modifier = Modifier.weight(1f)
         )
         val badges = exercise.badges(theme)
         if (badges.isNotEmpty()) {
             Text(
-                badges.joinToString(" · "), style = Sinema.Label, color = Color.White.copy(0.75f),
+                badges.joinToString(" · "), style = Sinema.Label, color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.75f),
                 maxLines = 1, modifier = Modifier.padding(start = 12.dp)
             )
         }
@@ -603,7 +605,7 @@ private fun EmptyProgramDetailCard() {
     ) {
         Text(
             theme.t("Program içeriği bulunamadı", "Program content not found"),
-            color = Color.White, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center
+            color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(6.dp))
         Text(
@@ -611,7 +613,7 @@ private fun EmptyProgramDetailCard() {
                 "Bu paylaşımda görüntülenecek gün ve hareket snapshot'ı yok.",
                 "This share does not include a day and exercise snapshot to display."
             ),
-            color = Color.White.copy(0.65f), fontSize = SinemaType.BodySm, textAlign = TextAlign.Center
+            color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.65f), fontSize = SinemaType.BodySm, textAlign = TextAlign.Center
         )
     }
 }
@@ -779,7 +781,7 @@ private fun SinemaPhotoCard(
                 Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.Bottom) {
                     SinemaFitText("$d", style = Sinema.Display, baseSp = 64f, color = Color.White)
                     Text(
-                        theme.t("gün / hafta", "days / week"), style = Sinema.Title.copy(fontSize = 18.sp),
+                        theme.t("GÜN / HAFTA", "DAYS / WEEK"), style = Sinema.Title.copy(fontSize = 18.sp),
                         color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 8.dp, bottom = 6.dp)
                     )
                 }
@@ -803,8 +805,7 @@ private fun SinemaPhotoCard(
 
 @Composable
 private fun PhotoCount(icon: ImageVector, iconOn: ImageVector?, n: Int, on: Boolean, desc: String, click: (() -> Unit)?) {
-    val accent = LocalAppTheme.current.effectiveAccentColor
-    val c = if (on) accent else Color.White.copy(0.85f)
+    val c = if (on) Color.White else Color.White.copy(0.85f)   // renkli kart üstünde vurgu kaybolur
     Row(
         Modifier.height(44.dp)
             .then(if (click != null) Modifier.clickable(role = Role.Button, onClick = click) else Modifier)
@@ -837,7 +838,7 @@ private fun SubListHeader(
         )
         Spacer(Modifier.width(12.dp))
         Text(
-            if (count > 0) "$title  $count" else title, color = Color.White,
+            if (count > 0) "$title  $count" else title, color = com.cosmibit.profitness.core.theme.Sinema.Text,
             fontSize = SinemaType.Headline, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
@@ -1104,7 +1105,10 @@ private fun DiscoverTopControls(
     ) {
         BoxWithConstraints(
             Modifier.weight(1f).height(54.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.3f))
-                .sinemaRaised(RoundedCornerShape(SinemaRadius.R28), SinemaRaise.Mini)
+                .sinemaRaised(
+                    RoundedCornerShape(SinemaRadius.R28), SinemaRaise.Mini,
+                    top = lerp(Sinema.Page, Color.White, 0.14f), bottom = lerp(Sinema.Page, Color.White, 0.07f)
+                )
                 .padding(3.dp)
         ) {
             val tabW = maxWidth / 3
@@ -1124,7 +1128,7 @@ private fun DiscoverTopControls(
             Row(Modifier.fillMaxSize()) {
                 tabs.forEach { (tab, label) ->
                     val on = tab == selected
-                    val fg by animateColorAsState(if (on) accent else Color.White.copy(0.78f), tween(SinemaMotion.Quick), label = "discover_tab_fg")
+                    val fg by animateColorAsState(if (on) theme.accentHiTextColor else Sinema.Text.copy(0.78f), tween(SinemaMotion.Quick), label = "discover_tab_fg")
                     Box(
                         Modifier.weight(1f).fillMaxHeight()
                             .clip(stoneShape)
@@ -1170,14 +1174,14 @@ private fun DiscoverMenuSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         containerColor = Sinema.surface(theme),
-        contentColor = Color.White
+        contentColor = com.cosmibit.profitness.core.theme.Sinema.Text
     ) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp).navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
-                theme.t("Programlar", "Programs"), color = Color.White,
+                theme.t("Programlar", "Programs"), color = com.cosmibit.profitness.core.theme.Sinema.Text,
                 fontSize = SinemaType.Headline, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(bottom = 4.dp)
             )
             @Composable
@@ -1333,7 +1337,7 @@ private fun ProgramPosterCard(
 
             Column {
                 Text(
-                    program.title, style = Sinema.Title.copy(fontSize = 24.sp, fontWeight = FontWeight.ExtraBold),
+                    program.title.baslikUpper(theme), style = Sinema.Title,
                     color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis
                 )
                 program.daysPerWeek?.let { d ->
@@ -1343,7 +1347,7 @@ private fun ProgramPosterCard(
                             color = Color.White, modifier = Modifier.weight(1f, fill = false)
                         )
                         Text(
-                            theme.t("gün / hafta", "days / week"), style = Sinema.Title.copy(fontSize = 20.sp, fontWeight = FontWeight.ExtraBold),
+                            theme.t("GÜN / HAFTA", "DAYS / WEEK"), style = Sinema.Title.copy(fontSize = 24.sp),
                             color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 8.dp, bottom = 8.dp)
                         )
                     }
@@ -1373,7 +1377,7 @@ private fun ProgramPosterCard(
                     SinemaCapsule(Modifier.fillMaxWidth(), height = 56.dp, horizontalArrangement = Arrangement.Center) { fg ->
                         Icon(SinemaIcons.Check, null, tint = fg, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text(theme.t("Uygulandı", "Applied"), color = fg, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.08.em)
+                        Text(theme.t("UYGULANDI", "APPLIED"), color = fg, fontSize = 22.sp, fontFamily = com.cosmibit.profitness.core.theme.BaslikFontFamily, fontWeight = FontWeight.Black, letterSpacing = 0.5.sp)
                     }
                 } else {
                     SinemaGoButton(
@@ -1405,7 +1409,7 @@ private fun UndoApplyBar(title: String, onUndo: () -> Unit, onDismiss: () -> Uni
         Text(
             if (title.isBlank()) theme.t("Program planına uygulandı", "Program applied to your plan")
             else theme.t("«$title» uygulandı", "“$title” applied"),
-            color = Color.White, fontSize = SinemaType.Body, fontWeight = FontWeight.SemiBold,
+            color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.Body, fontWeight = FontWeight.SemiBold,
             maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
         )
         Box(

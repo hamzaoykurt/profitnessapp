@@ -54,8 +54,8 @@ fun FullScreenDialogWindow() {
         window.navigationBarColor = Color.Transparent.toArgb()
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowCompat.getInsetsController(window, view).run {
-            isAppearanceLightStatusBars = false
-            isAppearanceLightNavigationBars = false
+            isAppearanceLightStatusBars = !com.cosmibit.profitness.core.theme.Sinema.koyu
+            isAppearanceLightNavigationBars = !com.cosmibit.profitness.core.theme.Sinema.koyu
         }
     }
     // Pencere ayarları + yerleşim oturduktan (2 kare) sonra göster.

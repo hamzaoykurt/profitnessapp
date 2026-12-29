@@ -199,22 +199,8 @@ fun Modifier.sinemaCapsuleGlass(
                 fill != null -> null
                 edgeColors != null && edgeColors.size == 1 -> androidx.compose.ui.graphics.SolidColor(edgeColors[0])
                 edgeColors != null -> Brush.verticalGradient(edgeColors, startY = 0f, endY = h)
-                else -> {
-                    // CSS 165°: yön (sin165, -cos165) ekran koordinatında; çizgi uzunluğu |w·sin|+|h·cos|
-                    val rad = Math.toRadians(165.0)
-                    val dx = kotlin.math.sin(rad).toFloat()
-                    val dy = (-kotlin.math.cos(rad)).toFloat()
-                    val half = (kotlin.math.abs(w * dx) + kotlin.math.abs(h * dy)) / 2f
-                    val c = Offset(w / 2f, h / 2f)
-                    Brush.linearGradient(
-                        0f to Color.White.copy(0.50f), 0.38f to Color.White.copy(0.14f),
-                        0.72f to Color.White.copy(0.06f), 1f to Color.White.copy(0.22f),
-                        start = Offset(c.x - dx * half, c.y - dy * half), end = Offset(c.x + dx * half, c.y + dy * half)
-                    )
-                }
+                else -> camKenari(size)
             }
-            // kenar şeklin içine 1.5dp düşsün: 3dp çizgi, dış yarısı clip ile kesilir
-            val edgeStroke = Stroke(3.dp.toPx())
             onDrawBehind {
                 drawRect(fillBrush)
                 overlay?.let { drawRect(it) }
@@ -222,7 +208,7 @@ fun Modifier.sinemaCapsuleGlass(
                 drawRect(inner, topLeft = Offset(0f, h - innerH), size = Size(w, innerH))
                 // iç üst ışık: şeklin üst kenarını izleyen 1dp hilal
                 // üst iç parlama: sheen (gradyan) yeterli; ince çizgi yok
-
+                if (fill == null) drawPath(path, edgeBrush ?: camKenari(size), style = Stroke(2.dp.toPx()))
             }
         }
 }
@@ -273,16 +259,28 @@ private fun Modifier.sinemaRaisedImpl(
     pressed: () -> Boolean
 ): Modifier {
     val mini = level == SinemaRaise.Mini
+    // Ufak nötr yüzeyler (çip, gün kutusu, kayan seçim) cam: arkası görünür, ışık kenardan. Opak kalacak yer [surfaceTop] verir.
+    if (mini && fill == null && surfaceTop == null) return this.clip(shape).drawWithCache {
+        val path = shapePath(shape, size, layoutDirection, this)
+        val govde = Brush.verticalGradient(0f to Color.White.copy(0.15f), 1f to Color.White.copy(0.05f), startY = 0f, endY = size.height)
+        val kenar = camKenari(size)
+        val cizgi = Stroke(2.dp.toPx())   // yarısı clip ile kesilir: 1dp
+        onDrawBehind {
+            drawRect(govde)
+            tint?.let { drawRect(it.copy(alpha = 0.16f)) }
+            drawPath(path, kenar, alpha = if (pressed()) 0.55f else 1f, style = cizgi)
+        }
+    }
     // PERF (telefon, ilk çizim): kart başına 3 ayrı setShadowLayer/blur maskesi (30dp+5dp+renkli) her kart boyutu için ilk çizimde
     // yeniden üretiliyordu → soğuk açılış/ilk sekme girişinde kare kaybı. Siyah yükseklik gölgesi artık GPU'nun yerel (RenderNode)
-    // gölgesi ile çizilir (ucuz, önbellekli); yalnız dolu renkli (amber/mercan) yüzeyde tek renkli parlama blur'u kalır.
+    // gölgesi ile çizilir (ucuz, önbellekli); yalnız dolu renkli (vurgu) yüzeyde tek renkli parlama blur'u kalır.
     return this
         .shadow(
             elevation = if (mini) 7.dp else 14.dp,
             shape = shape,
             clip = false,
-            ambientColor = Color.Black.copy(if (mini) 0.30f else 0.34f),
-            spotColor = Color.Black.copy(if (mini) 0.60f else 0.68f)
+            ambientColor = Color.Black.copy(if (!Sinema.koyu) 0.09f else if (mini) 0.30f else 0.34f),
+            spotColor = Color.Black.copy(if (!Sinema.koyu) 0.16f else if (mini) 0.60f else 0.68f)
         )
         .then(
             if (fill != null) Modifier.drawWithCache {
@@ -301,29 +299,29 @@ private fun Modifier.sinemaRaisedImpl(
             val h = size.height
             val path = shapePath(shape, size, layoutDirection, this)
             val shifted = Path().apply { addPath(path, Offset(0f, 1.dp.toPx())) }
-            val baseTop = surfaceTop ?: lerp(Sinema.Page, Color.White, if (mini) 0.14f else 0.16f)
-            val baseBottom = surfaceBottom ?: lerp(Sinema.Page, Color.White, 0.07f)   // zeminden ayrışır (kontrast >= 1.15)
+            val baseTop = surfaceTop ?: if (Sinema.koyu) lerp(Sinema.Page, Color.White, if (mini) 0.14f else 0.16f) else Color.White
+            val baseBottom = surfaceBottom ?: if (Sinema.koyu) lerp(Sinema.Page, Color.White, 0.07f) else Color.White   // zeminden ayrışır (kontrast >= 1.15)
             val tintL = tint   // saf doygun ton (beyaz karışımı yok); alt kısım aynı hue koyu
             val top = if (tintL != null) lerp(baseTop, tintL, 0.03f) else baseTop
             val bottom = baseBottom
-            val fillBrush: Brush = if (fill != null) Brush.verticalGradient(0f to lerp(fill, Color.White, 0.22f), 1f to lerp(fill, Color.Black, 0.10f), startY = 0f, endY = h)
+            val fillBrush: Brush = if (fill != null) Brush.verticalGradient(0f to fill, 1f to lerp(fill, Color.Black, 0.07f), startY = 0f, endY = h)
                 else Brush.verticalGradient(0f to top, 1f to bottom, startY = 0f, endY = h)
             val edgeBrush = Brush.linearGradient(
                 0f to (tint?.let { lerp(it, Color.White, 0.35f) } ?: Color.White).copy(if (tint != null) 0.30f else 0.10f), 0.4f to Color.White.copy(0.025f), 1f to Color.Transparent,
                 start = Offset.Zero, end = Offset(w, h)
             )
-            val glowColor = (accent ?: tint?.let { lerp(it, Color.White, 0.4f) } ?: Color.White).copy(if (fill != null) 0.30f else if (tint != null) 0.20f else 0.12f).let { if (fill != null) it.copy(0.30f) else it }
+            val glowColor = (accent ?: tint?.let { lerp(it, Color.White, 0.4f) } ?: Color.White).copy(if (fill != null) 0.30f else if (tint != null) 0.20f else 0.12f).let { if (fill != null) it.copy(0.12f) else it }
             // şişkin his: üstte 6-10dp'ye yayılan yumuşak parlama (tek çizgi değil)
             val glowH = (if (mini) 6.dp else 10.dp).toPx().coerceAtMost(h)
             val topGlow = Brush.verticalGradient(0f to glowColor, 1f to Color.Transparent, startY = 0f, endY = glowH)
             val innerH = (if (mini) 10.dp else 22.dp).toPx().coerceAtMost(h)
             val inner = Brush.verticalGradient(
-                0f to Color.Transparent, 0.35f to Color.Black.copy(0.12f * (if (fill != null) 0.66f else 1f) * 0.25f), 0.7f to Color.Black.copy(0.12f * (if (fill != null) 0.66f else 1f)), 1f to Color.Black.copy(if (fill != null) 0.20f else 0.30f), startY = h - innerH, endY = h
+                0f to Color.Transparent, 0.35f to Color.Black.copy(0.12f * (if (fill != null) 0.25f else 1f) * 0.25f), 0.7f to Color.Black.copy(0.12f * (if (fill != null) 0.25f else 1f)), 1f to Color.Black.copy(if (fill != null) 0.07f else 0.30f), startY = h - innerH, endY = h
             )
             val edgeStroke = Stroke(3.dp.toPx())   // 1.5dp görünür: dış yarısı clip ile kesilir
             onDrawBehind {
                 drawRect(fillBrush)
-                drawRect(inner, topLeft = Offset(0f, h - innerH), size = Size(w, innerH))
+                if (fill != null || Sinema.koyu) drawRect(inner, topLeft = Offset(0f, h - innerH), size = Size(w, innerH))
                 drawRect(topGlow, size = Size(w, glowH), alpha = if (pressed()) 0.55f else 1f)
                 // kenar çizgisi YOK: ayrım dolgu gradyanı + üst parlama + alt iç gölge + dış gölge
             }
@@ -331,23 +329,30 @@ private fun Modifier.sinemaRaisedImpl(
 }
 
 /**
- * DOLU renk (amber/mercan) yüzey zemini: `.clip(shape).background(accent)` yerine drop-in. Dikey gradyan (üst açık / alt koyu),
+ * DOLU renk (vurgu) yüzey zemini: `.clip(shape).background(accent)` yerine drop-in. Dikey gradyan (üst açık / alt koyu),
  * üstte yumuşak parlama, altta iç gölge. Gölge/clip uygulamaz (çağıran clip'ten SONRA koyar).
  */
 fun Modifier.sinemaSolid(color: Color): Modifier = this.drawWithCache {
     // PERF: fırçalar boyut/renk değişmedikçe bir kez kurulur (eskiden her karede 3 Brush).
     val h = size.height
-    val fillB = Brush.verticalGradient(0f to lerp(color, Color.White, 0.22f), 1f to lerp(color, Color.Black, 0.10f), startY = 0f, endY = h)
+    val fillB = Brush.verticalGradient(0f to color, 1f to lerp(color, Color.Black, 0.07f), startY = 0f, endY = h)
     val gh = 9.dp.toPx().coerceAtMost(h)
-    val glowB = Brush.verticalGradient(0f to Color.White.copy(0.28f), 1f to Color.Transparent, startY = 0f, endY = gh)
+    val glowB = Brush.verticalGradient(0f to Color.White.copy(0.12f), 1f to Color.Transparent, startY = 0f, endY = gh)
     val ih = 14.dp.toPx().coerceAtMost(h)
-    val innerB = Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black.copy(0.18f), startY = h - ih, endY = h)
+    val innerB = Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black.copy(0.06f), startY = h - ih, endY = h)
     onDrawBehind {
         drawRect(fillB)
         drawRect(glowB, size = Size(size.width, gh))
         drawRect(innerB, topLeft = Offset(0f, h - ih), size = Size(size.width, ih))
     }
 }
+
+/** Cam kenarı: ışık sol üstten, sağ altta ince yansıma. Yumuşak: sert kontur gibi durmaz. */
+private fun camKenari(size: Size): Brush = Brush.linearGradient(
+    0f to Color.White.copy(0.38f), 0.35f to Color.White.copy(0.10f),
+    0.7f to Color.White.copy(0.04f), 1f to Color.White.copy(0.18f),
+    start = Offset.Zero, end = Offset(size.width, size.height)
+)
 
 /** Eski kapsül varsayılan kenarı; verilirse yeni degrade kenar kullanılır. */
 private val LegacyGlassEdge = Color.White.copy(0.18f)
@@ -391,7 +396,7 @@ val SinemaNavHeight = 72.dp   // yüzen bar 62dp + alt boşluk 12dp + üst nefes
 val NavFadeHeight = 56.dp
 
 /**
- * Alt menü: yüzen 64dp opak 3D kapsül; seçili sekme = amber hap (ikon + 13sp etiket), diğerleri yalnız 24dp ikon.
+ * Alt menü: yüzen 64dp opak 3D kapsül; seçili sekme = vurgu renkli hap (ikon + 13sp etiket), diğerleri yalnız 24dp ikon.
  * `onPhoto` = foto sayfası (Antrenman/AI Koç/Keşfet): zemin şeffaf, beyaz %70, seçili beyaz.
  * Değilse düz zemin sayfası (Programlar/Profil): zemin sayfa rengi, ikincil metin, seçili ana metin.
  * Seçili simge her iki durumda vurgu renginde.
@@ -417,7 +422,7 @@ fun SinemaNavBar(
     )
     if (hideProgress >= 1f) return
 
-    // İnce yüzen 3D blok: opak koyu yüzey (blur yok), tam kapsül; seçili sekme = ikon + etiket yan yana amber hap,
+    // İnce yüzen 3D blok: opak koyu yüzey (blur yok), tam kapsül; seçili sekme = ikon + etiket yan yana vurgu renkli hap,
     // diğerleri yalnız ikon -> 5 sekme her ekranda sığar, etiket kesilmez. Altında içerikle çakışmayı kesen sayfa rengi geçişi.
     val passive = Sinema.textSecondary(theme)
     val onAccent = theme.effectiveOnAccentColor

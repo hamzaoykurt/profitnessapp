@@ -978,7 +978,7 @@ internal fun ProgramDetailShell(
                 // Kapak: ekran yüksekliğinin ~%45'i, durum çubuğunun altına uzanır
                 val coverHeight = (LocalConfiguration.current.screenHeightDp * 0.45f).dp.coerceAtLeast(300.dp)
                 Box(Modifier.fillMaxWidth().height(coverHeight).clipToBounds()) {
-                    SinemaTypeCover(icon = coverIconFor(coverIconKey), hue = coverHueFor(coverIconKey), modifier = Modifier.fillMaxSize(), ghostSize = 96.dp, underStatusBar = true)
+                    SinemaTypeCover(icon = coverIconFor(coverIconKey), hue = coverHueFor(coverIconKey), modifier = Modifier.fillMaxSize(), ghostSize = 96.dp, underStatusBar = com.cosmibit.profitness.core.theme.Sinema.koyu)
                     SinemaCapsuleIconButton(
                         icon = Icons.AutoMirrored.Rounded.ArrowBack,
                         description = theme.t("Kapat", "Close"),
@@ -993,7 +993,7 @@ internal fun ProgramDetailShell(
                             color = Sinema.White.copy(0.80f), style = Sinema.Label, maxLines = 2, overflow = TextOverflow.Ellipsis
                         )
                         Spacer(Modifier.height(8.dp))
-                        Text(title, color = Sinema.White, style = Sinema.ScreenTitle, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(title.baslikUpper(LocalAppTheme.current), color = Sinema.White, style = Sinema.ScreenTitle, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         if (subtitle.isNotBlank()) {
                             Spacer(Modifier.height(6.dp))
                             Text(subtitle, color = Sinema.White.copy(0.80f), fontSize = SinemaType.Body, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -1273,8 +1273,8 @@ private fun AIBuilderScreen(viewModel: ProgramViewModel, onBack: () -> Unit, tim
     val contentPad   = navBarHeight + navBarBottom + 8.dp
 
     // AI Koç sahnesi: her zaman koyu (foto/sahne sayfası), cam kapsüller
-    val glassText = Color.White
-    val glassSub = Color.White.copy(0.62f)
+    val glassText = com.cosmibit.profitness.core.theme.Sinema.Text
+    val glassSub = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.62f)
     val accentAi = aiTheme.effectiveAccentColor
     val inputStyle = androidx.compose.ui.text.TextStyle(
         color = glassText, fontFamily = AppFontFamily, fontWeight = FontWeight.Medium, fontSize = SinemaType.BodyLg, lineHeight = 24.sp
@@ -1310,9 +1310,9 @@ private fun AIBuilderScreen(viewModel: ProgramViewModel, onBack: () -> Unit, tim
                 Column(Modifier.weight(1f)) {
                     Text(
                         aiStrings.aiProtocolSub.sinemaUpper(aiTheme),
-                        color = Color.White.copy(0.72f), style = Sinema.Label, maxLines = 1, overflow = TextOverflow.Ellipsis
+                        color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.72f), style = Sinema.Label, maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
-                    Text(aiTheme.t("AI Koç", "AI Coach"), color = Color.White, style = Sinema.ScreenTitle, maxLines = 1)
+                    Text(aiTheme.t("AI Koç", "AI Coach"), color = com.cosmibit.profitness.core.theme.Sinema.Text, style = Sinema.ScreenTitle, maxLines = 1)
                     // AI imzası: mercan -> amber gradyan çizgi
                     Box(Modifier.padding(top = 6.dp).width(56.dp).height(3.dp).clip(CircleShape).background(Brush.horizontalGradient(listOf(aiTheme.accentHi, aiTheme.accentColor))))
                 }
@@ -1354,7 +1354,7 @@ private fun AIBuilderScreen(viewModel: ProgramViewModel, onBack: () -> Unit, tim
                                 } else {
                                     aiTheme.t("Antrenman sıklığı, hedefin ve seviyeni belirt...", "Describe your training frequency, goal, and level...")
                                 },
-                                color = Color.White.copy(0.45f), style = inputStyle
+                                color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.45f), style = inputStyle
                             )
                             inner()
                         }
@@ -1488,7 +1488,7 @@ private fun AIBuilderScreen(viewModel: ProgramViewModel, onBack: () -> Unit, tim
         // ── Fixed bottom button ──────────────────────────────────────────────
         FrostedBottomBar(
             haze = haze,
-            base = Color.Black,
+            base = Sinema.Page,
             modifier = Modifier.align(Alignment.BottomCenter).imePadding(),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = contentPad + timerExtraPad, top = 8.dp)
         ) {
@@ -1498,11 +1498,11 @@ private fun AIBuilderScreen(viewModel: ProgramViewModel, onBack: () -> Unit, tim
                     horizontalArrangement = Arrangement.End
                 ) {
                     if (uiState.userPlan == UserPlan.FREE) SinemaPill {
-                        Icon(Icons.Rounded.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(12.dp))
+                        Icon(Icons.Rounded.AutoAwesome, null, tint = com.cosmibit.profitness.core.theme.Sinema.Text, modifier = Modifier.size(12.dp))
                         Spacer(Modifier.width(4.dp))
                         Text(
                             com.cosmibit.profitness.domain.ai.AiAccessPolicy.freeGrantLine(uiState.freeAiProgramsLeft, aiTheme.language == com.cosmibit.profitness.core.theme.AppLanguage.ENGLISH),
-                            color = Color.White, fontSize = SinemaType.Caption, fontWeight = FontWeight.SemiBold, maxLines = 1
+                            color = com.cosmibit.profitness.core.theme.Sinema.Text, fontSize = SinemaType.Caption, fontWeight = FontWeight.SemiBold, maxLines = 1
                         )
                     }
                 }
@@ -1544,9 +1544,9 @@ private fun SinemaGoOrIdle(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
-            Icon(icon, null, tint = Color.White.copy(0.50f), modifier = Modifier.size(18.dp))
+            Icon(icon, null, tint = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.50f), modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(10.dp))
-            Text(label, color = Color.White.copy(0.50f), fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+            Text(label, color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.50f), fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, maxLines = 1)
         }
     }
 }
@@ -1944,7 +1944,6 @@ private fun EditProgramScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Sinema.page(editTheme))
     ) {
         Column(modifier = Modifier.fillMaxSize().padding(bottom = contentPad + 88.dp + timerExtraPad)) {
             BuilderSceneHeader(
@@ -2152,7 +2151,6 @@ private fun ManualBuilderScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Sinema.page(manTheme))
             .padding(bottom = contentPad + timerExtraPad)
     ) {
         BuilderSceneHeader(
@@ -2262,14 +2260,14 @@ private fun BuilderSceneHeader(
                 Column(Modifier.weight(1f)) {
                     Text(
                         sub.sinemaUpper(theme),
-                        color = Color.White.copy(0.72f),
+                        color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.72f),
                         style = Sinema.Label,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
                         title,
-                        color = Color.White,
+                        color = com.cosmibit.profitness.core.theme.Sinema.Text,
                         style = Sinema.ScreenTitle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -2288,7 +2286,7 @@ private fun BuilderSceneHeader(
                     value = name,
                     onValueChange = onNameChange,
                     textStyle = androidx.compose.ui.text.TextStyle(
-                        color = Color.White,
+                        color = com.cosmibit.profitness.core.theme.Sinema.Text,
                         fontFamily = AppFontFamily,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = SinemaType.Headline
@@ -2300,7 +2298,7 @@ private fun BuilderSceneHeader(
                         if (name.isEmpty()) {
                             Text(
                                 namePlaceholder,
-                                color = Color.White.copy(0.45f),
+                                color = com.cosmibit.profitness.core.theme.Sinema.Text.copy(0.45f),
                                 fontFamily = AppFontFamily,
                                 fontWeight = FontWeight.ExtraBold,
                                 fontSize = SinemaType.Headline,

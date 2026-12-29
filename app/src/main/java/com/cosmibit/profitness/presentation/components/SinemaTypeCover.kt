@@ -53,6 +53,8 @@ fun SinemaTypeCover(
     ghostLift: androidx.compose.ui.unit.Dp = 0.dp,
     content: @Composable BoxScope.() -> Unit = {}
 ) {
+    @Suppress("NAME_SHADOWING")
+    val hue = remember(hue) { derinTon(hue) }
     val neutralTop = lerp(Sinema.Page, Color.White, 0.13f)
     val neutralBottom = lerp(Sinema.Page, Color.White, 0.05f)
     // derin ton: aynı hue, S korunur; üst V≈%72, alt V≈%36 (neon/pastel değil, griye kaçmaz)
@@ -83,7 +85,7 @@ fun SinemaTypeCover(
                         )
                     )
                 }
-                else Modifier.background(Brush.linearGradient(listOf(hsvTone(hue, 0.90f), hsvTone(hue, 0.74f))))
+                else Modifier.background(Brush.linearGradient(listOf(hue, lerp(hue, Color.Black, 0.72f))))
             )
             .then(if (underStatusBar) Modifier else CoverDepthModifier)
             .clipToBounds()
@@ -105,7 +107,7 @@ fun SinemaTypeCover(
  * FİTNESS ailesi (Strength mercan / Cardio pembe / Core indigo) varsayılandır; spor türleri yalnız başlıkta/etiketinde spor adı geçince.
  */
 enum class CoverType(val hue: Color, val icon: () -> ImageVector) {
-    Strength(Color(0xFFFF5A4E), { SinemaIcons.Dumbbell }),
+    Strength(Color(0xFFFF5529), { SinemaIcons.Dumbbell }),
     Cardio(Color(0xFFFF4D8D), { SinemaIcons.Flame }),
     Core(Color(0xFF818CF8), { SinemaIcons.Bolt }),
     Run(Color(0xFFFFB000), { Icons.Rounded.DirectionsRun }),
@@ -188,6 +190,15 @@ fun coverHueFor(key: String?): Color = coverTypeFor(key).hue
 fun coverIconFor(key: String?): ImageVector = coverTypeFor(key).icon()
 
 /** Aynı hue, doygunluk korunarak (en az %55) hedef parlaklığa (V) çekilmiş derin ton. */
+private fun derinTon(c: Color): Color {
+    val hsv = FloatArray(3)
+    android.graphics.Color.colorToHSV(c.toArgb(), hsv)
+    hsv[1] = hsv[1].coerceIn(0.62f, 0.90f)
+    // sarı-yeşil aralığı gözü en çok alan bölge: biraz daha kısılır
+    hsv[2] = if (hsv[0] in 40f..170f) 0.50f else 0.72f
+    return Color(android.graphics.Color.HSVToColor(hsv))
+}
+
 internal fun hsvTone(c: Color, v: Float): Color {
     val hsv = FloatArray(3)
     android.graphics.Color.colorToHSV(c.toArgb(), hsv)
@@ -196,14 +207,21 @@ internal fun hsvTone(c: Color, v: Float): Color {
     return Color(android.graphics.Color.HSVToColor(hsv))
 }
 
-/** Kapak üst parlama + alt iç gölge; fırçalar boyut değişmedikçe bir kez kurulur (PERF: eskiden her karede 2 Brush). */
+/** Kapak dokusu: sağda iki keskin eğik kesik (zemindeki hız şeritleriyle aynı 58° açı) + alta koyulaşma; boyut değişmedikçe bir kez kurulur. */
 private val CoverDepthModifier: Modifier = Modifier.drawWithCache {
-    val gh = 10.dp.toPx().coerceAtMost(size.height)
-    val glow = Brush.verticalGradient(0f to Color.White.copy(0.14f), 1f to Color.Transparent, startY = 0f, endY = gh)
-    val h = 34.dp.toPx().coerceAtMost(size.height)
-    val inner = Brush.verticalGradient(0f to Color.Transparent, 0.35f to Color.Black.copy(0.03f), 0.7f to Color.Black.copy(0.12f), 1f to Color.Black.copy(0.24f), startY = size.height - h, endY = size.height)
+    val w = size.width
+    val h = size.height
+    val kay = h * 0.625f   // 58° eğim: h / tan(58°)
+    fun kesik(sol: Float, en: Float) = androidx.compose.ui.graphics.Path().apply {
+        moveTo(sol + kay, 0f); lineTo(sol + en + kay, 0f); lineTo(sol + en, h); lineTo(sol, h); close()
+    }
+    val sag = w - kay * 0.55f
+    val genis = kesik(sag - w * 0.30f, w * 0.20f)
+    val ince = kesik(sag - w * 0.06f, w * 0.035f)
+    val alt = Brush.verticalGradient(0.35f to Color.Transparent, 1f to Color.Black.copy(0.30f))
     onDrawBehind {
-        drawRect(glow, size = androidx.compose.ui.geometry.Size(size.width, gh))
-        drawRect(inner, topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - h), size = androidx.compose.ui.geometry.Size(size.width, h))
+        drawPath(genis, Color.Black.copy(0.22f))
+        drawPath(ince, Color.Black.copy(0.22f))
+        drawRect(alt)
     }
 }

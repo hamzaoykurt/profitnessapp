@@ -547,7 +547,7 @@ internal fun LeaderboardRowV2(
 private fun RankBadge(rank: Int) {
     val theme = LocalAppTheme.current
     val medal = when (rank) {
-        1 -> Sinema.Gold
+        1 -> Sinema.Madalya
         2 -> MedalSilver
         3 -> MedalBronze
         else -> null
