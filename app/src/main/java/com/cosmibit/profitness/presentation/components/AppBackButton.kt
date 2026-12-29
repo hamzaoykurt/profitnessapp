@@ -1,5 +1,6 @@
 package com.cosmibit.profitness.presentation.components
 
+import com.cosmibit.profitness.core.theme.sinemaRaised
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -60,8 +61,8 @@ fun AppBackButton(
                 translationY = 0f
             }
             // Sinema: nötr düz kart + kenar; eski inset yüzeyin alt rim çizgisi kalktı.
+            .sinemaRaised(RoundedCornerShape(14.dp), com.cosmibit.profitness.core.theme.SinemaRaise.Card)
             .clip(RoundedCornerShape(14.dp))
-            .background(Sinema.surface(theme))
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,

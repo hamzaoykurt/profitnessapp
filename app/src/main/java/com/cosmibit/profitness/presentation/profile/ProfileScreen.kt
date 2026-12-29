@@ -881,8 +881,8 @@ private fun AchievementCard(achievement: AchievementUiModel, theme: AppThemeStat
     Box(
         Modifier
             .size(60.dp)
+            .sinemaRaised(CircleShape, com.cosmibit.profitness.core.theme.SinemaRaise.Card)
             .clip(CircleShape)
-            .background(Sinema.surface(theme))
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center
     ) {
@@ -917,7 +917,7 @@ private fun SettingsSection(
 
     SinemaSection(theme = theme, title = strings.accountSettings) {
         Column(
-            modifier = Modifier.padding(horizontal = sinemaGutter()).fillMaxWidth().clip(groupShape).background(surface)
+            modifier = Modifier.padding(horizontal = sinemaGutter()).fillMaxWidth().sinemaRaised(groupShape, com.cosmibit.profitness.core.theme.SinemaRaise.Card)
         ) {
             SettingsRow(Icons.Rounded.WorkspacePremium, theme.t("Üyelik", "Membership"), membershipLabel, theme, accent, onClick = onMembershipClick)
             divider()
@@ -938,7 +938,7 @@ private fun SettingsSection(
         }
 
         Column(
-            modifier = Modifier.padding(horizontal = sinemaGutter()).fillMaxWidth().clip(groupShape).background(surface)
+            modifier = Modifier.padding(horizontal = sinemaGutter()).fillMaxWidth().sinemaRaised(groupShape, com.cosmibit.profitness.core.theme.SinemaRaise.Card)
         ) {
             SettingsRow(
                 icon    = Icons.Rounded.UploadFile,
@@ -973,8 +973,7 @@ private fun SettingsSection(
                 .padding(horizontal = sinemaGutter())
                 .fillMaxWidth()
                 .sinemaClickable(onClick = onLogout, scale = 0.98f)
-                .clip(groupShape)
-                .background(surface)
+                .sinemaRaised(groupShape, com.cosmibit.profitness.core.theme.SinemaRaise.Card)
                 .heightIn(min = 64.dp)
                 .padding(horizontal = sinemaGutter()),
             verticalAlignment     = Alignment.CenterVertically,

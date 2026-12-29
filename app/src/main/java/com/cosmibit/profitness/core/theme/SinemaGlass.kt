@@ -274,6 +274,38 @@ private fun Modifier.sinemaRaisedImpl(
     // PERF (telefon, ilk çizim): kart başına 3 ayrı setShadowLayer/blur maskesi (30dp+5dp+renkli) her kart boyutu için ilk çizimde
     // yeniden üretiliyordu → soğuk açılış/ilk sekme girişinde kare kaybı. Siyah yükseklik gölgesi artık GPU'nun yerel (RenderNode)
     // gölgesi ile çizilir (ucuz, önbellekli); yalnız dolu renkli (vurgu) yüzeyde tek renkli parlama blur'u kalır.
+    // Düz nötr kart: 3D (gölge, üst parlama, alt iç gölge) aynı, gövde hafif cam: arkadaki ışık sızar, kenar parlar.
+    if (fill == null && surfaceTop == null && surfaceBottom == null && Sinema.koyu) return this
+        .drawWithCache {
+            // dış gölge şeklin DIŞINDA kalır: saydam gövdenin içine sızmaz
+            val path = shapePath(shape, size, layoutDirection, this)
+            val golge = Paint().asFrameworkPaint().apply {
+                isAntiAlias = true
+                this.color = android.graphics.Color.TRANSPARENT
+                setShadowLayer(14.dp.toPx(), 0f, 7.dp.toPx(), Color.Black.copy(0.45f).toArgb())
+            }
+            onDrawBehind { clipPath(path, ClipOp.Difference) { drawIntoCanvas { it.nativeCanvas.drawPath(path.asAndroidPath(), golge) } } }
+        }
+        .clip(shape)
+        .drawWithCache {
+            val h = size.height
+            val path = shapePath(shape, size, layoutDirection, this)
+            val govde = Brush.verticalGradient(0f to Color.White.copy(0.13f), 1f to Color.White.copy(0.05f), startY = 0f, endY = h)
+            val glowH = 10.dp.toPx().coerceAtMost(h)
+            val parlama = Brush.verticalGradient(0f to (accent ?: tint ?: Color.White).copy(if (tint != null) 0.20f else 0.12f), 1f to Color.Transparent, startY = 0f, endY = glowH)
+            val innerH = 22.dp.toPx().coerceAtMost(h)
+            val icGolge = Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black.copy(0.22f), startY = h - innerH, endY = h)
+            val kenar = camKenari(size)
+            val cizgi = Stroke(2.dp.toPx())
+            onDrawBehind {
+                drawRect(Sinema.Page.copy(alpha = 0.30f))   // yazı arkadaki bulutta da okunur
+                drawRect(govde)
+                tint?.let { drawRect(it.copy(alpha = 0.07f)) }
+                drawRect(icGolge, topLeft = Offset(0f, h - innerH), size = Size(size.width, innerH))
+                drawRect(parlama, size = Size(size.width, glowH), alpha = if (pressed()) 0.55f else 1f)
+                drawPath(path, kenar, alpha = 0.75f, style = cizgi)
+            }
+        }
     return this
         .shadow(
             elevation = if (mini) 7.dp else 14.dp,
