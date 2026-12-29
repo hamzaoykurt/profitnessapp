@@ -184,7 +184,7 @@ fun ProgramsHero(active: Program?, today: ProgramTodayInfo?, onStart: () -> Unit
         ) {
             SinemaTypeCover(
                 icon = coverIconFor(active?.name), hue = coverHueFor(active?.name), modifier = Modifier.fillMaxSize(),
-                ghostSize = 88.dp, underStatusBar = true
+                ghostSize = 0.dp, underStatusBar = true
             )
         }
         if (active != null) {
@@ -193,31 +193,39 @@ fun ProgramsHero(active: Program?, today: ProgramTodayInfo?, onStart: () -> Unit
             val totalExercises = active.days.sumOf { it.exercises.size }
             CompositionLocalProvider(LocalSinemaHaze provides null) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = statusTop + 16.dp, bottom = 46.dp)) {
-                    // AKTİF PROGRAM çipi
-                    Row(
-                        Modifier.height(28.dp).clip(RoundedCornerShape(SinemaRadius.R12)).background(Color.White.copy(0.08f)).padding(horizontal = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(SinemaIcons.Bolt, null, tint = androidx.compose.ui.graphics.lerp(heroHue, Color.White, 0.35f), modifier = Modifier.size(14.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            theme.t("AKTİF PROGRAM", "ACTIVE PROGRAM"), color = androidx.compose.ui.graphics.lerp(heroHue, Color.White, 0.35f),
-                            fontSize = SinemaType.Caption, fontWeight = FontWeight.Bold, letterSpacing = 0.06.em, maxLines = 1
+                    // tür rengi yalnız bu başlık kartında; altı temiz sayfa zemini
+                    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(SinemaRadius.R28))) {
+                        SinemaTypeCover(
+                            icon = coverIconFor(active.name), hue = heroHue, modifier = Modifier.matchParentSize(), ghostSize = 88.dp
                         )
-                    }
-                    Spacer(Modifier.height(32.dp))
-                    // başlık: ikon bölgesine (sağ-üst) taşmaz
-                    Text(
-                        active.name, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold,
-                        letterSpacing = (-0.01).em, lineHeight = 1.12.em, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(end = 40.dp)
-                    )
-                    // başlık altı ince program renkli çizgi
-                    Box(Modifier.padding(top = 8.dp).width(48.dp).height(3.dp).clip(CircleShape).background(heroHue))
-                    Spacer(Modifier.height(12.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        HeroInfoChip(androidx.compose.material.icons.Icons.Rounded.CalendarMonth, theme.t("$workoutDays gün", "$workoutDays days"), heroHue)
-                        if (totalExercises > 0) HeroInfoChip(androidx.compose.material.icons.Icons.Rounded.FitnessCenter, theme.t("$totalExercises egzersiz", "$totalExercises exercises"), heroHue)
+                        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                            // AKTİF PROGRAM çipi
+                            Row(
+                                Modifier.height(28.dp).clip(RoundedCornerShape(SinemaRadius.R12)).background(Color.White.copy(0.22f)).padding(horizontal = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(SinemaIcons.Bolt, null, tint = Color.White, modifier = Modifier.size(14.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text(
+                                    theme.t("AKTİF PROGRAM", "ACTIVE PROGRAM"), color = Color.White,
+                                    fontSize = SinemaType.Caption, fontWeight = FontWeight.Bold, letterSpacing = 0.06.em, maxLines = 1
+                                )
+                            }
+                            Spacer(Modifier.height(32.dp))
+                            // başlık: ikon bölgesine (sağ-üst) taşmaz
+                            Text(
+                                active.name, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold,
+                                letterSpacing = (-0.01).em, lineHeight = 1.12.em, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(end = 40.dp)
+                            )
+                            // başlık altı ince program renkli çizgi
+                            Box(Modifier.padding(top = 8.dp).width(48.dp).height(3.dp).clip(CircleShape).background(Color.White))
+                            Spacer(Modifier.height(12.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                HeroInfoChip(androidx.compose.material.icons.Icons.Rounded.CalendarMonth, theme.t("$workoutDays gün", "$workoutDays days"), heroHue)
+                                if (totalExercises > 0) HeroInfoChip(androidx.compose.material.icons.Icons.Rounded.FitnessCenter, theme.t("$totalExercises egzersiz", "$totalExercises exercises"), heroHue)
+                            }
+                        }
                     }
                     Spacer(Modifier.height(16.dp))
                     if (today != null) TodayPanel(today, heroHue)
@@ -234,7 +242,7 @@ fun ProgramsHero(active: Program?, today: ProgramTodayInfo?, onStart: () -> Unit
 @Composable
 private fun HeroInfoChip(icon: ImageVector, text: String, hue: Color) {
     Row(
-        Modifier.height(28.dp).clip(CircleShape).background(Color.White.copy(0.08f)).padding(horizontal = 10.dp),
+        Modifier.height(28.dp).clip(CircleShape).background(Color.White.copy(0.22f)).padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(icon, null, tint = Color.White.copy(0.9f), modifier = Modifier.size(14.dp))
@@ -279,7 +287,7 @@ private fun TodayPanel(info: ProgramTodayInfo, hue: Color) {
                 val todayLabel = info.week.firstOrNull { it.isToday }?.label.orEmpty()
                 Text(
                     (theme.t("Bugün", "Today") + if (todayLabel.isNotBlank()) " · $todayLabel" else "").sinemaUpper(theme),
-                    color = theme.accentHiTextColor, style = Sinema.Label
+                    color = Color.White.copy(0.9f), style = Sinema.Label
                 )
                 Text(
                     if (info.todayIsRest) theme.t("Dinlenme günü", "Rest day") else info.todayTitle,
@@ -310,13 +318,13 @@ private fun TodayPanel(info: ProgramTodayInfo, hue: Color) {
                 Column(
                     Modifier.weight(1f).heightIn(min = 52.dp)
                         .graphicsLayer { alpha = if (c.isRest && !c.isToday) 0.55f else 1f }
-                        .then(if (c.isToday) Modifier.sinemaRaised(shape, SinemaRaise.Mini, tint = accent) else Modifier.sinemaRaised(shape, SinemaRaise.Mini, top = Color.White.copy(0.22f), bottom = Color.White.copy(0.07f)))
+                        .then(if (c.isToday) Modifier.sinemaRaised(shape, SinemaRaise.Mini, fill = accent) else Modifier.sinemaRaised(shape, SinemaRaise.Mini, top = Color.White.copy(0.22f), bottom = Color.White.copy(0.07f)))
                         .semantics(mergeDescendants = true) { contentDescription = "${c.label}, $stateDesc" },
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center
                 ) {
                     val actualScale = with(LocalDensity.current) { 12.sp.toDp().value } / 12f
                     Text(
-                        c.label, color = if (c.isToday) accent else Color.White.copy(0.88f),
+                        c.label, color = if (c.isToday) Sinema.Ink else Color.White.copy(0.88f),
                         fontSize = cappedDisplaySp(12f, actualScale, 1.3f).sp, fontWeight = FontWeight.Bold,
                         maxLines = 1, softWrap = false, overflow = TextOverflow.Clip
                     )
@@ -324,7 +332,7 @@ private fun TodayPanel(info: ProgramTodayInfo, hue: Color) {
                     when {
                         c.isDone -> Icon(androidx.compose.material.icons.Icons.Rounded.Check, null, tint = theme.accentHi, modifier = Modifier.size(14.dp))
                         c.isRest -> Icon(androidx.compose.material.icons.Icons.Rounded.Bedtime, null, tint = Color.White.copy(0.7f), modifier = Modifier.size(14.dp))
-                        else -> Box(Modifier.size(5.dp).clip(CircleShape).background(if (c.isToday) accent else Color.White.copy(0.45f)))
+                        else -> Box(Modifier.size(5.dp).clip(CircleShape).background(if (c.isToday) Sinema.Ink else Color.White.copy(0.45f)))
                     }
                 }
             }
@@ -373,20 +381,20 @@ fun ProgramsMakeRow(onAi: () -> Unit, onManual: () -> Unit, aiLocked: Boolean = 
         // AI: opak yüzey + c3 ikon diski (tam c1 degrade kalktı)
         Box(
             Modifier.weight(1f).fillMaxHeight().heightIn(min = 148.dp)
-                .sinemaRaised(shape, SinemaRaise.Card, tint = theme.accentHi)
+                .sinemaRaised(shape, SinemaRaise.Card, fill = theme.accentHi)
                 .clickable(role = Role.Button, onClick = onAi)
         ) {
             Column(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.SpaceBetween) {
-            Box(Modifier.size(42.dp).clip(CircleShape).background(Color.White.copy(0.08f)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(42.dp).clip(CircleShape).background(Sinema.Ink), contentAlignment = Alignment.Center) {
                 Icon(
                     if (aiLocked) androidx.compose.material.icons.Icons.Rounded.Lock else SinemaIcons.Spark,
                     if (aiLocked) theme.t("Kilitli", "Locked") else null,
-                    tint = theme.accentHiTextColor, modifier = Modifier.size(22.dp)
+                    tint = theme.accentHi, modifier = Modifier.size(22.dp)
                 )
             }
             Column(Modifier.padding(horizontal = 2.dp, vertical = 2.dp)) {
-                Text(theme.t("AI ile\nOluştur", "Create\nwith AI"), color = Sinema.text(theme), fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, lineHeight = 1.15.em, letterSpacing = (-0.01).em)
-                Text(if (aiLocked) theme.t("Premium ile aç", "Unlock with Premium") else aiNote ?: theme.t("Sana özel plan", "A plan made for you"), color = Sinema.textSecondary(theme), fontSize = SinemaType.Caption, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
+                Text(theme.t("AI ile\nOluştur", "Create\nwith AI"), color = Sinema.Ink, fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, lineHeight = 1.15.em, letterSpacing = (-0.01).em)
+                Text(if (aiLocked) theme.t("Premium ile aç", "Unlock with Premium") else aiNote ?: theme.t("Sana özel plan", "A plan made for you"), color = Sinema.Ink.copy(0.8f), fontSize = SinemaType.Caption, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
             }
             }
         }
@@ -398,9 +406,9 @@ fun ProgramsMakeRow(onAi: () -> Unit, onManual: () -> Unit, aiLocked: Boolean = 
         ) {
             Column(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Box(
-                Modifier.size(42.dp).clip(CircleShape).background(Color.White.copy(0.08f)),
+                Modifier.size(42.dp).clip(CircleShape).background(theme.accentColor),
                 contentAlignment = Alignment.Center
-            ) { Icon(SinemaIcons.Plus, null, tint = theme.accentColor, modifier = Modifier.size(22.dp)) }
+            ) { Icon(SinemaIcons.Plus, null, tint = Sinema.Ink, modifier = Modifier.size(22.dp)) }
             Column(Modifier.padding(horizontal = 2.dp, vertical = 2.dp)) {
                 Text(theme.t("Manuel\nOluştur", "Create\nManually"), color = Sinema.text(theme), fontSize = SinemaType.BodyLg, fontWeight = FontWeight.ExtraBold, lineHeight = 1.15.em, letterSpacing = (-0.01).em)
                 Text(theme.t("Kendin kur", "Build your own"), color = Sinema.text(theme).copy(0.7f), fontSize = SinemaType.Caption, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))

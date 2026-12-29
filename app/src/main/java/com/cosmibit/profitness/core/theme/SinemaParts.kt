@@ -155,7 +155,7 @@ fun SinemaCapsule(
     val accent = theme.effectiveAccentColor
     val solid = selected && !neutralSelected
     val softOn = soft && !glass && !solid && fillColor == null && !(selected && neutralSelected)
-    val fg = if (solid || (fillColor != null && !glass)) theme.effectiveOnAccentColor else if (selected && neutralSelected) accent else if (softOn) theme.accentHiTextColor else Sinema.Text
+    val fg = if (solid || (fillColor != null && !glass)) theme.effectiveOnAccentColor else if (selected && neutralSelected) Sinema.Ink else if (softOn) theme.accentHiTextColor else Sinema.Text
     val src = remember { MutableInteractionSource() }
     val haptic = LocalHapticFeedback.current
     Row(
@@ -165,7 +165,7 @@ fun SinemaCapsule(
             .then(if (onClick != null && enabled) Modifier.sinemaPressScale(src) else Modifier)
             .then(
                 if (glass) Modifier.sinemaCapsuleGlass(shape, fill = if (solid) accent else null, edge = edge)
-                else Modifier.sinemaRaised(shape, SinemaRaise.Mini, fill = if (solid) accent else fillColor ?: if (softOn) softHiFill(theme) else null, tint = if (selected && neutralSelected) accent else if (selected) null else tint)
+                else Modifier.sinemaRaised(shape, SinemaRaise.Mini, fill = if (solid) accent else if (selected && neutralSelected) theme.accentHi else fillColor ?: if (softOn) softHiFill(theme) else null, tint = if (selected) null else tint)
                     .then(if (edge != null && !selected) Modifier else Modifier)
             )
             .then(if (selectable) Modifier.semantics { this.selected = selected } else Modifier)

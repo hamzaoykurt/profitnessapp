@@ -69,20 +69,21 @@ fun SinemaTypeCover(
     }
     val topC = lerp(Sinema.Surface, hue, 0.80f)                                 // canlı, doygun tür rengi
     val bottomC = lerp(Sinema.Surface, lerp(hue, Color.Black, 0.50f), 0.88f)    // aynı hue koyu (siyaha/griye kaçmaz)
-    val ghost = lerp(hue, Color.White, 0.35f).copy(alpha = if (underStatusBar) 0.26f else 0.28f)
+    val ghost = Color.White.copy(alpha = 0.28f)
     // 3D yumuşak blok: tek renk hue; üst açık, alt koyu, üstte yayılan yumuşak parlama, altta iç gölge (keskin hat yok)
     BoxWithConstraints(
         modifier
             .then(
                 if (underStatusBar) Modifier.background(Sinema.Page).drawBehind {
-                    // FULL-SCREEN hero: zemin sayfa rengi; tür rengi yalnız sağ-üstte küçük yumuşak ışık (≈300dp, α .16)
+                    // tam ekran kahraman: sayfa zemini, sağ-üstte çok hafif tür ışığı
                     drawRect(
                         Brush.radialGradient(
                             0f to hue.copy(alpha = 0.05f), 1f to Color.Transparent,
                             center = androidx.compose.ui.geometry.Offset(size.width * 0.82f, 0f), radius = 300.dp.toPx()
                         )
                     )
-                } else Modifier.background(Brush.verticalGradient(listOf(neutralTop, neutralBottom)))
+                }
+                else Modifier.background(Brush.linearGradient(listOf(hsvTone(hue, 0.95f), hsvTone(hue, 0.76f))))
             )
             .then(if (underStatusBar) Modifier else CoverDepthModifier)
             .clipToBounds()

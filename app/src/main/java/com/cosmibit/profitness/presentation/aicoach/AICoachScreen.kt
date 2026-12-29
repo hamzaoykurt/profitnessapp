@@ -283,9 +283,9 @@ fun AICoachScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Box(
-                                    Modifier.size(36.dp).clip(CircleShape).background(Color.White.copy(0.08f)),
+                                    Modifier.size(36.dp).clip(CircleShape).background(rowTint),
                                     contentAlignment = Alignment.Center
-                                ) { Icon(rowIcon, null, tint = androidx.compose.ui.graphics.lerp(rowTint, Color.White, 0.35f), modifier = Modifier.size(20.dp)) }
+                                ) { Icon(rowIcon, null, tint = Sinema.Ink, modifier = Modifier.size(20.dp)) }
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f)) {
                                     Text(chip, color = Sinema.text(theme), fontSize = SinemaType.Body, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)

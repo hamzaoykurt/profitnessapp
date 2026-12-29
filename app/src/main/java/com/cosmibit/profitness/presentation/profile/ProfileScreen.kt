@@ -574,8 +574,8 @@ private fun ProfileHeroBanner(
                 Modifier.fillMaxWidth().heightIn(min = 78.dp).padding(horizontal = gutter),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                HeroMetric(currentStreak.toString(), theme.t("Seri · gün", "Streak · days"), theme, Modifier.weight(1f), onOpenStreakRanking)
-                HeroMetric(longestStreak.toString(), theme.t("En uzun seri", "Longest streak"), theme, Modifier.weight(1f))
+                HeroMetric(currentStreak.toString(), theme.t("Seri · gün", "Streak · days"), theme, Modifier.weight(1f), onOpenStreakRanking, color = theme.effectiveAccentColor)
+                HeroMetric(longestStreak.toString(), theme.t("En uzun seri", "Longest streak"), theme, Modifier.weight(1f), color = theme.accentHi)
                 HeroMetric(totalExercises.toString(), theme.t("Egzersiz", "Exercises"), theme, Modifier.weight(1f))
             }
 
@@ -584,12 +584,12 @@ private fun ProfileHeroBanner(
 }
 
 @Composable
-private fun HeroMetric(value: String, label: String, theme: AppThemeState, modifier: Modifier, onClick: (() -> Unit)? = null) {
+private fun HeroMetric(value: String, label: String, theme: AppThemeState, modifier: Modifier, onClick: (() -> Unit)? = null, color: Color = Sinema.text(theme)) {
     Column(
         modifier = modifier
             .then(if (onClick != null) Modifier.sinemaClickable(onClick = onClick) else Modifier)
     ) {
-        SinemaFitText(text = value, style = Sinema.Metric, color = Sinema.text(theme))
+        SinemaFitText(text = value, style = Sinema.Metric, color = color)
         Spacer(Modifier.height(6.dp))
         Text(
             label.sinemaUpper(theme), color = Sinema.textSecondary(theme),
