@@ -1,5 +1,7 @@
 package com.cosmibit.profitness.presentation.profile
 
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.Role
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.*
@@ -229,6 +231,7 @@ fun ProfileScreen(
                     onEditProfile        = onEditProfile,
                     onNotificationsClick = { showNotifications = true },
                     onLanguageClick      = { showLanguagePicker = true },
+                    onAccentChange       = { onThemeChange(theme.copy(accent = it)) },
                     membershipLabel      = if (state.planLoaded) state.userPlan.displayName else "…",
                     onMembershipClick    = onNavigateToStore,
                     onExportData         = {
@@ -901,6 +904,7 @@ private fun SettingsSection(
     onEditProfile       : () -> Unit = {},
     onNotificationsClick: () -> Unit = {},
     onLanguageClick     : () -> Unit = {},
+    onAccentChange      : (com.cosmibit.profitness.core.theme.AccentChoice) -> Unit = {},
     membershipLabel     : String     = "",
     onMembershipClick   : () -> Unit = {},
     onExportData        : () -> Unit = {},
@@ -925,6 +929,8 @@ private fun SettingsSection(
             SettingsRow(Icons.Rounded.Notifications, strings.notificationsLabel, notifStatus, theme, accent, onClick = onNotificationsClick)
             divider()
             SettingsRow(Icons.Rounded.Language, strings.languageLabel, strings.currentLanguageName, theme, accent, onClick = onLanguageClick)
+            divider()
+            AccentRow(theme, onAccentChange)
         }
 
         Spacer(Modifier.height(32.dp))
@@ -992,6 +998,37 @@ private fun SettingsSection(
     }
 }
 
+/** Vurgu rengi seçimi: dokununca bütün uygulama o renge geçer. */
+@Composable
+private fun AccentRow(theme: AppThemeState, onSelect: (com.cosmibit.profitness.core.theme.AccentChoice) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = sinemaGutter(), vertical = 14.dp)) {
+        Text(
+            theme.t("Vurgu rengi", "Accent color") + " · " + theme.t(theme.accent.tr, theme.accent.en),
+            color = Sinema.text(theme), fontSize = SinemaType.BodyLg, fontWeight = FontWeight.Bold
+        )
+        Spacer(Modifier.height(8.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            com.cosmibit.profitness.core.theme.AccentChoice.entries.forEach { secenek ->
+                val secili = secenek == theme.accent
+                val ad = theme.t(secenek.tr, secenek.en)
+                Box(
+                    Modifier
+                        .size(44.dp)
+                        .sinemaClickable(onClick = { onSelect(secenek) }, role = Role.RadioButton, scale = 0.94f)
+                        .semantics { contentDescription = ad; selected = secili }
+                        .border(2.dp, if (secili) Sinema.text(theme) else Color.Transparent, CircleShape)
+                        .padding(6.dp)
+                        .clip(CircleShape)
+                        .background(secenek.palette.c1),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (secili) Icon(Icons.Rounded.Check, null, tint = Sinema.Ink, modifier = Modifier.size(18.dp))
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun SettingsRow(
     icon   : ImageVector,
@@ -1012,7 +1049,7 @@ private fun SettingsRow(
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         // anlamlı renkli ikon diski (ikon adından sabit ton: amber / mercan / teal / mor)
-        val tone = remember(icon) { listOf(theme.accentColor, theme.accentHi, Color(0xFF2DD4BF), Color(0xFFC084FC))[Math.floorMod(icon.name.hashCode(), 4)] }
+        val tone = remember(icon, theme.accent) { listOf(theme.accentColor, theme.accentHi, Color(0xFF2DD4BF), Color(0xFFC084FC))[Math.floorMod(icon.name.hashCode(), 4)] }
         Box(Modifier.size(40.dp).clip(CircleShape).background(androidx.compose.ui.graphics.lerp(Sinema.Surface, tone, 0.45f)), contentAlignment = Alignment.Center) {
             Icon(icon, null, tint = androidx.compose.ui.graphics.lerp(tone, Color.White, 0.35f), modifier = Modifier.size(22.dp))
         }

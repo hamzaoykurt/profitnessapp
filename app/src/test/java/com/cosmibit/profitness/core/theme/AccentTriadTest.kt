@@ -5,14 +5,14 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Renk v4 "Tempo" (ateş kırmızısı): tek sabit tema + geriye uyum köprüsü. */
+/** Renk v4 "Tempo" (ateş kırmızısı): varsayılan vurgu, renk seçenekleri ve geriye uyum köprüsü. */
 @Suppress("DEPRECATION")
 class AccentTriadTest {
     private val theme = AppThemeState()
 
     @Test fun tempoTokensMatchDirection() {
         val p = SinemaPalette.Current
-        assertEquals(SinemaPalette.Tempo, p)
+        assertEquals(AccentChoice.ATES.palette, p)
         assertEquals(Color(0xFFFF5529), p.c1)
         assertEquals(Color(0xFFE8461A), p.press)
         assertEquals(Color(0xFFFF5529), p.hi)
@@ -22,11 +22,18 @@ class AccentTriadTest {
         assertEquals(0.07f, SinemaBackdropTopAlpha)
     }
 
+    @Test fun everyAccentKeepsDarkTextReadable() {
+        AccentChoice.entries.forEach {
+            assertEquals(it.name, Color.Black, it.palette.c1.readableOnAccentColor())
+            assertEquals(3, it.palette.bulut.size)
+        }
+    }
+
     @Test fun publicApiReadsPalette() {
-        assertEquals(SinemaPalette.Tempo.c1, theme.accentColor)
-        assertEquals(SinemaPalette.Tempo.c1, theme.effectiveAccentColor)
-        assertEquals(SinemaPalette.Tempo.hi, theme.accentHi)
-        assertEquals(SinemaPalette.Tempo.press, theme.accentPress)
+        assertEquals(AccentChoice.ATES.palette.c1, theme.accentColor)
+        assertEquals(AccentChoice.ATES.palette.c1, theme.effectiveAccentColor)
+        assertEquals(AccentChoice.ATES.palette.hi, theme.accentHi)
+        assertEquals(AccentChoice.ATES.palette.press, theme.accentPress)
         assertEquals(Color(0xFFFF8A5C), theme.rewardGold)
         assertEquals(Color(0xFFFF7A57), theme.accentHiTextColor)
         assertEquals(theme.rewardGold, theme.rewardGoldTextColor)

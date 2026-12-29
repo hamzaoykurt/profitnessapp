@@ -57,6 +57,8 @@ class MainActivity : ComponentActivity() {
             // Tek koyu tema: kayıtlı açık/sistem tercihi silinmez, yok sayılır.
             val effectiveThemeState = themeState.copy(isDark = true)
 
+            com.cosmibit.profitness.core.theme.SinemaPalette.Current = effectiveThemeState.accent.palette
+
             ProfitnessTheme(themeState = effectiveThemeState) {
               ProvideWindowClass {
                com.cosmibit.profitness.presentation.components.ProvideSafeInsets {

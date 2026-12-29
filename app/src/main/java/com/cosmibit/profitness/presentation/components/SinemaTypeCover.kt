@@ -106,7 +106,7 @@ fun SinemaTypeCover(
  * Program / etkinlik türü: kapak rengi + ikonu bu tek tablodan gelir (yalnız kapaklarda; UI geneline sızmaz).
  * FİTNESS ailesi (Strength mercan / Cardio pembe / Core indigo) varsayılandır; spor türleri yalnız başlıkta/etiketinde spor adı geçince.
  */
-enum class CoverType(val hue: Color, val icon: () -> ImageVector) {
+enum class CoverType(private val sabit: Color, val icon: () -> ImageVector) {
     Strength(Color(0xFFFF5529), { SinemaIcons.Dumbbell }),
     Cardio(Color(0xFFFF4D8D), { SinemaIcons.Flame }),
     Core(Color(0xFF818CF8), { SinemaIcons.Bolt }),
@@ -128,7 +128,10 @@ enum class CoverType(val hue: Color, val icon: () -> ImageVector) {
     Golf(Color(0xFF059669), { Icons.Rounded.SportsGolf }),
     Baseball(Color(0xFFDC2626), { Icons.Rounded.SportsBaseball }),
     Ski(Color(0xFFF1F5F9), { Icons.Rounded.DownhillSkiing }),
-    Surf(Color(0xFF0EA5E9), { Icons.Rounded.Surfing })
+    Surf(Color(0xFF0EA5E9), { Icons.Rounded.Surfing });
+
+    /** Güç (varsayılan) kapağı seçili vurgu rengini izler. */
+    val hue: Color get() = if (this == Strength) com.cosmibit.profitness.core.theme.SinemaPalette.Current.c1 else sabit
 }
 
 /** Anahtar kelime tablosu (ASCII-normalize; "=" ile başlayan tam jeton, diğerleri jeton öneki). Sıra = öncelik. */

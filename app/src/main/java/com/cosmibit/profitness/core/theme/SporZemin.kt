@@ -87,7 +87,7 @@ internal fun SporZemin(modifier: Modifier = Modifier) {
                             drawRect(firca)
                         }
                     } else {
-                        val resim = SabitResim.asImageBitmap()
+                        val resim = sabitResim(SinemaPalette.Current).asImageBitmap()
                         val boy = IntSize(size.width.roundToInt(), size.height.roundToInt())
                         onDrawBehind { drawImage(resim, dstSize = boy, filterQuality = FilterQuality.High) }
                     }
@@ -115,33 +115,33 @@ private val YonY = -sin(Math.toRadians(ACI)).toFloat()
 /** Cam çubukların (üst sekmeler, alt menü) arkasındaki ışık: cam, arkası aydınlık olunca seçilir. */
 private const val UST_ISIK = 0.09f
 private const val ALT_ISIK = 0.91f
-private val Isik = floatArrayOf(0.130f, 0.110f, 0.102f)
-
-private val Ana = floatArrayOf(1f, 0.36f, 0.20f)
-private val Ikinci = floatArrayOf(0.98f, 0.52f, 0.30f)
-private val Ucuncu = floatArrayOf(0.62f, 0.30f, 0.26f)
+/** Üst/alt ışık: vurgu rengine hafif çalan beyaz. */
+private fun isikTonu(p: SinemaPalette) = floatArrayOf(0.10f + 0.03f * p.c1.red, 0.10f + 0.03f * p.c1.green, 0.10f + 0.03f * p.c1.blue)
 
 /** Bulut: merkez (ekran ortası 0, genişlik 1), uzun ve kısa yarıçap, faz, güç; renk. */
-private class Bulut(val x: Float, val y: Float, val uzun: Float, val kisa: Float, val faz: Float, val guc: Float, val renk: FloatArray)
+private class Bulut(val x: Float, val y: Float, val uzun: Float, val kisa: Float, val faz: Float, val guc: Float, val ton: Int)
 
 /** Güçler düşük tutulur: ikincil gri yazı bulutun üstünde de okunur. */
 private val Bulutlar = arrayOf(
-    Bulut(-0.38f, -0.62f, 0.62f, 0.30f, 0.0f, 0.24f, Ana),
-    Bulut(0.46f, -0.14f, 0.70f, 0.26f, 1.7f, 0.17f, Ucuncu),
-    Bulut(-0.42f, 0.32f, 0.66f, 0.28f, 3.1f, 0.18f, Ikinci),
-    Bulut(0.36f, 0.72f, 0.64f, 0.32f, 4.6f, 0.22f, Ana)
+    Bulut(-0.38f, -0.62f, 0.62f, 0.30f, 0.0f, 0.24f, 0),
+    Bulut(0.46f, -0.14f, 0.70f, 0.26f, 1.7f, 0.17f, 2),
+    Bulut(-0.42f, 0.32f, 0.66f, 0.28f, 3.1f, 0.18f, 1),
+    Bulut(0.36f, 0.72f, 0.64f, 0.32f, 4.6f, 0.22f, 0)
 )
 
 @RequiresApi(33)
 private fun bulutShader(w: Float, h: Float) = RuntimeShader(BULUT_AGSL).apply {
     val zemin = Sinema.Page
+    val palet = SinemaPalette.Current
+    val tonlar = palet.bulut.map { floatArrayOf(it.red, it.green, it.blue) }
+    val isik = isikTonu(palet)
     setFloatUniform("boyut", w, h)
     setFloatUniform("zemin", zemin.red, zemin.green, zemin.blue)
     setFloatUniform("yon", YonX, YonY)
-    setFloatUniform("isik", Isik[0], Isik[1], Isik[2])
+    setFloatUniform("isik", isik[0], isik[1], isik[2])
     setFloatUniform("a", FloatArray(16) { val b = Bulutlar[it / 4]; when (it % 4) { 0 -> b.x; 1 -> b.y; 2 -> b.uzun; else -> b.kisa } })
     setFloatUniform("f", FloatArray(4) { Bulutlar[it].faz })
-    setFloatUniform("b", FloatArray(16) { val b = Bulutlar[it / 4]; if (it % 4 == 3) b.guc else b.renk[it % 4] })
+    setFloatUniform("b", FloatArray(16) { val b = Bulutlar[it / 4]; if (it % 4 == 3) b.guc else tonlar[b.ton][it % 4] })
 }
 
 private const val BULUT_AGSL = """
@@ -175,10 +175,13 @@ half4 main(float2 k) {
 }
 """
 
-private val SabitResim: Bitmap by lazy { bulutResmi(SABIT_FAZ) }
+private val SabitResimler = HashMap<SinemaPalette, Bitmap>()
+private fun sabitResim(p: SinemaPalette) = SabitResimler.getOrPut(p) { bulutResmi(SABIT_FAZ, p) }
 
 /** Android 12 yedeği: [BULUT_AGSL] ile aynı hesap, küçük resme bir kez. */
-private fun bulutResmi(t: Float): Bitmap {
+private fun bulutResmi(t: Float, palet: SinemaPalette): Bitmap {
+    val tonlar = palet.bulut.map { floatArrayOf(it.red, it.green, it.blue) }
+    val isikRengi = isikTonu(palet)
     val w = 360
     val h = 640
     val zemin = Sinema.Page
@@ -199,13 +202,13 @@ private fun bulutResmi(t: Float): Bitmap {
             val boyuna = (rx * YonX + ry * YonY) / b.uzun
             val enine = (-rx * YonY + ry * YonX) / b.kisa
             val m = exp(-(boyuna * boyuna + enine * enine)) * b.guc
-            for (n in 0..2) c[n] += (b.renk[n] - c[n]) * m
+            for (n in 0..2) c[n] += (tonlar[b.ton][n] - c[n]) * m
         }
         val ix = (ux - 0.5f) / 0.75f
         val ust = (uy - UST_ISIK) / 0.14f
         val alt = (uy - ALT_ISIK) / 0.13f
         val isik = exp(-(ix * ix + ust * ust)) + exp(-(ix * ix + alt * alt))
-        for (n in 0..2) c[n] = (c[n] + Isik[n] * isik).coerceAtMost(1f)
+        for (n in 0..2) c[n] = (c[n] + isikRengi[n] * isik).coerceAtMost(1f)
         px[j * w + i] = android.graphics.Color.rgb(c[0], c[1], c[2])
     }
     return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)

@@ -100,7 +100,7 @@ private fun ToastContent(toast: AppToastData) {
 
     val (accentColor, iconBg, icon) = when (toast.type) {
         AppToastType.Success -> Triple(
-            Lime,
+            com.cosmibit.profitness.core.theme.SinemaPalette.Current.c1,
             LimeGlow,
             Icons.Rounded.Check
         )

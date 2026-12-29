@@ -46,7 +46,7 @@ fun ForgeCard(
 fun ForgeCardPro(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(SinemaRadius.R24),
-    accentColor: Color = Lime,
+    accentColor: Color = com.cosmibit.profitness.core.theme.SinemaPalette.Current.c1,
     content: @Composable () -> Unit
 ) = ForgeCard(modifier, shape, accentColor, 9.dp, 0.8f, content)
 

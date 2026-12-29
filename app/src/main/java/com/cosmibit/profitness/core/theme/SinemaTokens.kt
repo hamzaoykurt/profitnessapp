@@ -35,7 +35,7 @@ object Sinema {
 
     // ── Temadan bağımsız sabitler (.ekip/yon-renk-v2.md) ──────────────────
     /** Ödül = vurgunun açık tonu (sarı/altın yok): kupa, rekor, seri, XP. */
-    val Gold = Color(0xFFFF8A5C)
+    val Gold get() = SinemaPalette.Current.gold
     /** Yalnız gerçek altın madalya / altın rütbe işareti. */
     val Madalya = Color(0xFFFFD23F)
     /** Hata / silme / atlandı (her zaman ikon + metinle). */

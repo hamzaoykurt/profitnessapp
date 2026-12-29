@@ -119,7 +119,7 @@ private fun TimerCapsule(
     val accent = theme.effectiveAccentColor
     // Açık camda vurgu biraz koyulaşır (beyaz zeminde kontrast).
     val timeColor = when {
-        timer.isPaused -> Amber
+        timer.isPaused -> com.cosmibit.profitness.core.theme.SinemaPalette.Current.c1
         light -> lerp(accent, Color.Black, 0.30f)
         else -> accent
     }

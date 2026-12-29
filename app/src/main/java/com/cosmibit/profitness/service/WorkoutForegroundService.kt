@@ -1,5 +1,6 @@
 package com.cosmibit.profitness.service
 
+import androidx.compose.ui.graphics.toArgb
 import android.app.*
 import android.content.Intent
 import android.os.Build
@@ -97,7 +98,7 @@ class WorkoutForegroundService : Service() {
                             isPaused = isPaused,
                             stopLabel = "Durdur"
                         ),
-                        color = if (isPaused) 0xFFFFB020.toInt() else 0xFFFF444B.toInt()
+                        color = if (isPaused) 0xFFFFB020.toInt() else com.cosmibit.profitness.core.theme.SinemaPalette.Current.c1.toArgb()
                     )
                     promoteOrNotify(notif)
                 }
@@ -124,7 +125,7 @@ class WorkoutForegroundService : Service() {
                         chronometerBaseMillis = if (isStopwatch && !isPaused)
                             System.currentTimeMillis() - elapsedSeconds * 1000L else null,
                         showChronometer = isStopwatch && !isPaused,
-                        color = if (isPaused) 0xFFFFB020.toInt() else 0xFFFF444B.toInt(),
+                        color = if (isPaused) 0xFFFFB020.toInt() else com.cosmibit.profitness.core.theme.SinemaPalette.Current.c1.toArgb(),
                         controls = NotificationControls(
                             canPauseResume = true,
                             isPaused = isPaused,
@@ -143,7 +144,7 @@ class WorkoutForegroundService : Service() {
                         content = "Süre kaydedildi • ${formatDuration(elapsedSeconds)}",
                         progress = 0,
                         maxProgress = 0,
-                        color = 0xFFFF444B.toInt()
+                        color = com.cosmibit.profitness.core.theme.SinemaPalette.Current.c1.toArgb()
                     )
                     promoteOrNotify(notif)
                 }
@@ -214,7 +215,7 @@ class WorkoutForegroundService : Service() {
         maxProgress: Int,
         chronometerBaseMillis: Long? = null,
         showChronometer: Boolean = false,
-        color: Int = 0xFFFF444B.toInt(),
+        color: Int = com.cosmibit.profitness.core.theme.SinemaPalette.Current.c1.toArgb(),
         controls: NotificationControls = NotificationControls()
     ): Notification {
         val tapIntent = PendingIntent.getActivity(

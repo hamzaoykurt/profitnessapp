@@ -19,7 +19,8 @@ data class AppThemeState(
     val themeMode           : ThemeMode       = ThemeMode.DARK,
     val surfaceStyle        : SurfaceStyle    = SurfaceStyle.GRAPHITE,
     val language            : AppLanguage     = AppLanguage.TURKISH,
-    val notificationsEnabled: Boolean         = true
+    val notificationsEnabled: Boolean         = true,
+    val accent              : AccentChoice    = AccentChoice.ATES
 )
 
 // Surface helpers — dark forged depth.
@@ -101,7 +102,7 @@ fun Color.darkenForContrast(background: Color, minRatio: Double = 4.5): Color {
 
 fun Int.toSafeAccentArgb(): Int = Color(this).toSafeAccentColor().toArgb()
 
-/** c1 (dokun): tek sabit tema; kayıtlı eski preset/yoğunluk/özel renk yok sayılır. Yeni kodda [accentColor]. */
+/** c1 (dokun): seçili vurgu rengi. Yeni kodda [accentColor]. */
 val AppThemeState.effectiveAccentColor: Color get() = palette.c1
 /** Vurgu rengiyle yazılan etiket/link metni: tek koyu temada vurgu rengi. */
 val AppThemeState.accentTextColor: Color get() =
@@ -132,7 +133,7 @@ val AppThemeStateSaver = Saver<AppThemeState, List<Any?>>(
             0,
             s.language.ordinal,
             s.notificationsEnabled,
-            0,
+            s.accent.ordinal,
             null,
             s.themeMode.ordinal
         )
@@ -146,7 +147,8 @@ val AppThemeStateSaver = Saver<AppThemeState, List<Any?>>(
             ) { ThemeMode.DARK },
             language             = AppLanguage.entries.getOrElse(values.getOrNull(2) as? Int ?: 0) { AppLanguage.TURKISH },
             notificationsEnabled = values.getOrNull(3) as? Boolean ?: true,
-            surfaceStyle         = SurfaceStyle.GRAPHITE
+            surfaceStyle         = SurfaceStyle.GRAPHITE,
+            accent               = AccentChoice.entries.getOrElse(values.getOrNull(4) as? Int ?: 0) { AccentChoice.ATES }
         )
     }
 )

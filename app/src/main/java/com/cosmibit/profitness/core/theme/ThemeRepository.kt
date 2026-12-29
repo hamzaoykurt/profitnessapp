@@ -1,5 +1,6 @@
 package com.cosmibit.profitness.core.theme
 
+import androidx.datastore.preferences.core.stringPreferencesKey
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -28,6 +29,7 @@ class ThemeRepository @Inject constructor(
         val SURFACE_ORD   = intPreferencesKey("surface_style_ordinal")
         val LANGUAGE_ORD  = intPreferencesKey("language_ordinal")
         val NOTIFICATIONS = booleanPreferencesKey("notifications_enabled")
+        val ACCENT        = stringPreferencesKey("accent_v3")
         // Renk v2 (tek sabit tema): eski "accent_ordinal", "intensity_ordinal", "custom_accent_argb"
         // anahtarları depoda olduğu gibi KALIR (silinmez, yazılmaz), okunmaz → yok sayılır.
     }
@@ -54,7 +56,8 @@ class ThemeRepository @Inject constructor(
                 themeMode            = themeMode,
                 surfaceStyle         = SurfaceStyle.GRAPHITE,
                 language             = language,
-                notificationsEnabled = notifications
+                notificationsEnabled = notifications,
+                accent               = AccentChoice.entries.firstOrNull { it.name == prefs[Keys.ACCENT] } ?: AccentChoice.ATES
             )
         }
 
@@ -65,6 +68,7 @@ class ThemeRepository @Inject constructor(
             prefs[Keys.SURFACE_ORD]   = SurfaceStyle.GRAPHITE.ordinal
             prefs[Keys.LANGUAGE_ORD]  = state.language.ordinal
             prefs[Keys.NOTIFICATIONS] = state.notificationsEnabled
+            prefs[Keys.ACCENT]        = state.accent.name
         }
     }
 }

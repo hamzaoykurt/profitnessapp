@@ -598,14 +598,14 @@ private fun RestTimerChip(
     val haptic = LocalHapticFeedback.current
     val isIdle = !isRunning && !isDone
     val chipColor = when {
-        isDone    -> Amber
+        isDone    -> com.cosmibit.profitness.core.theme.SinemaPalette.Current.c1
         isRunning -> accent
         else      -> accent
     }
     val chipBackground = remember(isDone, isRunning, accent, theme.bg3) {
         when {
             isDone -> Brush.horizontalGradient(
-                listOf(Amber.copy(0.28f), Amber.copy(0.12f))
+                listOf(com.cosmibit.profitness.core.theme.SinemaPalette.Current.c1.copy(0.28f), com.cosmibit.profitness.core.theme.SinemaPalette.Current.c1.copy(0.12f))
             )
             isRunning -> Brush.horizontalGradient(
                 listOf(accent.copy(0.34f), accent.copy(0.18f))
