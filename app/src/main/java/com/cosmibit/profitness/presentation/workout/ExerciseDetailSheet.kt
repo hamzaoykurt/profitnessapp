@@ -8,6 +8,7 @@ import com.cosmibit.profitness.core.theme.sinemaRaised
 import com.cosmibit.profitness.presentation.components.safeTopPadding
 import com.cosmibit.profitness.presentation.components.safeBottomPadding
 import com.cosmibit.profitness.presentation.components.FullScreenDialogWindow
+import com.cosmibit.profitness.presentation.components.klavyeyiBirak
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -50,7 +51,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -98,7 +101,9 @@ fun ExerciseDetailSheet(
     isFree: Boolean = true,
     aiCredits: Int = 0,
     onRequestAiInsight: () -> Unit = {},
-    showHistory: Boolean = true
+    showHistory: Boolean = true,
+    /** Set modu: bilgi kartında çipler/plan yerine set girişleri ve "Seti tamamla" ([SetViewPanel]). */
+    setPanel: (@Composable ColumnScope.() -> Unit)? = null
 ) {
     val theme = LocalAppTheme.current
     val context = LocalContext.current
@@ -148,6 +153,8 @@ fun ExerciseDetailSheet(
     }
 
     val camArka = rememberCamArka()
+    val density = LocalDensity.current
+    var cardHeight by remember { mutableStateOf(190.dp) }   // set modunda kart uzar; figür kartın üstünde kalsın
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -179,7 +186,7 @@ fun ExerciseDetailSheet(
                                 contentDescription = theme.t("Hareket gösterimi", "Movement demonstration"),
                                 // Aşamalı figür: üç kare de görünsün, kapatma düğmesi ve bilgi kartı örtmesin.
                                 modifier = Modifier.fillMaxSize().then(
-                                    if (hareketGorseliMi(photoUrl)) Modifier.background(Color(0xFF161719)).safeTopPadding().padding(top = 8.dp, bottom = 190.dp) else Modifier
+                                    if (hareketGorseliMi(photoUrl)) Modifier.background(Color(0xFF161719)).safeTopPadding().padding(top = 8.dp, bottom = cardHeight) else Modifier
                                 ),
                                 contentScale = if (hareketGorseliMi(photoUrl)) ContentScale.Fit else ContentScale.Crop
                             )
@@ -241,6 +248,7 @@ fun ExerciseDetailSheet(
                     Modifier
                         .widthIn(max = SinemaLayout.ContentMaxReading)
                         .fillMaxWidth()
+                        .then(if (setPanel != null) Modifier.imePadding().onSizeChanged { cardHeight = with(density) { it.height.toDp() } } else Modifier)
                         .safeBottomPadding()
                         .padding(horizontal = gutter, vertical = 16.dp)
                         .camYuzey(RoundedCornerShape(SinemaRadius.R28), SinemaRadius.R28, camArka, ton = 0.55f)
@@ -251,7 +259,7 @@ fun ExerciseDetailSheet(
                                 onVerticalDrag = { _, dy -> drag += dy }
                             )
                         }
-                        .clickable(role = Role.Button, onClickLabel = openLabel) { expanded = true }
+                        .then(if (setPanel != null) Modifier.klavyeyiBirak() else Modifier.clickable(role = Role.Button, onClickLabel = openLabel) { expanded = true })
                         .padding(horizontal = 18.dp, vertical = 10.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -263,9 +271,10 @@ fun ExerciseDetailSheet(
                         color = Color.White,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        modifier = if (setPanel != null) Modifier.clickable(role = Role.Button, onClickLabel = openLabel) { expanded = true } else Modifier
                     )
-                    if (chips.isNotEmpty()) {
+                    if (chips.isNotEmpty() && setPanel == null) {
                         Spacer(Modifier.height(8.dp))
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
@@ -288,7 +297,8 @@ fun ExerciseDetailSheet(
                             }
                         }
                     }
-                    if (planSummary.isNotBlank()) {
+                    if (setPanel != null) setPanel()
+                    else if (planSummary.isNotBlank()) {
                         Spacer(Modifier.height(8.dp))
                         Text(planSummary, color = Color.White.copy(0.82f), fontSize = SinemaType.BodySm, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }

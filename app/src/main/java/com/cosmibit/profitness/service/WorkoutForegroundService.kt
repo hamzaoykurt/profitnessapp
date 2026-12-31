@@ -202,6 +202,8 @@ class WorkoutForegroundService : Service() {
 
     override fun onDestroy() {
         runCatching { notifManager.cancel(NOTIF_ID_ALERT) }
+        // Kaydet + kapat art arda gelince son durum bildirimi asılı kalabiliyordu.
+        runCatching { notifManager.cancel(NOTIF_ID_STATUS) }
         isForeground = false
         super.onDestroy()
     }

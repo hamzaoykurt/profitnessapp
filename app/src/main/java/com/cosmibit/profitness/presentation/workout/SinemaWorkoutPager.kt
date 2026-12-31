@@ -190,7 +190,9 @@ class SinemaWorkoutActions(
     val onStartSetStopwatch: (Exercise, Int) -> Unit,
     val onStartStopwatch: (Exercise) -> Unit,
     val onLoadLastSession: (Exercise) -> Unit,
-    val onShowDetail: (Exercise) -> Unit
+    val onShowDetail: (Exercise) -> Unit,
+    /** Seti başlat: hareket ekranı set modunda (exercise, setIndex). */
+    val onBeginSet: (Exercise, Int) -> Unit
 )
 
 internal fun sinemaTrackingSpec(e: Exercise) = activityTrackingSpec(
@@ -374,7 +376,12 @@ fun SinemaWorkoutPager(
                             data = dataFor(ex),
                             actions = actions,
                             isSettled = isSettled, animEnabled = animEnabled, offset = offset,
-                            onOpenSheet = { setIdx -> sheet = ex.id to setIdx }
+                            onOpenSheet = { setIdx ->
+                                val kind = sinemaSetKind(ex)
+                                val done = if (kind == SinemaSetKind.Activity) ex.id in completedIds else setIdx in dataFor(ex).doneSetIndices
+                                // Mesafeli hareketin girişleri hareket ekranında; kuvvet ve süreli set önce sheet'te girilir.
+                                if (kind != SinemaSetKind.Activity || done) sheet = ex.id to setIdx else actions.onBeginSet(ex, setIdx)
+                            }
                         )
                     }
                     else -> CelebrationPage(
@@ -422,7 +429,8 @@ fun SinemaWorkoutPager(
             exercises.firstOrNull { it.id == exId }?.let { ex ->
                 SetSheet(
                     exercise = ex, setIndex = setIdx, isCompleted = ex.id in completedIds,
-                    data = dataFor(ex), actions = actions, onDismiss = { sheet = null }
+                    data = dataFor(ex), actions = actions,
+                    onBegin = { sheet = null; actions.onBeginSet(ex, setIdx) }, onDismiss = { sheet = null }
                 )
             }
         }

@@ -631,6 +631,7 @@ private fun WorkoutContent(
     }
     val isRestHero = currentDay.isRestDay && visibleExercises.isEmpty()
     var detailExercise by remember { mutableStateOf<Exercise?>(null) }
+    var detailSetIndex by remember { mutableStateOf<Int?>(null) }   // dolu: hareket ekranı set modunda
 
     // Durum çubuğu ikonları foto sayfaların (koyu karartma) üstünde açık renk olmalı.
     val view = androidx.compose.ui.platform.LocalView.current
@@ -674,7 +675,8 @@ private fun WorkoutContent(
                 runWithNotificationPermission { viewModel.startActivityStopwatchTimer(ex.id, ex.name) }
             },
             onLoadLastSession = { ex -> viewModel.loadLastSession(ex.id) },
-            onShowDetail = { ex -> detailExercise = ex }
+            onShowDetail = { ex -> detailSetIndex = null; detailExercise = ex },
+            onBeginSet = { ex, si -> detailSetIndex = si; detailExercise = ex }
         )
     }
 
@@ -764,7 +766,21 @@ private fun WorkoutContent(
             isAiLoading       = ex.id in state.exerciseAiLoading,
             isFree            = state.userPlan == com.cosmibit.profitness.data.store.UserPlan.FREE,
             aiCredits         = state.aiCredits,
-            onRequestAiInsight = { viewModel.analyzeProgression(ex.id, ex.name, theme.language == AppLanguage.ENGLISH) }
+            onRequestAiInsight = { viewModel.analyzeProgression(ex.id, ex.name, theme.language == AppLanguage.ENGLISH) },
+            setPanel          = detailSetIndex?.let { si ->
+                {
+                    SetViewPanel(
+                        exercise = ex, setIndex = si, isCompleted = ex.id in currentState.completedIds,
+                        data = dataFor(ex), actions = actions,
+                        timer = SetViewTimer(
+                            state = restTimer,
+                            onTogglePause = { if (restTimer.isPaused) viewModel.resumeVisibleTimer() else viewModel.pauseVisibleTimer() },
+                            onStop = { viewModel.stopVisibleTimer(); viewModel.dismissVisibleTimer() }
+                        ),
+                        onClose = { detailExercise = null }
+                    )
+                }
+            }
         )
     }
 

@@ -27,8 +27,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardOptions
 import com.cosmibit.profitness.core.theme.*
 import kotlinx.coroutines.isActive
 
@@ -291,13 +289,14 @@ private fun SmallTimeInput(
     val accent = MaterialTheme.colorScheme.primary
     WeightInputField(
         value = value,
-        onValueChange = { onValueChange(it.take(2)) },
+        onValueChange = onValueChange,
         placeholder = "0",
         isDone = false,
         accent = accent,
         suffix = suffix,
         keyboardType = KeyboardType.Number,
-        modifier = modifier
+        modifier = modifier,
+        maxLength = 2
     )
 }
 
@@ -508,10 +507,13 @@ internal fun WeightInputField(
     accent: Color,
     suffix: String,
     keyboardType: KeyboardType,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    maxLength: Int = Int.MAX_VALUE
 ) {
     val theme = LocalAppTheme.current
-    Column(modifier) {
+    val odak = remember { androidx.compose.ui.focus.FocusRequester() }
+    var odakta by remember { mutableStateOf(false) }
+    Column(modifier.dokununcaOdakla(odak, odakta)) {
         if (label != null) {
             Text(
                 text = label.sinemaUpper(theme), color = Sinema.textSecondary(theme), style = Sinema.Label,
@@ -525,12 +527,12 @@ internal fun WeightInputField(
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp)
         ) { fg ->
             val digitColor = if (isDone) accent else fg
-            BasicTextField(
+            SayiMetinAlani(
                 value = value,
-                onValueChange = { newVal ->
-                    // Sadece sayısal karakter ve nokta/virgül izin ver
-                    onValueChange(newVal.filter { it.isDigit() || it == '.' || it == ',' })
-                },
+                onValueChange = onValueChange,
+                // Sadece sayısal karakter ve nokta/virgül izin ver
+                temizle = { yeni -> yeni.filter { it.isDigit() || it == '.' || it == ',' }.take(maxLength) },
+                odak = odak, odakta = odakta, onOdak = { odakta = it },
                 textStyle = TextStyle(
                     color = digitColor,
                     fontSize = 28.sp,
@@ -538,24 +540,19 @@ internal fun WeightInputField(
                     fontFeatureSettings = "tnum",
                     textAlign = TextAlign.Start
                 ),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(accent),
-                keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-                singleLine = true,
+                accent = accent,
+                keyboardType = keyboardType,
+                hizalama = Alignment.CenterStart,
                 modifier = Modifier.weight(1f),
-                decorationBox = { inner ->
-                    Box(contentAlignment = Alignment.CenterStart) {
-                        if (value.isEmpty()) {
-                            Text(
-                                text = placeholder,
-                                color = fg.copy(0.35f),
-                                fontSize = 28.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                style = TextStyle(fontFeatureSettings = "tnum"),
-                                textAlign = TextAlign.Start
-                            )
-                        }
-                        inner()
-                    }
+                placeholder = {
+                    Text(
+                        text = placeholder,
+                        color = fg.copy(0.35f),
+                        fontSize = 28.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        style = TextStyle(fontFeatureSettings = "tnum"),
+                        textAlign = TextAlign.Start
+                    )
                 }
             )
             Text(
