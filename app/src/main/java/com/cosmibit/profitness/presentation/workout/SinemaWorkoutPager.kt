@@ -142,8 +142,7 @@ import com.cosmibit.profitness.core.theme.strings
 import com.cosmibit.profitness.core.theme.t
 import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.alpha
+import com.cosmibit.profitness.presentation.components.safeTopPadding
 import com.cosmibit.profitness.core.ui.categoryImageUrl
 import com.cosmibit.profitness.core.ui.hareketGorseliMi
 import com.cosmibit.profitness.core.ui.kareGorsel
@@ -578,17 +577,16 @@ private fun ExercisePage(
         val compact = maxHeight < 700.dp || LocalWindowClass.current.isTight
         val bottomPad = SinemaContentBottom + navInset()
         val pageH = maxHeight
-        // Hareket figürü tüm sayfayı kaplar ama soluk ve hafif yumuşak durur: net olan yazılar, net figür "Hareketi gör"de.
+        // Hareket görseli "Hareketi gör"deki gibi durur: net, zoomsuz, tüm aşamalar; yazılar üstünde.
         val figur = hareketGorseliMi(exercise.image)
         val photo = exercise.image.ifBlank { categoryImageUrl(exercise.category) }
         val haze = remember { HazeState() }
         Box(Modifier.fillMaxSize().hazeSource(haze)) {
             if (figur) {
                 AsyncImage(
-                    model = kareGorsel(exercise.image), contentDescription = null, contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize().background(Color(0xFF161719)).blur(1.5.dp).alpha(0.62f)
+                    model = exercise.image, contentDescription = null, contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize().background(Color(0xFF161719)).safeTopPadding().padding(top = 60.dp, bottom = 100.dp)
                 )
-                Scrims(bottomAlpha = 0.55f, solidAt = 0.75f)
             } else {
                 PhotoLayer(photo, isSettled, animEnabled, offset, videoUrl = exercise.videoUrl, playVideo = isSettled)
                 Scrims(bottomAlpha = 0.80f, solidAt = 0.55f)
