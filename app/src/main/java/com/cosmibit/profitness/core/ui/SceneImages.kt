@@ -22,7 +22,10 @@ fun categoryImageUrl(category: String): String = when {
 private const val HareketKlasoru = "file:///android_asset/hareket/"
 
 /** Görseli uygulamayla gelen hareketler (katalog id'sinin ilk 8 hanesi; dosyalar assets/hareket). */
-private val HareketGorselleri = setOf("09da1663", "4d0727c7", "0497b03b")
+private val HareketGorselleri = setOf(
+    "09da1663", "4d0727c7", "0497b03b",
+    "9e64d1e6", "57818e32", "58b7f2ed", "61d6d425", "c6045d1d",
+)
 
 /** Hareketin aşamalı (başlangıç/orta/bitiş) görseli; yoksa boş. */
 fun hareketGorseli(exerciseId: String): String =
