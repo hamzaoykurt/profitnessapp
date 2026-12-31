@@ -142,6 +142,8 @@ import com.cosmibit.profitness.core.theme.strings
 import com.cosmibit.profitness.core.theme.t
 import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.alpha
 import com.cosmibit.profitness.core.ui.categoryImageUrl
 import com.cosmibit.profitness.core.ui.hareketGorseliMi
 import com.cosmibit.profitness.core.ui.kareGorsel
@@ -576,16 +578,17 @@ private fun ExercisePage(
         val compact = maxHeight < 700.dp || LocalWindowClass.current.isTight
         val bottomPad = SinemaContentBottom + navInset()
         val pageH = maxHeight
-        // Hareket figürü arka plan olmaz; düz zeminde, büyük "3 × 10" yazısının yerinde durur.
+        // Hareket figürü tüm sayfayı kaplar ama soluk ve hafif yumuşak durur: net olan yazılar, net figür "Hareketi gör"de.
         val figur = hareketGorseliMi(exercise.image)
         val photo = exercise.image.ifBlank { categoryImageUrl(exercise.category) }
         val haze = remember { HazeState() }
         Box(Modifier.fillMaxSize().hazeSource(haze)) {
             if (figur) {
-                val isik = LocalAppTheme.current.accentHi
-                Box(Modifier.fillMaxSize().background(Color(0xFF161719)).drawBehind {
-                    drawRect(Brush.radialGradient(listOf(isik.copy(alpha = 0.30f), Color.Transparent), center = Offset(size.width * 0.5f, size.height * 0.74f), radius = size.width * 0.50f))
-                })
+                AsyncImage(
+                    model = kareGorsel(exercise.image), contentDescription = null, contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().background(Color(0xFF161719)).blur(1.5.dp).alpha(0.62f)
+                )
+                Scrims(bottomAlpha = 0.55f, solidAt = 0.75f)
             } else {
                 PhotoLayer(photo, isSettled, animEnabled, offset, videoUrl = exercise.videoUrl, playVideo = isSettled)
                 Scrims(bottomAlpha = 0.80f, solidAt = 0.55f)
@@ -635,14 +638,7 @@ private fun ExercisePage(
             )
             Spacer(Modifier.height(6.dp))
             // Display
-            if (figur) {
-                AsyncImage(
-                    model = kareGorsel(exercise.image), contentDescription = null, contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxWidth()
-                        .height(if (compact) 104.dp else if (exercise.name.length > 18) 128.dp else 168.dp)
-                        .sinemaClickable(onClick = { actions.onShowDetail(exercise) }, role = Role.Button, scale = 0.98f)
-                )
-            } else DisplayPrescription(
+            DisplayPrescription(
                 text = exercisePrescription(exercise, kind == SinemaSetKind.Activity, theme),
                 compact = compact, floorSp = if (kind == SinemaSetKind.Activity) 36 else if (compact) 56 else 72
             )
@@ -1405,7 +1401,7 @@ private fun ExerciseListSheet(
                 ) {
                     Box(Modifier.size(56.dp).clip(RoundedCornerShape(SinemaRadius.R12))) {
                         if (hareketGorseliMi(ex.image)) AsyncImage(
-                            model = kareGorsel(ex.image), contentDescription = null, contentScale = ContentScale.Fit,
+                            model = kareGorsel(ex.image), contentDescription = null, contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize().background(Color(0xFF161719))
                         ) else SceneImage(
                             url = ex.image.ifBlank { categoryImageUrl(ex.category) },

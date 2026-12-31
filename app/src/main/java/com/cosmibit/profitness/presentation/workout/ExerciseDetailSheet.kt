@@ -179,7 +179,7 @@ fun ExerciseDetailSheet(
                                 contentDescription = theme.t("Hareket gösterimi", "Movement demonstration"),
                                 // Aşamalı figür: üç kare de görünsün, kapatma düğmesi ve bilgi kartı örtmesin.
                                 modifier = Modifier.fillMaxSize().then(
-                                    if (hareketGorseliMi(photoUrl)) Modifier.safeTopPadding().padding(top = 8.dp, bottom = 190.dp) else Modifier
+                                    if (hareketGorseliMi(photoUrl)) Modifier.background(Color(0xFF161719)).safeTopPadding().padding(top = 8.dp, bottom = 190.dp) else Modifier
                                 ),
                                 contentScale = if (hareketGorseliMi(photoUrl)) ContentScale.Fit else ContentScale.Crop
                             )
