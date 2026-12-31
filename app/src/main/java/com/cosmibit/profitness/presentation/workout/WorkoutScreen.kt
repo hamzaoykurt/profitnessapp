@@ -768,7 +768,7 @@ private fun WorkoutContent(
             aiCredits         = state.aiCredits,
             onRequestAiInsight = { viewModel.analyzeProgression(ex.id, ex.name, theme.language == AppLanguage.ENGLISH) },
             setPanel          = detailSetIndex?.let { si ->
-                {
+                { kapat ->
                     SetViewPanel(
                         exercise = ex, setIndex = si, isCompleted = ex.id in currentState.completedIds,
                         data = dataFor(ex), actions = actions,
@@ -777,7 +777,7 @@ private fun WorkoutContent(
                             onTogglePause = { if (restTimer.isPaused) viewModel.resumeVisibleTimer() else viewModel.pauseVisibleTimer() },
                             onStop = { viewModel.stopVisibleTimer(); viewModel.dismissVisibleTimer() }
                         ),
-                        onClose = { detailExercise = null }
+                        onClose = kapat
                     )
                 }
             }

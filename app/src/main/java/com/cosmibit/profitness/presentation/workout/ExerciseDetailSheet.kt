@@ -10,6 +10,11 @@ import com.cosmibit.profitness.presentation.components.safeBottomPadding
 import com.cosmibit.profitness.presentation.components.FullScreenDialogWindow
 import com.cosmibit.profitness.presentation.components.klavyeyiBirak
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -30,6 +35,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.cosmibit.profitness.presentation.components.SinemaVideo
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -103,7 +109,7 @@ fun ExerciseDetailSheet(
     onRequestAiInsight: () -> Unit = {},
     showHistory: Boolean = true,
     /** Set modu: bilgi kartında çipler/plan yerine set girişleri ve "Seti tamamla" ([SetViewPanel]). */
-    setPanel: (@Composable ColumnScope.() -> Unit)? = null
+    setPanel: (@Composable ColumnScope.(kapat: () -> Unit) -> Unit)? = null
 ) {
     val theme = LocalAppTheme.current
     val context = LocalContext.current
@@ -156,12 +162,42 @@ fun ExerciseDetailSheet(
     val density = LocalDensity.current
     var cardHeight by remember { mutableStateOf(190.dp) }   // set modunda kart uzar; figür kartın üstünde kalsın
 
+    // Sayfa alttan kayarak açılır, aynı yoldan kapanır (pencere animasyonu kapalı, geçiş burada çizilir).
+    val gecis = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    var kapaniyor by remember { mutableStateOf(false) }
+    val guncelKapat by rememberUpdatedState(onDismiss)
+    val kapat: () -> Unit = {
+        if (!kapaniyor) {
+            kapaniyor = true
+            scope.launch {
+                gecis.animateTo(0f, tween(280, easing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)))
+                guncelKapat()
+            }
+        }
+    }
+
     Dialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = kapat,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
         FullScreenDialogWindow()
-        Box(Modifier.fillMaxSize().background(Color.Black)) {
+        LaunchedEffect(Unit) {
+            repeat(3) { withFrameNanos { } }   // pencere görünür olana kadar bekle, yoksa geçişin başı yutulur
+            gecis.animateTo(1f, tween(420, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)))
+        }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .drawBehind { drawRect(Color.Black.copy(alpha = 0.6f * gecis.value)) }
+                .graphicsLayer {
+                    val kalan = 1f - gecis.value
+                    translationY = kalan * size.height
+                    shape = RoundedCornerShape(32.dp * kalan.coerceIn(0f, 1f))
+                    clip = kalan > 0f
+                }
+                .background(Color.Black)
+        ) {
             // cam kartların arkasında görünen katman: medya + karartmalar
             Box(Modifier.fillMaxSize().camKaynak(camArka)) {
                 // ── Tam ekran medya: dikey video (yoksa foto). Dokununca ses aç/kapat; panel açıkken dokunma paneli kapatır ──
@@ -226,7 +262,7 @@ fun ExerciseDetailSheet(
             SinemaCapsuleIconButton(
                 icon = Icons.Rounded.Close,
                 description = theme.t("Kapat", "Close"),
-                onClick = onDismiss,
+                onClick = kapat,
                 selected = false,
                 size = 44.dp,
                 modifier = Modifier.align(Alignment.TopStart).safeTopPadding().padding(start = gutter, top = 8.dp), glass = true
@@ -297,7 +333,7 @@ fun ExerciseDetailSheet(
                             }
                         }
                     }
-                    if (setPanel != null) setPanel()
+                    if (setPanel != null) setPanel(kapat)
                     else if (planSummary.isNotBlank()) {
                         Spacer(Modifier.height(8.dp))
                         Text(planSummary, color = Color.White.copy(0.82f), fontSize = SinemaType.BodySm, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
