@@ -18,3 +18,18 @@ fun categoryImageUrl(category: String): String = when {
     else ->
         "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800"
 }
+
+private const val HareketKlasoru = "file:///android_asset/hareket/"
+
+/** Görseli uygulamayla gelen hareketler (katalog id'sinin ilk 8 hanesi; dosyalar assets/hareket). */
+private val HareketGorselleri = setOf("09da1663", "4d0727c7", "0497b03b")
+
+/** Hareketin aşamalı (başlangıç/orta/bitiş) görseli; yoksa boş. */
+fun hareketGorseli(exerciseId: String): String =
+    exerciseId.take(8).takeIf { it in HareketGorselleri }?.let { "$HareketKlasoru$it.webp" }.orEmpty()
+
+fun hareketGorseliMi(url: String): Boolean = url.startsWith(HareketKlasoru)
+
+/** Arka plan ve küçük resim için tek aşamalı kare; diğer adresler aynen döner. */
+fun kareGorsel(url: String): String =
+    if (hareketGorseliMi(url)) url.removeSuffix(".webp") + "-tek.webp" else url

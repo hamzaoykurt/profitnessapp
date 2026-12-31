@@ -8,6 +8,7 @@ import com.cosmibit.profitness.core.notification.WorkoutNotificationAction
 import com.cosmibit.profitness.core.notification.WorkoutNotificationActionBus
 import com.cosmibit.profitness.core.BaseViewModel
 import com.cosmibit.profitness.core.ui.categoryImageUrl
+import com.cosmibit.profitness.core.ui.hareketGorseli
 import com.cosmibit.profitness.core.notification.WorkoutNotificationManager
 import com.cosmibit.profitness.data.ai.AiAccessException
 import com.cosmibit.profitness.data.ai.AiAnalysisPrompts
@@ -1822,7 +1823,7 @@ class WorkoutViewModel @Inject constructor(
                             target = pe.targetMuscle,
                             sets = pe.sets,
                             reps = pe.reps.toString(),
-                            image = pe.imageUrl.ifBlank { categoryImageFallback(pe.category) },
+                            image = pe.imageUrl.ifBlank { hareketGorseli(pe.exerciseId).ifBlank { categoryImageFallback(pe.category) } },
                             videoUrl = pe.videoUrl,
                             category = pe.category.ifBlank { "Strength" },
                             restSeconds = pe.restSeconds,

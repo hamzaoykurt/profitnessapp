@@ -64,6 +64,7 @@ import com.cosmibit.profitness.core.theme.*
 import com.cosmibit.profitness.core.ui.LocalWindowClass
 import com.cosmibit.profitness.core.ui.SinemaLayout
 import com.cosmibit.profitness.core.ui.categoryImageUrl
+import com.cosmibit.profitness.core.ui.hareketGorseliMi
 import com.cosmibit.profitness.data.local.entity.SetCompletionEntity
 import com.cosmibit.profitness.presentation.components.SinemaGoOrIdle
 import com.cosmibit.profitness.presentation.components.SinemaSectionLabel
@@ -176,8 +177,11 @@ fun ExerciseDetailSheet(
                             AsyncImage(
                                 model = imageRequest,
                                 contentDescription = theme.t("Hareket gösterimi", "Movement demonstration"),
-                                modifier = Modifier.fillMaxSize(),
-                                contentScale = ContentScale.Crop
+                                // Aşamalı figür: üç kare de görünsün, kapatma düğmesi ve bilgi kartı örtmesin.
+                                modifier = Modifier.fillMaxSize().then(
+                                    if (hareketGorseliMi(photoUrl)) Modifier.safeTopPadding().padding(top = 8.dp, bottom = 190.dp) else Modifier
+                                ),
+                                contentScale = if (hareketGorseliMi(photoUrl)) ContentScale.Fit else ContentScale.Crop
                             )
                         }
                     }

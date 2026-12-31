@@ -140,7 +140,11 @@ import com.cosmibit.profitness.core.theme.baslikUpper
 import com.cosmibit.profitness.core.theme.sinemaUpper
 import com.cosmibit.profitness.core.theme.strings
 import com.cosmibit.profitness.core.theme.t
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import com.cosmibit.profitness.core.ui.categoryImageUrl
+import com.cosmibit.profitness.core.ui.hareketGorseliMi
+import com.cosmibit.profitness.core.ui.kareGorsel
 import com.cosmibit.profitness.core.ui.LocalWindowClass
 import com.cosmibit.profitness.core.ui.SinemaFitText
 import com.cosmibit.profitness.presentation.components.toDurationSetSecondsLabel
@@ -392,7 +396,7 @@ fun SinemaWorkoutPager(
                             onFinish()
                             scope.launch { pagerState.scrollToPage(0) }
                         },
-                        photoUrl = exercises.last().image.ifBlank { categoryImageUrl(exercises.last().category) },
+                        photoUrl = arkaPlan(exercises.last().image, exercises.last().category),
                         isSettled = isSettled, animEnabled = animEnabled, offset = offset
                     )
                 }
@@ -432,6 +436,9 @@ fun SinemaWorkoutPager(
 
 // ── Sayfa katmanları ─────────────────────────────────────────────────────────────────────────
 
+private fun arkaPlan(image: String, category: String): String =
+    image.takeUnless { it.isBlank() || hareketGorseliMi(it) } ?: categoryImageUrl(category)
+
 /** Foto: 1.5 kat yükseklikte, paralaks. Statik (sürekli zoom yok): sayfa boştayken üstündeki cam blur'ları yeniden hesaplanmaz. */
 @Composable
 private fun PhotoLayer(
@@ -461,7 +468,7 @@ private fun PhotoLayer(
             url = url, modifier = Modifier.fillMaxSize(),
             requestWidthPx = 1080, requestHeightPx = 1920,
             alignment = Alignment.Center,
-            fallbackIconSize = 64.dp, fallbackIconBias = -0.2f, fallbackGradient = true, sert = true
+            fallbackIconSize = 64.dp, fallbackIconBias = -0.2f, fallbackGradient = true
         )
         if (!videoUrl.isNullOrBlank()) {
             SinemaVideo(url = videoUrl, posterUrl = null, playing = playVideo, modifier = Modifier.fillMaxSize())
@@ -569,11 +576,20 @@ private fun ExercisePage(
         val compact = maxHeight < 700.dp || LocalWindowClass.current.isTight
         val bottomPad = SinemaContentBottom + navInset()
         val pageH = maxHeight
+        // Hareket figürü arka plan olmaz; düz zeminde, büyük "3 × 10" yazısının yerinde durur.
+        val figur = hareketGorseliMi(exercise.image)
         val photo = exercise.image.ifBlank { categoryImageUrl(exercise.category) }
         val haze = remember { HazeState() }
         Box(Modifier.fillMaxSize().hazeSource(haze)) {
-            PhotoLayer(photo, isSettled, animEnabled, offset, videoUrl = exercise.videoUrl, playVideo = isSettled)
-            Scrims(bottomAlpha = 0.80f, solidAt = 0.55f)
+            if (figur) {
+                val isik = LocalAppTheme.current.accentHi
+                Box(Modifier.fillMaxSize().background(Color(0xFF161719)).drawBehind {
+                    drawRect(Brush.radialGradient(listOf(isik.copy(alpha = 0.30f), Color.Transparent), center = Offset(size.width * 0.5f, size.height * 0.74f), radius = size.width * 0.50f))
+                })
+            } else {
+                PhotoLayer(photo, isSettled, animEnabled, offset, videoUrl = exercise.videoUrl, playVideo = isSettled)
+                Scrims(bottomAlpha = 0.80f, solidAt = 0.55f)
+            }
             SweepLayer(sweepKey, animEnabled)
         }
 
@@ -619,7 +635,14 @@ private fun ExercisePage(
             )
             Spacer(Modifier.height(6.dp))
             // Display
-            DisplayPrescription(
+            if (figur) {
+                AsyncImage(
+                    model = kareGorsel(exercise.image), contentDescription = null, contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxWidth()
+                        .height(if (compact) 104.dp else if (exercise.name.length > 18) 128.dp else 168.dp)
+                        .sinemaClickable(onClick = { actions.onShowDetail(exercise) }, role = Role.Button, scale = 0.98f)
+                )
+            } else DisplayPrescription(
                 text = exercisePrescription(exercise, kind == SinemaSetKind.Activity, theme),
                 compact = compact, floorSp = if (kind == SinemaSetKind.Activity) 36 else if (compact) 56 else 72
             )
@@ -1085,7 +1108,7 @@ private fun DayPreviewPage(st: WorkoutDayState?, showText: Boolean = true) {
     val exs = st.day.exercises
     val photoEx = exs.firstOrNull { it.id !in st.completedIds } ?: exs.lastOrNull()
     Box(Modifier.fillMaxSize().clipToBounds()) {
-        PhotoLayer(photoEx?.let { it.image.ifBlank { categoryImageUrl(it.category) } } ?: categoryImageUrl(""), isSettled = false, animEnabled = false, offset = { 0f })
+        PhotoLayer(arkaPlan(photoEx?.image.orEmpty(), photoEx?.category.orEmpty()), isSettled = false, animEnabled = false, offset = { 0f })
         Scrims()
         if (showText) Column(
             Modifier.fillMaxSize().padding(horizontal = 16.dp).padding(bottom = SinemaContentBottom + navInset() + 24.dp),
@@ -1381,7 +1404,10 @@ private fun ExerciseListSheet(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(Modifier.size(56.dp).clip(RoundedCornerShape(SinemaRadius.R12))) {
-                        SceneImage(
+                        if (hareketGorseliMi(ex.image)) AsyncImage(
+                            model = kareGorsel(ex.image), contentDescription = null, contentScale = ContentScale.Fit,
+                            modifier = Modifier.fillMaxSize().background(Color(0xFF161719))
+                        ) else SceneImage(
                             url = ex.image.ifBlank { categoryImageUrl(ex.category) },
                             modifier = Modifier.fillMaxSize(), requestWidthPx = 224, requestHeightPx = 224
                         )

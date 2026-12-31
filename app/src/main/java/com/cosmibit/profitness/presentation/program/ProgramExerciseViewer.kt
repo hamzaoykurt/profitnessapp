@@ -27,6 +27,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.StateFlow
+import com.cosmibit.profitness.core.ui.hareketGorseli
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
@@ -87,7 +88,7 @@ fun ExerciseCatalog.toViewerExercise(
         target = e?.targetMuscle.orEmpty(),
         sets = sets ?: e?.setsDefault ?: 0,
         reps = repsText,
-        image = e?.imageUrl.orEmpty(),
+        image = e?.imageUrl.orEmpty().ifBlank { hareketGorseli(e?.id.orEmpty()) },
         category = e?.category ?: "Strength",
         restSeconds = restSeconds ?: 60,
         exerciseTableId = e?.id.orEmpty(),
