@@ -25,6 +25,8 @@ private const val HareketKlasoru = "file:///android_asset/hareket/"
 private val HareketGorselleri = setOf(
     "09da1663", "4d0727c7", "0497b03b",
     "9e64d1e6", "57818e32", "58b7f2ed", "61d6d425", "c6045d1d",
+    "fcf7cb10", "c0917820", "1f049b2f", "7d77c47a", "2d32d9d9",
+    "328f7e14", "beac9ceb", "de06dd06", "3033ee9b", "eae7c21b",
 )
 
 /** Hareketin aşamalı (başlangıç/orta/bitiş) görseli; yoksa boş. */
